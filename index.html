@@ -7,9 +7,19 @@
       name="description"
       content="Personal blog by Stuart Hahn about healthy productivity, focus, and doing meaningful work without burning out."
     />
+    <meta property="og:title" content="Stuart Hahn – Blog" />
+    <meta property="og:description" content="Personal blog by Stuart Hahn about healthy productivity, focus, and doing meaningful work without burning out." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://stuarthahn.com/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Stuart Hahn – Blog" />
+    <meta name="twitter:description" content="Personal blog by Stuart Hahn about healthy productivity, focus, and doing meaningful work without burning out." />
     <title>Stuart Hahn – Blog</title>
-    <link rel="stylesheet" href="reset.css" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="alternate" type="application/rss+xml" title="Stuart Hahn – Blog" href="/feed.xml" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
   </head>
 
   <body>
@@ -19,6 +29,8 @@
         <nav class="nav">
           <a href="/">Blog</a>
           <a href="/about.html">About</a>
+          <a href="/newsletter.html">Newsletter</a>
+          <a href="/products.html">Products</a>
         </nav>
       </div>
     </header>
@@ -26,11 +38,14 @@
     <main>
       <section class="hero hero--blog">
         <div class="container">
-          <p class="tag">Writing about work that feels good</p>
-          <h1>Healthy productivity, focus, and a meaningful life.</h1>
+          <p class="tag">Free download</p>
+          <h1>Get the Healthy Productivity Starter Kit</h1>
           <p class="tagline">
-            Essays and notes on attention, energy, and building a career that
-            doesn’t burn you out.
+            Morning reflection prompts, a calendar template, and energy check-ins—tools to protect your attention and make focus the default.
+          </p>
+          <a href="/get-starter-kit.html" class="cta-button">Get the free kit</a>
+          <p class="hero-subtext">
+            Or <a href="/newsletter.html">subscribe for updates</a> on healthy productivity and meaningful work.
           </p>
         </div>
       </section>
@@ -38,6 +53,32 @@
       <section class="posts">
         <div class="container">
           <h2>Latest posts</h2>
+
+          <article class="post-card">
+            <p class="post-meta">Feb 28, 2026 · Energy</p>
+            <h3>
+              <a href="/posts/energy-management-basics.html">
+                Energy management basics
+              </a>
+            </h3>
+            <p>
+              How to align your work with your natural energy patterns instead
+              of fighting them.
+            </p>
+          </article>
+
+          <article class="post-card">
+            <p class="post-meta">Feb 28, 2026 · Boundaries</p>
+            <h3>
+              <a href="/posts/designing-calendar-boundaries.html">
+                Designing calendar boundaries
+              </a>
+            </h3>
+            <p>
+              How to block time for deep work and recovery so they aren’t
+              optional.
+            </p>
+          </article>
 
           <article class="post-card">
             <p class="post-meta">Jan 15, 2026 · Healthy Productivity</p>
@@ -71,7 +112,8 @@
     <footer class="container site-footer">
       <p>
         © <span id="year"></span> Stuart Hahn ·
-        <a href="https://www.linkedin.com/in/stuart-a-hahn/">LinkedIn</a>
+        <a href="https://www.linkedin.com/in/stuart-a-hahn/">LinkedIn</a> ·
+        <a href="/feed.xml">RSS</a>
       </p>
     </footer>
 

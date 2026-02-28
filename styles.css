@@ -32,11 +32,6 @@ body {
   padding: 1.5rem 0;
 }
 
-.guide-details {
-  text-align: left; /* Default left-alignment */
-  padding: 2rem 1rem;
-}
-
 section {
   padding: 2rem 0;
 }
@@ -71,51 +66,12 @@ p {
 }
 
 /* Image */
-.hero img {
-  max-width: 100%; /* Reduce image size */
+.hero img,
+.post img {
+  max-width: 100%;
   height: auto;
   margin: 2rem auto 0;
   display: block;
-}
-
-.faq {
-  padding: 2rem;
-}
-
-/* Forms */
-.formkit-fields {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.formkit-input {
-  padding: 0.75rem;
-  font-size: 1rem;
-  border: 1px solid #e3e3e3;
-  border-radius: 8px; /* Unified border radius */
-  outline: none;
-}
-
-.formkit-input:focus {
-  border-color: #f06543;
-  box-shadow: 0 0 5px rgba(240, 101, 67, 0.5);
-}
-
-.formkit-submit {
-  padding: 0.875rem;
-  font-size: 1rem;
-  font-weight: bold;
-  color: #fff;
-  background-color: #f06543;
-  border: none;
-  border-radius: 8px; /* Unified border radius */
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.formkit-submit:hover {
-  background-color: #d0543a;
 }
 
 /* Tag */
@@ -175,56 +131,6 @@ ul li strong {
   .container {
     padding: 2rem 0;
   }
-
-  .formkit-fields {
-    flex-direction: row;
-  }
-
-  .formkit-input {
-    flex: 2;
-  }
-
-  .formkit-submit {
-    flex: 1;
-  }
-}
-
-.testimonials {
-  background-color: #cee1db;
-  padding: 2rem;
-  text-align: left;
-}
-
-.testimonials blockquote {
-  font-style: italic;
-  margin: 1rem 0;
-  border-left: 4px solid #f06543;
-  padding-left: 1rem;
-}
-
-.faq dl {
-  margin-top: 1rem;
-}
-
-.faq dt {
-  font-weight: bold;
-  color: #f06543;
-  font-size: 1.125rem;
-  margin-top: 1rem;
-}
-
-.faq dd {
-  margin: 0.5rem 0 1.5rem 0; /* Increased spacing */
-  color: #575452;
-  line-height: 1.6;
-}
-
-.info {
-  text-align: center;
-  margin-top: 3rem;
-  border: 1px solid #cee1db;
-  border-radius: 8px;
-  padding: 2rem 0;
 }
 
 footer {
@@ -241,12 +147,6 @@ footer a {
 footer a:hover {
   text-decoration: underline;
   color: #d0543a;
-}
-
-.section-description {
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  font-size: 0.825rem;
 }
 
 /* Site chrome */
@@ -288,6 +188,76 @@ footer a:hover {
 
 .hero--blog {
   background-color: #f5f7f6;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #f06543;
+  border-radius: 8px;
+  text-decoration: none;
+  margin-top: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+.cta-button:hover {
+  background-color: #d0543a;
+}
+
+.hero-subtext {
+  font-size: 0.95rem;
+  margin-top: 1rem;
+  color: #575452;
+}
+
+.hero-subtext a {
+  color: #f06543;
+  text-decoration: none;
+}
+
+.hero-subtext a:hover {
+  text-decoration: underline;
+}
+
+.cta-block {
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  background: #f5f7f6;
+  border-radius: 8px;
+  border: 1px solid #cee1db;
+}
+
+.cta-block p {
+  margin-bottom: 1rem;
+}
+
+.cta-block .cta-button {
+  display: inline-block;
+}
+
+.product-card {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  border: 1px solid #cee1db;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.product-card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.product-card p {
+  margin-bottom: 1rem;
+}
+
+.product-card--coming {
+  opacity: 0.85;
+  border-style: dashed;
 }
 
 .posts {
@@ -349,4 +319,58 @@ footer a:hover {
   padding: 2rem 0;
   text-align: center;
   font-size: 0.9rem;
+}
+
+/* Email signup form */
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  max-width: 400px;
+}
+
+.signup-form input[type="email"] {
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  outline: none;
+}
+
+.signup-form input[type="email"]:focus {
+  border-color: #f06543;
+  box-shadow: 0 0 0 2px rgba(240, 101, 67, 0.2);
+}
+
+.signup-form button[type="submit"] {
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background-color: #f06543;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.signup-form button[type="submit"]:hover {
+  background-color: #d0543a;
+}
+
+@media (min-width: 600px) {
+  .signup-form {
+    flex-direction: row;
+  }
+
+  .signup-form input[type="email"] {
+    flex: 2;
+  }
+
+  .signup-form button[type="submit"] {
+    flex: 1;
+  }
 }

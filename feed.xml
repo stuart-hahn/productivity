@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Stuart Hahn – Blog</title>
+    <link>https://stuarthahn.com/</link>
+    <description>Personal blog by Stuart Hahn about healthy productivity, focus, and doing meaningful work without burning out.</description>
+    <atom:link href="https://stuarthahn.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Energy management basics</title>
+      <link>https://stuarthahn.com/posts/energy-management-basics.html</link>
+      <description>How to align your work with your natural energy patterns instead of fighting them.</description>
+      <pubDate>Fri, 28 Feb 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://stuarthahn.com/posts/energy-management-basics.html</guid>
+    </item>
+    <item>
+      <title>Designing calendar boundaries</title>
+      <link>https://stuarthahn.com/posts/designing-calendar-boundaries.html</link>
+      <description>How to block time for deep work and recovery so they aren't optional.</description>
+      <pubDate>Fri, 28 Feb 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://stuarthahn.com/posts/designing-calendar-boundaries.html</guid>
+    </item>
+    <item>
+      <title>The Healthy Productivity Starter Kit</title>
+      <link>https://stuarthahn.com/posts/healthy-productivity-starter-kit.html</link>
+      <description>How to design your days around energy instead of urgency, and a simple kit I use to avoid burnout.</description>
+      <pubDate>Wed, 15 Jan 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://stuarthahn.com/posts/healthy-productivity-starter-kit.html</guid>
+    </item>
+    <item>
+      <title>Protecting your attention in an always-on world</title>
+      <link>https://stuarthahn.com/posts/protecting-your-attention.html</link>
+      <description>Why your calendar, notifications, and environment matter more than motivation—and a few small shifts that help.</description>
+      <pubDate>Tue, 02 Dec 2025 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://stuarthahn.com/posts/protecting-your-attention.html</guid>
+    </item>
+  </channel>
+</rss>

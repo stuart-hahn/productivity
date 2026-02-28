@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Newsletter – Stuart Hahn</title>
+    <meta
+      name="description"
+      content="Sign up for occasional updates on healthy productivity, focus, and meaningful work."
+    />
+    <meta property="og:title" content="Newsletter – Stuart Hahn" />
+    <meta property="og:description" content="Sign up for occasional updates on healthy productivity, focus, and meaningful work." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://stuarthahn.com/newsletter.html" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Newsletter – Stuart Hahn" />
+    <meta name="twitter:description" content="Sign up for occasional updates on healthy productivity, focus, and meaningful work." />
+    <link rel="stylesheet" href="/reset.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
+  </head>
+
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="site-title">Stuart Hahn</a>
+        <nav class="nav">
+          <a href="/">Blog</a>
+          <a href="/about.html">About</a>
+          <a href="/newsletter.html">Newsletter</a>
+          <a href="/products.html">Products</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="container post">
+        <p class="post-meta">Newsletter</p>
+        <h1>Get updates</h1>
+
+        <p>
+          Sign up for occasional updates on healthy productivity, focus, and
+          meaningful work. No spam—just ideas and tools that help.
+        </p>
+
+        <form
+          class="signup-form"
+          action="https://app.convertkit.com/forms/5136133/subscriptions"
+          method="post"
+        >
+          <input
+            type="email"
+            name="email_address"
+            placeholder="Enter your email"
+            required
+            aria-label="Email address"
+          />
+          <button type="submit">Subscribe</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <p>
+        © <span id="year"></span> Stuart Hahn ·
+        <a href="https://www.linkedin.com/in/stuart-a-hahn/">LinkedIn</a> ·
+        <a href="/feed.xml">RSS</a>
+      </p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
