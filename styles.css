@@ -37,12 +37,6 @@ body {
   padding: 2rem 1rem;
 }
 
-.hero {
-  text-align: left;
-  padding: 2rem 1rem 0 1rem;
-  background-color: #cee1db;
-}
-
 section {
   padding: 2rem 0;
 }
@@ -253,4 +247,106 @@ footer a:hover {
   text-transform: uppercase;
   letter-spacing: 2px;
   font-size: 0.825rem;
+}
+
+/* Site chrome */
+.site-header {
+  border-bottom: 1px solid #cee1db;
+  background-color: #ffffff;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.site-title {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: #040303;
+  text-decoration: none;
+}
+
+.nav a {
+  margin-left: 1.5rem;
+  font-size: 0.95rem;
+  color: #575452;
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: #f06543;
+}
+
+.hero {
+  text-align: left;
+  padding: 2.5rem 1rem 2rem 1rem;
+  background-color: #cee1db;
+}
+
+.hero--blog {
+  background-color: #f5f7f6;
+}
+
+.posts {
+  padding: 2rem 0 3rem 0;
+}
+
+.posts h2 {
+  margin-bottom: 1.5rem;
+}
+
+.post-card {
+  padding: 1.5rem 0;
+  border-top: 1px solid #eee;
+}
+
+.post-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.post-card h3 a {
+  color: #040303;
+  text-decoration: none;
+}
+
+.post-card h3 a:hover {
+  color: #f06543;
+}
+
+.post-meta {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #999;
+  margin-bottom: 0.25rem;
+}
+
+.post {
+  padding-top: 2.5rem;
+  padding-bottom: 3rem;
+}
+
+.post h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.post h2 {
+  font-size: 1.35rem;
+  margin-top: 2rem;
+}
+
+.post p {
+  margin-bottom: 1rem;
+}
+
+.site-footer {
+  border-top: 1px solid #cee1db;
+  padding: 2rem 0;
+  text-align: center;
+  font-size: 0.9rem;
 }

@@ -5,135 +5,78 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Unlock your focus, energy, and productivity with the Healthy Productivity Starter Kit. Download it for free today and start living a balanced, productive life."
+      content="Personal blog by Stuart Hahn about healthy productivity, focus, and doing meaningful work without burning out."
     />
-    <title>Healthy Productivity Starter Kit</title>
+    <title>Stuart Hahn – Blog</title>
     <link rel="stylesheet" href="reset.css" />
     <link rel="stylesheet" href="styles.css" />
   </head>
 
   <body>
-    <section class="hero">
-      <div class="container flex">
-        <div class="cta">
-          <p class="tag">Free Download</p>
-          <h1>The Healthy Productivity Starter Kit</h1>
-          <p class="tagline">
-            Discover simple tools to reclaim your time, protect your energy, and
-            stay productive—without burning out.
-          </p>
-          <form
-            action="https://app.kit.com/forms/5136133/subscriptions"
-            class="seva-form formkit-form"
-            method="post"
-            data-sv-form="5136133"
-            data-uid="c4e7e415bb"
-            data-format="inline"
-            data-version="5"
-            data-options='{"settings":{"after_subscribe":{"action":"message","success_message":"Success! Now check your email to confirm your subscription and receive the Healthy Productivity Starter Kit."}}}'
-          >
-            <div>
-              <ul
-                class="formkit-alert formkit-alert-error"
-                data-element="errors"
-                data-group="alert"
-              ></ul>
-              <div class="seva-fields formkit-fields">
-                <input
-                  class="formkit-input"
-                  name="email_address"
-                  aria-label="Enter your email..."
-                  placeholder="Enter your email..."
-                  required
-                  type="email"
-                />
-                <button data-element="submit" class="formkit-submit">
-                  Get the Free Guide
-                </button>
-              </div>
-            </div>
-          </form>
-        </div>
-        <img
-          src="./Cover.png"
-          alt="Healthy Productivity Starter Kit cover image"
-        />
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="/" class="site-title">Stuart Hahn</a>
+        <nav class="nav">
+          <a href="/">Blog</a>
+          <a href="/about.html">About</a>
+        </nav>
       </div>
-    </section>
+    </header>
 
-    <section class="guide-details">
-      <div class="container">
-        <p class="section-description">Guide Details</p>
-        <h2>In this guide, you’ll learn:</h2>
-        <ul>
-          <li>
-            <strong>Reduce distractions and reset your mind</strong> using a
-            10-minute mindfulness exercise that clears the way for a productive
-            day.
-          </li>
-          <br />
-          <li>
-            <strong>Structure your day for peak energy</strong> by aligning your
-            most important tasks with your natural energy patterns.
-          </li>
-          <br />
-          <li>
-            <strong>Clarify your priorities and stay focused</strong> with daily
-            journaling prompts that keep you grounded and intentional.
-          </li>
-          <br />
-          <li>
-            <strong>Protect your energy and avoid burnout</strong> by adopting
-            sustainable productivity practices that actually work.
-          </li>
-          <br />
-        </ul>
-        <p class="info">
-          This guide isn’t about hustling harder.<br />It’s about working
-          smarter and living better.
-        </p>
-      </div>
-    </section>
-    <section class="testimonials">
-      <div class="container">
-        <h2>What Others Are Saying</h2>
-        <blockquote>
-          "This starter kit transformed the way I manage my day. Highly
-          recommend!"<br />
-          - <em>Jenni M.</em>
-        </blockquote>
-        <blockquote>
-          "Love the simplicity and effectiveness of these tools. Will definitely
-          use this."<br />
-          - <em>Pasquale C.</em>
-        </blockquote>
-      </div>
-    </section>
-    <section class="faq">
-      <div class="container">
-        <h2>Frequently Asked Questions</h2>
-        <dl>
-          <dt>Is this really free?</dt>
-          <dd>
-            Yes! This guide is completely free with no hidden fees or catches.
-          </dd>
-          <dt>What will I learn from this guide?</dt>
-          <dd>
-            You'll learn simple, actionable strategies to reclaim your time,
-            protect your energy, and avoid burnout.
-          </dd>
-        </dl>
-      </div>
-    </section>
-    <section>
-      <footer class="container">
-        <p>
-          Copyright Stuart Hahn |
-          <a href="https://www.linkedin.com/in/stuart-a-hahn/"
-            >Follow me on LinkedIn</a
-          >
-        </p>
-      </footer>
-    </section>
+    <main>
+      <section class="hero hero--blog">
+        <div class="container">
+          <p class="tag">Writing about work that feels good</p>
+          <h1>Healthy productivity, focus, and a meaningful life.</h1>
+          <p class="tagline">
+            Essays and notes on attention, energy, and building a career that
+            doesn’t burn you out.
+          </p>
+        </div>
+      </section>
+
+      <section class="posts">
+        <div class="container">
+          <h2>Latest posts</h2>
+
+          <article class="post-card">
+            <p class="post-meta">Jan 15, 2026 · Healthy Productivity</p>
+            <h3>
+              <a href="/posts/healthy-productivity-starter-kit.html">
+                The Healthy Productivity Starter Kit
+              </a>
+            </h3>
+            <p>
+              How to design your days around energy instead of urgency, and a
+              simple kit I use to avoid burnout.
+            </p>
+          </article>
+
+          <article class="post-card">
+            <p class="post-meta">Dec 2, 2025 · Focus</p>
+            <h3>
+              <a href="/posts/protecting-your-attention.html">
+                Protecting your attention in an always-on world
+              </a>
+            </h3>
+            <p>
+              Why your calendar, notifications, and environment matter more than
+              motivation—and a few small shifts that help.
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="container site-footer">
+      <p>
+        © <span id="year"></span> Stuart Hahn ·
+        <a href="https://www.linkedin.com/in/stuart-a-hahn/">LinkedIn</a>
+      </p>
+    </footer>
+
+    <script>
+      document.getElementById("year").textContent = new Date().getFullYear();
+    </script>
   </body>
 </html>
