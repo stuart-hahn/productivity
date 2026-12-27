@@ -432,6 +432,25 @@ section {
   font-weight: 550;
 }
 
+.big-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+  align-items: center;
+  padding-block: 4rem 3.5rem;
+  border-bottom: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.big-result h3 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.02;
+  color: var(--pen);
+}
+
+.big-result p + p {
+  margin-top: 1rem;
+}
+
 .duties {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -919,6 +938,7 @@ section {
   .lesson-grid,
   .projects,
   .essay-cards,
+  .big-result,
   .duties,
   .parks-text {
     grid-template-columns: minmax(0, 1fr);
