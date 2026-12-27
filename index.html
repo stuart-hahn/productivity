@@ -69,37 +69,48 @@
       <section class="lesson" id="lesson">
         <div class="wrap">
           <p class="sign">Joshua Tree</p>
-          <h2>Why AI gives you a different answer each time</h2>
+          <h2>Train the new hire</h2>
           <div class="lesson-grid">
-            <div>
+            <div class="lesson-intro">
               <p>
-                A language model writes by guessing the next word, and before each guess it holds a small, lopsided lottery. Every candidate gets a score. The scores become odds, and then somebody has to win.
+                Your new park ranger is an AI. It started this morning, and so far it hasn't admitted there's anything it doesn't know.
               </p>
               <p>
-                There's a setting called temperature that decides how lopsided the lottery is. Turn it down and the favorite wins nearly every time, which is dependable and a little dull. Turn it up and the long shots start coming in.
-              </p>
-              <p>
-                Go ahead and drag it to both ends and run it a few times. If I were sorting job applications I'd want it way down. If I were naming a fantasy football team, I'd want to see what's at the other end.
+                This is the first hike it planned. Three things in it would ruin the day, so tap one and tell the ranger what to do about it.
               </p>
             </div>
-            <div class="card">
-              <p class="prompt">"It's third and 12, so the offense will ____."</p>
-              <ul class="bars">
-                <li><span>pass</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
-                <li><span>throw</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
-                <li><span>run</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
-                <li><span>punt</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
-                <li><span>dance</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
-              </ul>
-              <div class="control">
-                <label for="temperature">Temperature <output id="temperature-value" for="temperature">1.0</output></label>
-                <input id="temperature" type="range" min="0.2" max="3" step="0.1" value="1" />
+            <div class="card" id="ranger">
+              <div class="ranger-says">
+                <svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true">
+                  <rect x="18" y="30" width="44" height="38" rx="9" fill="#9fd0cf" />
+                  <path d="M6 32Q40 20 74 32Q40 40 6 32z" fill="#8a5a34" /><path d="M22 28Q24 8 34 12Q40 16 46 12Q56 8 58 28Q40 34 22 28z" fill="#a8713f" /><path d="M22 27Q40 33 58 27" fill="none" stroke="#55382a" stroke-width="4" />
+                  <circle cx="31" cy="47" r="4" fill="#062a2e" /><circle cx="49" cy="47" r="4" fill="#062a2e" />
+                  <path class="grin" d="M29 56Q40 66 51 56z" fill="#062a2e" /><path class="calm" d="M32 58Q40 63 48 58" fill="none" stroke="#062a2e" stroke-width="3" stroke-linecap="round" />
+                </svg>
+                <p class="request">"It's August. Plan my parents a day hike in Joshua Tree."</p>
               </div>
-              <button class="button" id="run" type="button">Run it 10 times</button>
-              <p class="result" id="result" role="status"></p>
-              <p class="soft">I made up the five scores. The math that turns them into odds is real.</p>
+              <ul class="plan">
+                <li><button type="button" data-topic="trail" aria-pressed="false"><b>Trail</b> <span>The 19-mile one. It has the best reviews.</span></button></li>
+                <li><button type="button" data-topic="start" aria-pressed="false"><b>Start</b> <span>12 noon, so everyone can sleep in.</span></button></li>
+                <li><button type="button" data-topic="bring" aria-pressed="false"><b>Bring</b> <span>Hats and sunscreen.</span></button></li>
+                <li><button type="button" data-topic="lunch" aria-pressed="false"><b>Lunch</b> <span>The summit cafe. Try the soup.</span></button></li>
+              </ul>
+              <div class="coach" tabindex="-1">
+                <p class="say" role="status">Which line would you fix first?</p>
+                <div class="choices"></div>
+                <button class="button next" type="button" hidden></button>
+              </div>
+            </div>
+            <div class="skill-file">
+              <p class="skill-name">planning-day-hikes <span>SKILL.md</span></p>
+              <ol class="skill-rules"></ol>
+              <p class="skill-count">Nothing written yet</p>
             </div>
           </div>
+          <p class="lesson-note">
+            The ranger's answers were written ahead of time, and no AI is running on this page. Real AI tools do make mistakes like these. The skills we use at Socotra are the same idea, except that they write insurance products. (<a href="/posts/write-your-first-ai-skill.html">Here's how to write one for your own job.</a>)
+          </p>
+          <noscript><p>This lesson needs JavaScript. The essay linked above covers the same idea.</p></noscript>
         </div>
         <img class="ground" src="/art/joshua-tree.svg" width="1440" height="460" alt="" loading="lazy" />
       </section>
@@ -111,45 +122,45 @@
             <p class="sign">New River Gorge</p>
             <h2>What I do at Socotra</h2>
             <p class="intro">
-              I'm the implementations lead. I coach seven solutions engineers across 10 to 15 live projects, for large insurers that include national names.
+              I'm the functional lead, and I coach our seven solutions engineers. The customers are large insurers, and you'd recognize some of them.
             </p>
           </div>
         </div>
         <div class="wrap">
           <div class="big-result">
-            <h3>Weeks and months of work, down to hours and days</h3>
+            <h3>Configuration used to take weeks or months. Now it takes hours or days.</h3>
             <div>
               <p>
-                Configuring an insurance product used to be manual from end to end. I helped lead the team that built our Claude skills, which write product configuration and plugin code, and now all of solutions engineering uses them.
+                Setting up an insurance product was all done by hand. Now the whole solutions engineering team uses AI skills that write the configuration and the plugin code. Part of my job is making sure everyone on the team knows how to get the most out of them.
               </p>
               <p>
-                The work got better as well as faster. We put the extra time into trying several approaches and hunting down edge cases, so what we hand over is tested, clearly commented and built to last. (<a href="/posts/write-your-first-ai-skill.html">I wrote about how to make a skill.</a>)
+                With the time we got back, we test more than one approach and go looking for edge cases. We also leave better comments in the code, so the next team has an easier time picking up the project. (<a href="/posts/write-your-first-ai-skill.html">I wrote about how to make a skill.</a>)
               </p>
             </div>
           </div>
           <dl class="duties">
             <div>
-              <dt>A team that keeps getting faster</dt>
+              <dt>Coaching the solutions engineers</dt>
               <dd>
-                I meet with every solutions engineer, every week, one at a time. We talk about their projects, their tools, and whether the week they've planned would fit inside an actual week. Since I started, projects finish sooner, fewer problems get escalated, and new hires get up to speed faster.
+                Every week I sit down with each engineer and we go through their projects. We also talk about whether the week they've planned would fit inside an actual week. Projects finish sooner than they did when I started, and fewer of them get escalated. New hires are getting up to speed faster too.
               </dd>
             </div>
             <div>
-              <dt>Life insurance, live at a major carrier</dt>
+              <dt>A life insurance launch</dt>
               <dd>
-                It's the launch I'm proudest of. The billing cycles were complex, the moratorium rules were full of edge cases, and I helped the team get it live. I've joined several other implementations and helped them succeed, too.
+                This one was for a major carrier, and it's the launch I'm proudest of. The billing cycles were complicated, and the moratorium rules kept turning up edge cases. I helped get it live. I've joined several other implementations and helped those along too.
               </dd>
             </div>
             <div>
-              <dt>Presales that turns into signed deals</dt>
+              <dt>Presales</dt>
               <dd>
-                I join the conversation before there's a contract, and it has paid off more than once. One of those deals was a pet insurance product for a national carrier.
+                I also join sales conversations before there's a contract. One that turned into a signed deal was a pet insurance product for a national carrier.
               </dd>
             </div>
             <div>
-              <dt>One checklist everybody can follow</dt>
+              <dt>A process people can follow</dt>
               <dd>
-                Our implementation process was big, clunky and hard to use. I rewrote it, and now anyone can follow it: one checklist, four phases, clear milestones, and a link to the right template at the step that needs it. Then I went into the Confluence, <a href="/posts/documentation-for-people-and-ai.html">which is its own story</a>.
+                Our implementation process was so big and clunky that it was hard to use. I rewrote it as a checklist anyone can follow. It has four phases with milestones in each, and it links to a template at the step where you'd need one. After that I started on the Confluence, <a href="/posts/documentation-for-people-and-ai.html">which is its own story</a>.
               </dd>
             </div>
           </dl>
@@ -202,12 +213,12 @@
             <li><a href="/posts/write-your-first-ai-skill.html">
               <img src="/photos/sequoia.jpg" width="1200" height="752" alt="A giant sequoia with a hollow burned into its base." loading="lazy" />
               <h3>The new hire who forgets everything</h3>
-              <p>On writing your first AI skill, which is a way of explaining something for the last time.</p>
+              <p>How to write your first AI skill, so you can stop explaining the same thing every morning.</p>
             </a></li>
             <li><a href="/posts/documentation-for-people-and-ai.html">
               <img src="/photos/palms.jpg" width="1200" height="752" alt="Fan palms wearing thick, shaggy skirts of dead leaves." loading="lazy" />
               <h3>Something is growing in the wiki</h3>
-              <p>Notes from inside a company's documentation, for the people and the machines who have to find their way through it.</p>
+              <p>On cleaning up a company wiki so that people and AI tools can both find things in it.</p>
             </a></li>
             <li><a href="/posts/training-people-remember.html">
               <img src="/photos/new-river-gorge.jpg" width="1200" height="752" alt="The New River Gorge Bridge on a grey day, seen from an empty rock overlook." loading="lazy" />
@@ -237,7 +248,7 @@
             <li>
               <h3><a href="https://github.com/stuart-hahn/healthy">Workout tracker</a></h3>
               <p>
-                It suggests what to lift next, shows you why, and lets you overrule it. I set the repo up so a small team of AI agents can work on it, each with its own job.
+                It suggests what to lift next and shows you why. You can overrule it. I set the repo up so a small team of AI agents can work on it, each with its own job.
               </p>
             </li>
           </ul>
@@ -255,7 +266,7 @@
               <span class="soft">2025 to now</span>
               <div>
                 <h3>Socotra</h3>
-                <p>Senior solutions engineer and implementations lead. I coach seven solutions engineers across 10 to 15 live projects, and helped lead the team that built our Claude skills.</p>
+                <p>Senior Solutions Engineer (Implementations Lead). I'm the functional lead on a team that also has a technical lead. Most of my work goes into improving our processes and standards.</p>
               </div>
             </li>
             <li>
@@ -302,7 +313,7 @@
           <div class="parks-text">
             <h2>When I'm not at a desk</h2>
             <p>
-              My wife and I are trying to visit every national park. In 2026 we crossed off five: Joshua Tree, Shenandoah, New River Gorge, Sequoia and Kings Canyon. You've been walking through them on the way down this page.
+              My wife and I are trying to visit every national park. In 2026 we crossed off five: Joshua Tree, Shenandoah, New River Gorge, Sequoia and Kings Canyon. Most of the pictures on this page come from those trips.
             </p>
           </div>
           <div class="photos">
