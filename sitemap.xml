@@ -2,47 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://stuarthahn.com/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://stuarthahn.com/about.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://stuarthahn.com/writing.html</loc>
   </url>
   <url>
-    <loc>https://stuarthahn.com/newsletter.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://stuarthahn.com/posts/write-your-first-ai-skill.html</loc>
   </url>
   <url>
-    <loc>https://stuarthahn.com/products.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <loc>https://stuarthahn.com/posts/documentation-for-people-and-ai.html</loc>
   </url>
   <url>
-    <loc>https://stuarthahn.com/get-starter-kit.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://stuarthahn.com/posts/healthy-productivity-starter-kit.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://stuarthahn.com/posts/protecting-your-attention.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://stuarthahn.com/posts/energy-management-basics.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://stuarthahn.com/posts/designing-calendar-boundaries.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
+    <loc>https://stuarthahn.com/posts/training-people-remember.html</loc>
   </url>
 </urlset>

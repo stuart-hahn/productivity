@@ -3,122 +3,286 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stuart Hahn, solutions engineer</title>
     <meta
       name="description"
-      content="Personal blog by Stuart Hahn about healthy productivity, focus, and doing meaningful work without burning out."
+      content="Stuart Hahn teaches people how to use technology. Senior solutions engineer and implementations lead at Socotra."
     />
-    <meta property="og:title" content="Stuart Hahn – Blog" />
-    <meta property="og:description" content="Personal blog by Stuart Hahn about healthy productivity, focus, and doing meaningful work without burning out." />
+    <meta property="og:title" content="Stuart Hahn, solutions engineer" />
+    <meta
+      property="og:description"
+      content="I teach people how to use technology. Senior solutions engineer and implementations lead at Socotra."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://stuarthahn.com/" />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Stuart Hahn – Blog" />
-    <meta name="twitter:description" content="Personal blog by Stuart Hahn about healthy productivity, focus, and doing meaningful work without burning out." />
-    <title>Stuart Hahn – Blog</title>
-    <link rel="alternate" type="application/rss+xml" title="Stuart Hahn – Blog" href="/feed.xml" />
-    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
-    <link rel="stylesheet" href="/reset.css" />
-    <link rel="stylesheet" href="/styles.css" />
+    <link rel="canonical" href="https://stuarthahn.com/" />
+    <link rel="alternate" type="application/rss+xml" title="Writing by Stuart Hahn" href="/feed.xml" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/home.css" />
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
+    <script defer src="/lesson.js"></script>
   </head>
 
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="/" class="site-title">Stuart Hahn</a>
-        <nav class="nav">
-          <a href="/">Blog</a>
-          <a href="/about.html">About</a>
-          <a href="/newsletter.html">Newsletter</a>
-          <a href="/products.html">Products</a>
+    <div class="field">
+      <header class="wrap top">
+        <a class="name" href="/">Stuart Hahn</a>
+        <nav aria-label="Main">
+          <a href="#lesson">Lesson</a>
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="/writing.html">Writing</a>
         </nav>
+      </header>
+
+      <div class="wrap opening">
+        <div>
+          <h1>I teach people how to use technology.</h1>
+          <p>
+            I'm a senior solutions engineer and implementations lead at Socotra,
+            which makes the core software insurance companies run on. That's a title with a lot of nouns in it. Mostly it means I sit down with people and a system they've just met, and I stay until they can run it without me.
+          </p>
+          <p>
+            I've been doing some version of this since I taught high school English. In between, I taught strangers on the internet to win at Madden and built an AI tool that helped recruiters get through a mountain of job applications.
+          </p>
+          <div class="actions">
+            <a class="button" href="#lesson">Take a two-minute lesson</a>
+            <a href="https://www.linkedin.com/in/stuart-a-hahn/">Message me on LinkedIn</a>
+          </div>
+        </div>
+
+        <svg
+          class="play"
+          viewBox="0 0 520 520"
+          role="img"
+          aria-label="A football play diagram of Stuart's career: English teacher in 2012, Twitch in 2013, Smart Madden in 2016, Speak_ in 2022, Socotra in 2025."
+        >
+          <g class="defender">
+            <path d="M300 408l22 22m0-22l-22 22" />
+            <path d="M440 330l22 22m0-22l-22 22" />
+            <path d="M60 196l22 22m0-22l-22 22" />
+            <path d="M190 70l22 22m0-22l-22 22" />
+          </g>
+          <path class="route" pathLength="1" d="M60 470V360L250 290L190 170L400 62" />
+          <path class="tip" d="M372 58L402 61L387 87" />
+          <g>
+            <circle class="stop" cx="60" cy="470" r="13" />
+            <circle class="stop" cx="60" cy="360" r="13" />
+            <circle class="stop" cx="250" cy="290" r="13" />
+            <circle class="stop" cx="190" cy="170" r="13" />
+          </g>
+          <text x="86" y="468">English teacher</text>
+          <text class="year" x="86" y="489">2012</text>
+          <text x="86" y="372">Twitch</text>
+          <text class="year" x="86" y="393">2013</text>
+          <text x="276" y="288">Smart Madden</text>
+          <text class="year" x="276" y="309">2016</text>
+          <text x="216" y="182">Speak_</text>
+          <text class="year" x="216" y="203">2022</text>
+          <text x="418" y="58">Socotra</text>
+          <text class="year" x="418" y="79">2025</text>
+        </svg>
       </div>
-    </header>
+    </div>
 
     <main>
-      <section class="hero hero--blog">
-        <div class="container">
-          <p class="tag">Free download</p>
-          <h1>Get the Healthy Productivity Starter Kit</h1>
-          <p class="tagline">
-            Morning reflection prompts, a calendar template, and energy check-ins—tools to protect your attention and make focus the default.
-          </p>
-          <a href="/get-starter-kit.html" class="cta-button">Get the free kit</a>
-          <p class="hero-subtext">
-            Or <a href="/newsletter.html">subscribe for updates</a> on healthy productivity and meaningful work.
-          </p>
+      <section class="lesson" id="lesson">
+        <div class="wrap">
+          <h2>Why AI gives you a different answer each time</h2>
+          <div class="lesson-grid">
+            <div>
+              <p>
+                A language model writes by guessing the next word, and before each guess it holds a small, lopsided lottery. Every candidate gets a score. The scores become odds, and then somebody has to win.
+              </p>
+              <p>
+                There's a setting called temperature that decides how lopsided the lottery is. Turn it down and the favorite wins nearly every time, which is dependable and a little dull. Turn it up and the long shots start coming in.
+              </p>
+              <p>
+                Go ahead and drag it to both ends and run it a few times. If I were sorting job applications I'd want it way down. If I were naming a fantasy football team, I'd want to see what's at the other end.
+              </p>
+            </div>
+            <div>
+              <p class="prompt">"It's third and 12, so the offense will ____."</p>
+              <ul class="bars">
+                <li><span>pass</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
+                <li><span>throw</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
+                <li><span>run</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
+                <li><span>punt</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
+                <li><span>dance</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
+              </ul>
+              <div class="control">
+                <label for="temperature">Temperature <output id="temperature-value" for="temperature">1.0</output></label>
+                <input id="temperature" type="range" min="0.2" max="3" step="0.1" value="1" />
+              </div>
+              <button class="button" id="run" type="button">Run it 10 times</button>
+              <p class="result" id="result" role="status"></p>
+              <p class="soft">I made up the five scores. The math that turns them into odds is real.</p>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="posts">
-        <div class="container">
-          <h2>Latest posts</h2>
+      <section id="work">
+        <div class="wrap">
+          <h2>What I do at Socotra</h2>
+          <p class="intro soft">
+            The customers are large insurers, some of them names you'd recognize. I've worked with them from presales through implementation.
+          </p>
+          <dl class="results duties">
+            <div>
+              <dt>I coach the solutions engineers</dt>
+              <dd>
+                Every week I sit down with each of our SEs, one at a time. We talk about their projects and their tools, and about whether the week they've planned would fit inside an actual week. I've also trained customer teams, and walked two new hires through those first strange days when nobody tells you which meetings matter.
+              </dd>
+            </div>
+            <div>
+              <dt>I build with customers</dt>
+              <dd>
+                On a lot of projects I've been there for the whole thing: asking the questions in discovery, designing the configuration, writing the code, and then teaching the customer's team to drive it once I'm gone.
+              </dd>
+            </div>
+            <div>
+              <dt>I'm rolling out AI</dt>
+              <dd>
+                I run several of our AI projects, the move to Claude among them. What has helped most is custom skills. A skill is a page of instructions the AI reads when a certain job comes up, and ours know how to write product configuration and plugin code for Socotra. (<a href="/posts/write-your-first-ai-skill.html">I wrote about how to make one.</a>)
+              </dd>
+            </div>
+            <div>
+              <dt>I fix the process</dt>
+              <dd>
+                I rewrote our implementation SOP from top to bottom so that people would use it, and then kept going through dozens of templates and procedures. After that I went into the Confluence, <a href="/posts/documentation-for-people-and-ai.html">which is its own story</a>.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-          <article class="post-card">
-            <p class="post-meta">Feb 28, 2026 · Energy</p>
-            <h3>
-              <a href="/posts/energy-management-basics.html">
-                Energy management basics
-              </a>
-            </h3>
-            <p>
-              How to align your work with your natural energy patterns instead
-              of fighting them.
-            </p>
-          </article>
+      <section class="after" id="speak">
+        <div class="wrap">
+          <h2>What I got done at Speak_</h2>
+          <p class="intro soft">
+            I was there from 2022 to 2024. I started out running the software engineering program and ended up running product and operations.
+          </p>
+          <dl class="results">
+            <div>
+              <dt>25+ hours</dt>
+              <dd>
+                What recruiters got back on every 1,000 applications, once the AI screening tool I developed was doing the first pass.
+              </dd>
+            </div>
+            <div>
+              <dt>Nearly 50%</dt>
+              <dd>
+                Of Roblox's new-grad and intern software engineering hires came through Speak_ Roblox. I led that product from one end to the other.
+              </dd>
+            </div>
+            <div>
+              <dt>50 to 300+</dt>
+              <dd>
+                Monthly enrollment in the software engineering program, before and after I automated the CRM and started paying attention to the analytics.
+              </dd>
+            </div>
+            <div>
+              <dt>40,000+</dt>
+              <dd>
+                Applications that went through a system I put together out of Airtable and JavaScript. It cut the manual screening in half.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
 
-          <article class="post-card">
-            <p class="post-meta">Feb 28, 2026 · Boundaries</p>
-            <h3>
-              <a href="/posts/designing-calendar-boundaries.html">
-                Designing calendar boundaries
-              </a>
-            </h3>
-            <p>
-              How to block time for deep work and recovery so they aren’t
-              optional.
-            </p>
-          </article>
+      <section class="lesson" id="projects">
+        <div class="wrap">
+          <h2>Side projects</h2>
+          <ul class="projects">
+            <li>
+              <h3><a href="https://github.com/stuart-hahn/count-the-outs">Count the outs</a></h3>
+              <p>
+                A Texas Hold'em trainer that's honest with you. Some poker decisions are provably right and some just match the usual advice, and it tells you which kind you made.
+              </p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/stuart-hahn/car-detailing">Car detailing checklist</a></h3>
+              <p>
+                For people who clean cars in driveways with no signal, so it works offline. The repo also has a map in it for AI coding agents, so they don't have to read everything to change one thing.
+              </p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/stuart-hahn/healthy">Workout tracker</a></h3>
+              <p>
+                It suggests what to lift next, shows you why, and lets you overrule it. I set the repo up so a small team of AI agents can work on it, each with its own job.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
 
-          <article class="post-card">
-            <p class="post-meta">Jan 15, 2026 · Healthy Productivity</p>
-            <h3>
-              <a href="/posts/healthy-productivity-starter-kit.html">
-                The Healthy Productivity Starter Kit
-              </a>
-            </h3>
-            <p>
-              How to design your days around energy instead of urgency, and a
-              simple kit I use to avoid burnout.
-            </p>
-          </article>
-
-          <article class="post-card">
-            <p class="post-meta">Dec 2, 2025 · Focus</p>
-            <h3>
-              <a href="/posts/protecting-your-attention.html">
-                Protecting your attention in an always-on world
-              </a>
-            </h3>
-            <p>
-              Why your calendar, notifications, and environment matter more than
-              motivation—and a few small shifts that help.
-            </p>
-          </article>
+      <section id="experience">
+        <div class="wrap">
+          <h2>Experience</h2>
+          <ol class="jobs">
+            <li>
+              <span class="soft">2025 to now</span>
+              <div>
+                <h3>Socotra</h3>
+                <p>Senior solutions engineer and implementations lead. I coach the SE team and run our AI rollout.</p>
+              </div>
+            </li>
+            <li>
+              <span class="soft">2022 to 2024</span>
+              <div>
+                <h3>Speak_</h3>
+                <p>Head of product and operations. Before that, program director for software engineering.</p>
+              </div>
+            </li>
+            <li>
+              <span class="soft">2017 to 2019</span>
+              <div>
+                <h3>Curse</h3>
+                <p>Community manager. I ran operations for pro Madden tournaments with 10,000+ viewers.</p>
+              </div>
+            </li>
+            <li>
+              <span class="soft">2016 to 2019</span>
+              <div>
+                <h3>Smart Madden</h3>
+                <p>Founder and co-president of a subscription site that taught people to play Madden.</p>
+              </div>
+            </li>
+            <li>
+              <span class="soft">2013 to 2016</span>
+              <div>
+                <h3>Twitch</h3>
+                <p>Partnered broadcaster with 16,000+ followers. I was the second Madden streamer to become a partner.</p>
+              </div>
+            </li>
+            <li>
+              <span class="soft">2012 to 2013</span>
+              <div>
+                <h3>Duval County Public Schools</h3>
+                <p>English teacher at Englewood High School in Jacksonville. I helped the school go from a D rating to a B.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </section>
     </main>
 
-    <footer class="container site-footer">
-      <p>
-        © <span id="year"></span> Stuart Hahn ·
-        <a href="https://www.linkedin.com/in/stuart-a-hahn/">LinkedIn</a> ·
-        <a href="/feed.xml">RSS</a>
-      </p>
-    </footer>
-
-    <script>
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+    <div class="field">
+      <section class="wrap contact" id="contact">
+        <h2>Let's talk</h2>
+        <p>
+          Maybe you've got a rollout that has gone quiet in the bad way, or a team looking at new software with their arms crossed. Tell me about it. I like this part.
+        </p>
+        <a class="button" href="https://www.linkedin.com/in/stuart-a-hahn/">Message me on LinkedIn</a>
+        <footer>
+          <span>Stuart Hahn, Raleigh-Durham, NC</span>
+          <a href="https://github.com/stuart-hahn">GitHub</a>
+          <a href="/writing.html">Writing</a>
+        </footer>
+      </section>
+    </div>
   </body>
 </html>
