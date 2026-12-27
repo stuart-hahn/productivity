@@ -220,8 +220,17 @@ h1 {
   max-width: 14ch;
 }
 
-.opening .sign {
-  margin-block: clamp(1rem, 2.5vw, 2rem) 1rem;
+.opening h1 {
+  margin-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+.park-note {
+  text-wrap: balance;
+  max-width: 21rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1.45;
 }
 
 .opening h1 + p {
