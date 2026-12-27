@@ -22,6 +22,7 @@
     <link rel="stylesheet" href="/home.css" />
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
     <script defer src="/lesson.js"></script>
+    <script defer src="/hike.js"></script>
   </head>
 
   <body>
@@ -342,6 +343,12 @@
     </main>
 
     <div class="field camp">
+      <svg class="fireside" viewBox="0 0 1440 460" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <defs><radialGradient id="glow"><stop offset="0" stop-color="#ffcf4a" stop-opacity=".55" /><stop offset="1" stop-color="#ffcf4a" stop-opacity="0" /></radialGradient></defs>
+        <g class="fire"><ellipse class="glow" cx="810" cy="398" rx="190" ry="110" fill="url(#glow)" /><path class="flame" d="M810 350C832 374 834 390 826 406H794C784 388 800 378 810 350z" fill="#ff6f4e" /><path class="flame inner" d="M811 374C822 388 822 396 818 406H802C798 396 806 388 811 374z" fill="#ffe03a" /></g>
+        <path d="M786 412L834 404M786 404L834 412" stroke="#8b7f70" stroke-width="8" />
+        <g class="resting"><g transform="translate(738 412) scale(0.62 .62)"><path d="M0-8L34-20L46 0" stroke="#062a2e" stroke-width="12" /><path d="M-2-46V-14" stroke="#ffe3a3" stroke-width="25" /><circle cx="2" cy="-76" r="14" fill="#2a1a16" /><path d="M4-42L30-38" stroke="#ffe3a3" stroke-width="9" /><path d="M28-38L74-50" stroke="#8b7f70" stroke-width="4" /><rect x="68" y="-58" width="14" height="12" rx="4" fill="#fff6e0" /></g><g transform="translate(882 412) scale(-0.62 .62)"><path d="M0-8L34-20L46 0" stroke="#062a2e" stroke-width="12" /><path d="M-2-46V-14" stroke="#ff6f4e" stroke-width="25" /><circle cx="2" cy="-76" r="14" fill="#5b2f20" /><path d="M4-42L30-38" stroke="#ff6f4e" stroke-width="9" /><path d="M28-38L74-50" stroke="#8b7f70" stroke-width="4" /><rect x="68" y="-58" width="14" height="12" rx="4" fill="#fff6e0" /></g></g>
+      </svg>
       <section class="wrap contact" id="contact">
         <h2>Let's talk</h2>
         <p>
@@ -355,5 +362,19 @@
         </footer>
       </section>
     </div>
+    <nav class="hike" aria-label="Trail" hidden>
+      <div class="walked"></div>
+      <a href="#lesson"><span>Lesson</span></a>
+      <a href="#work"><span>Socotra</span></a>
+      <a href="#speak"><span>Speak_</span></a>
+      <a href="#writing"><span>Essays</span></a>
+      <a href="#experience"><span>Experience</span></a>
+      <a href="#parks"><span>Parks</span></a>
+      <a href="#contact"><span>Camp</span></a>
+      <div class="party" aria-hidden="true">
+        <span class="bubble"></span>
+        <svg viewBox="0 0 120 130" fill="none" stroke-linecap="round"><g transform="translate(34 128)"><path class="leg" d="M0-48V0" /><path class="leg other" d="M0-48V0" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ff6f4e" /><path d="M0-84V-52" stroke="#ffe3a3" stroke-width="24" /><circle cy="-114" r="14" fill="#2a1a16" /><path d="M6-82L20-58" stroke="#ffe3a3" stroke-width="9" /></g><g transform="translate(86 128)"><path class="leg" d="M0-48V0" /><path class="leg other" d="M0-48V0" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ffe3a3" /><path d="M0-84V-52" stroke="#ff6f4e" stroke-width="24" /><circle cy="-114" r="14" fill="#5b2f20" /><path d="M6-82L22-62" stroke="#ff6f4e" stroke-width="9" /></g></svg>
+      </div>
+    </nav>
   </body>
 </html>

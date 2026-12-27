@@ -1021,6 +1021,227 @@ section {
   background: var(--field) url("/art/camp.svg") 85% bottom / max(100%, 52rem) auto no-repeat;
 }
 
+.fireside {
+  position: absolute;
+  bottom: 0;
+  left: calc(85% - 0.85 * max(100%, 52rem));
+  z-index: -1;
+  width: max(100%, 52rem);
+}
+
+.camp {
+  overflow: hidden;
+}
+
+/* The hikers, along the bottom of the screen */
+.hike {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  height: calc(2.1rem + env(safe-area-inset-bottom));
+  background: #0a484a;
+  border-top: 5px solid #5d8a83;
+  transform: translateY(8rem);
+  visibility: hidden;
+  transition: transform 0.6s ease, visibility 0s 0.6s;
+}
+
+.hike.on {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.6s ease;
+}
+
+.walked {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--pen);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hike a {
+  position: absolute;
+  top: -0.75rem;
+  min-width: 2.2rem;
+  height: 2.85rem;
+  padding-top: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--chalk);
+  text-align: center;
+  text-decoration: none;
+  transform: translateX(-50%);
+}
+
+.hike a::before {
+  position: absolute;
+  top: 0.2rem;
+  left: calc(50% - 0.45rem);
+  width: 0.9rem;
+  height: 0.9rem;
+  content: "";
+  background: #0a484a;
+  border: 3px solid #a9c8c0;
+  border-radius: 50%;
+}
+
+.hike a.passed::before {
+  background: var(--field);
+  border-color: #fff;
+}
+
+.hike a:hover span {
+  text-decoration: underline;
+}
+
+.party {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  width: 3.6rem;
+  margin-left: -1.8rem;
+  cursor: pointer;
+}
+
+.party svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.party.back svg {
+  transform: scaleX(-1);
+}
+
+.leg {
+  stroke: #062a2e;
+  stroke-width: 11;
+  transform-origin: 0 -48px;
+  transform: rotate(11deg);
+}
+
+.leg.other {
+  transform: rotate(-11deg);
+}
+
+.walking .leg {
+  animation: stride 0.28s ease-in-out infinite alternate;
+}
+
+.walking .leg.other {
+  animation-direction: alternate-reverse;
+}
+
+.hop svg {
+  animation: hop 0.45s ease-out;
+}
+
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--night);
+  white-space: nowrap;
+  pointer-events: none;
+  background: #fff;
+  border: 2px solid var(--night);
+  border-radius: 0.8rem 0.8rem 0.8rem 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.bubble.flip {
+  right: 50%;
+  left: auto;
+  border-radius: 0.8rem 0.8rem 0;
+}
+
+.bubble.on {
+  opacity: 1;
+}
+
+html:has(.hike.on) {
+  scroll-padding-bottom: 7rem;
+}
+
+/* The fire is lit when the hikers reach it */
+.waiting .fire,
+.waiting .resting {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.waiting.arrived .resting {
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+
+.waiting.arrived .fire {
+  opacity: 1;
+  transition-delay: 1s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flame {
+    transform-origin: 810px 408px;
+    animation: flicker 0.5s ease-in-out infinite alternate;
+  }
+
+  .inner {
+    animation-duration: 0.37s;
+  }
+
+  .glow {
+    animation: glow 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes stride {
+  from {
+    transform: rotate(-26deg);
+  }
+
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+@keyframes hop {
+  40% {
+    translate: 0 -1.1rem;
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1.06, 0.9);
+  }
+
+  to {
+    transform: scale(0.94, 1.14);
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.7;
+  }
+}
+
+@media print {
+  .hike {
+    display: none;
+  }
+}
+
 @media (max-width: 62rem) {
   .hero {
     min-height: 0;
@@ -1067,6 +1288,19 @@ section {
 }
 
 @media (max-width: 52rem) {
+  .party {
+    width: 3.1rem;
+    margin-left: -1.55rem;
+  }
+
+  .hike a span {
+    visibility: hidden;
+  }
+
+  .hike a[aria-current] span {
+    visibility: visible;
+  }
+
   .lesson .card {
     grid-row: auto;
     grid-column: auto;

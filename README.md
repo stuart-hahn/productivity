@@ -7,7 +7,7 @@ The site is built as plain HTML and CSS with no build step or framework.
 
 ## Structure
 
-- `index.html` – portfolio homepage (styles in `home.css`, lesson script in `lesson.js`).
+- `index.html` – portfolio homepage (styles in `home.css`, lesson script in `lesson.js`, the hikers in `hike.js`).
 - `writing.html` – list of articles.
 - `posts/` – individual blog posts as standalone HTML files.
 - `feed.xml` – RSS feed (update when adding new posts).
