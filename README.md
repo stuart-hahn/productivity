@@ -13,6 +13,8 @@ The site is built as plain HTML and CSS with no build step or framework.
 - `feed.xml` – RSS feed (update when adding new posts).
 - `sitemap.xml` – sitemap for SEO.
 - `home.css` – styles for the homepage, writing page and articles.
+- `art/` – drawn park scenes (SVG).
+- `photos/` – park photos, resized for the web with metadata removed.
 - `CNAME` – custom domain configuration for GitHub Pages.
 
 ## Setup

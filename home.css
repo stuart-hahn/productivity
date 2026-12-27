@@ -1,30 +1,32 @@
-@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400..800&display=swap");
 
 :root {
   color-scheme: light dark;
-  --field: #12452f;
-  --chalk: #f6faf7;
-  --chalk-soft: #c5d8cc;
-  --pen: #ffd52e;
-  --bg: #fbfcfb;
-  --panel: #edf2ee;
-  --ink: #12211a;
-  --ink-soft: #4b5c53;
-  --rule: #cbd6cf;
-  --link: #14613f;
-  --bar: #14613f;
+  --field: #083c40;
+  --teal: #0f5c5c;
+  --chalk: #f4f8ee;
+  --chalk-soft: #c4dcd3;
+  --butter: #ffe3a3;
+  --night: #062a2e;
+  --pen: #ffe03a;
+  --bg: #fffaf0;
+  --panel: #f6ebd3;
+  --ink: #062a2e;
+  --ink-soft: #46605f;
+  --rule: #dccfb2;
+  --link: #0b5d5d;
+  --bar: #c4482b;
+  --serif: "Young Serif", Georgia, serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --field: #0f3a28;
-    --bg: #0d1512;
-    --panel: #16211c;
-    --ink: #edf3ef;
-    --ink-soft: #a7b8ae;
-    --rule: #2c3b34;
-    --link: #86d3ab;
-    --bar: #5fb98a;
+    --bg: #07211f;
+    --panel: #0f3231;
+    --ink: #f0f4ea;
+    --ink-soft: #a9c0b9;
+    --rule: #21494a;
+    --link: #9fdccf;
   }
 }
 
@@ -41,7 +43,7 @@ html {
 }
 
 body {
-  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink);
@@ -64,22 +66,21 @@ a {
 }
 
 h1,
-h2 {
-  font-stretch: 112%;
-  font-weight: 750;
-  letter-spacing: -0.02em;
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
   text-wrap: balance;
 }
 
 h2 {
-  font-size: clamp(1.6rem, 3.6vw, 2.3rem);
-  line-height: 1.15;
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.05;
 }
 
 h3 {
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 1.45rem;
+  line-height: 1.15;
 }
 
 .soft {
@@ -92,20 +93,6 @@ h3 {
   isolation: isolate;
   color: var(--chalk);
   background: var(--field);
-}
-
-/* Yard lines, faded out behind the text */
-.field::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  content: "";
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0 87px,
-    rgb(255 255 255 / 0.12) 87px 89px
-  );
-  mask-image: linear-gradient(to right, transparent 52%, #000 68%);
 }
 
 .field a {
@@ -140,33 +127,6 @@ h3 {
   gap: 1.25rem;
 }
 
-.opening {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 3rem;
-  align-items: center;
-  padding-block: 3rem 5rem;
-}
-
-h1 {
-  font-size: clamp(2.5rem, 6vw, 4.3rem);
-  line-height: 1.03;
-}
-
-.opening p {
-  max-width: 34rem;
-  margin-top: 1.4rem;
-  font-size: 1.15rem;
-}
-
-.opening .actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.5rem;
-  align-items: center;
-  margin-top: 2rem;
-}
-
 .button,
 .field .button {
   display: inline-block;
@@ -185,56 +145,110 @@ h1 {
   background: #ffe169;
 }
 
-.play {
-  display: block;
+/* Opening: a career trail through Sequoia and Kings Canyon */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: max(56vw, min(58rem, 100svh));
+  padding-bottom: 3rem;
+  overflow: hidden;
+  color: var(--night);
+  background: #ffa982;
+}
+
+.hero a:not(.button) {
+  color: inherit;
+}
+
+.scene,
+.scene > * {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 100%;
 }
 
-.play text {
-  font-family: inherit;
-  font-size: 19px;
-  font-weight: 650;
-  fill: var(--chalk);
+.scene {
+  z-index: -1;
 }
 
-.play .year {
-  font-size: 16px;
-  font-weight: 450;
-  fill: var(--chalk-soft);
+.scene img {
+  object-fit: cover;
+  object-position: right bottom;
 }
 
-.play .route,
-.play .tip {
+.scene path {
   fill: none;
   stroke: var(--pen);
-  stroke-width: 6;
+  stroke-width: 13;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.play .stop {
-  fill: var(--field);
-  stroke: var(--chalk);
-  stroke-width: 4;
+.scene .edge {
+  stroke: var(--night);
+  stroke-width: 20;
 }
 
-.play .defender {
-  fill: none;
-  stroke: rgb(255 255 255 / 0.32);
-  stroke-width: 4;
-  stroke-linecap: round;
+.scene circle {
+  fill: var(--field);
+  stroke: #fff;
+  stroke-width: 6;
+}
+
+.scene text {
+  font-family: var(--serif);
+  font-size: 25px;
+  fill: #fff;
+}
+
+.scene .year {
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.scene .dark {
+  fill: var(--night);
+}
+
+h1 {
+  font-size: clamp(2.7rem, 5.2vw, 4.7rem);
+  line-height: 1;
+}
+
+.opening h1 {
+  max-width: 14ch;
+}
+
+.opening .sign {
+  margin-block: clamp(1rem, 2.5vw, 2rem) 1rem;
+}
+
+.opening h1 + p {
+  max-width: 27rem;
+  margin-top: 1.1rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  font-weight: 650;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .play .route {
+  .trail {
     stroke-dasharray: 1;
-    animation: draw 1.8s ease-in-out both;
+    animation: draw 2s ease-in-out both;
   }
 
-  .play .tip {
-    animation: appear 0.2s 1.7s both;
+  .tip {
+    animation: appear 0.2s 1.9s both;
   }
 
   @keyframes draw {
@@ -250,6 +264,19 @@ h1 {
   }
 }
 
+/* Wooden park signs */
+.sign {
+  display: inline-block;
+  padding: 0.35rem 2rem 0.4rem 1rem;
+  margin-bottom: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffcf4a;
+  background: #55382a;
+  clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%);
+}
+
 /* Sections */
 section {
   padding-block: 4.5rem;
@@ -260,10 +287,30 @@ section {
   margin-top: 0.9rem;
 }
 
-/* Lesson */
+/* Lesson: Joshua Tree */
 .lesson {
-  background: var(--panel);
+  padding-bottom: 0;
+  color: #fff;
+  background: linear-gradient(#1b549c, #3f86cf);
 }
+
+.ground {
+  display: block;
+  width: 100%;
+  height: clamp(17rem, 32vw, 34rem);
+  margin-top: 1rem;
+  object-fit: cover;
+  object-position: 52% bottom;
+}
+
+.card {
+  --ink-soft: #46605f;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--night);
+  background: #fff4d9;
+  border-radius: 6px;
+}
+
 
 .lesson-grid {
   display: grid;
@@ -333,41 +380,236 @@ section {
   margin-top: 1rem;
 }
 
-/* Results */
-.results {
+/* Socotra: New River Gorge */
+.work {
+  padding-top: 0;
+  color: #f1f3f4;
+  background: #2b3337;
+}
+
+.work a {
+  color: var(--butter);
+}
+
+.view {
+  position: relative;
+  min-height: clamp(30rem, 50vw, 46rem);
+  padding-top: 4.5rem;
+  color: var(--night);
+}
+
+.view > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 60%;
+}
+
+.overlook > img {
+  object-position: 40% 100%;
+}
+
+.view.overlook h2 {
+  max-width: none;
+}
+
+.view.overlook .intro {
+  max-width: 34rem;
+}
+
+.view .wrap {
+  position: relative;
+}
+
+.view h2 {
+  max-width: 10ch;
+}
+
+.view .intro {
+  max-width: 21rem;
+  font-weight: 550;
+}
+
+.duties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 4rem;
+  padding-top: 3.5rem;
+}
+
+.duties dt {
+  margin-bottom: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--butter);
+}
+
+/* Speak_: autumn ridges in Shenandoah, one number each */
+.speak {
+  padding-block: 0;
+  color: var(--night);
+  background: #d49a4a;
+}
+
+.ridges {
+  padding-top: 0;
+}
+
+.ridge {
+  position: relative;
+  padding-block: 1.5rem clamp(4.5rem, 9vw, 8rem);
+  background: #dca552;
+}
+
+.ridge::before {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  left: 0;
+  height: clamp(2.5rem, 7vw, 6.5rem);
+  content: "";
+  background: inherit;
+  mask: url("/art/ridge.svg") bottom / 100% 100% no-repeat;
+}
+
+.ridge:nth-child(even)::before {
+  transform: scaleX(-1);
+}
+
+.ridge:nth-child(2) {
+  background: #cf8348;
+}
+
+.ridge:nth-child(3) {
+  color: #fff;
+  background: #6d4527;
+}
+
+.ridge:nth-child(4) {
+  padding-bottom: 4.5rem;
+  color: #fff;
+  background: #2b3a2c;
+}
+
+.ridge dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem 3rem;
+  align-items: center;
+}
+
+.ridge dt {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6.4vw, 5rem);
+  line-height: 1;
+}
+
+/* Essays */
+.essays {
+  color: var(--night);
+  background: var(--butter);
+}
+
+.essay-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.25rem;
+  list-style: none;
+}
+
+.essay-cards a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.essay-cards a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.essay-cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+.essay-cards p {
+  margin-top: 0.5rem;
+}
+
+.projects-band {
+  color: var(--chalk);
+  background: var(--teal);
+}
+
+.projects-band a {
+  color: var(--butter);
+}
+
+/* Parks */
+.parks {
+  color: var(--night);
+  background: #ffb394;
+}
+
+.parks-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: end;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
   margin-top: 2.25rem;
 }
 
-.results > div {
-  display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 0.5rem 3rem;
-  align-items: baseline;
-  padding-block: 1.6rem;
-  border-top: 1px solid var(--rule);
+.photos figure {
+  position: relative;
 }
 
-.results dt {
-  font-size: clamp(2rem, 5vw, 3.3rem);
-  font-stretch: 112%;
-  font-weight: 750;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+.photos .sign {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0;
+  margin: 0;
+  font-size: 0.95rem;
 }
 
-.results dd {
-  max-width: 36rem;
+.photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
 }
 
-/* Socotra: phrases instead of numbers */
-.duties dt {
-  font-size: clamp(1.3rem, 2.6vw, 1.65rem);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+.photos figure:nth-child(1) img {
+  position: absolute;
+  inset: 0;
+  object-position: 80% 50%;
 }
 
-.after {
-  padding-top: 0;
+.photos figure:nth-child(1) {
+  grid-column: span 2;
+}
+
+.photos figure:nth-child(2) {
+  grid-column: span 4;
+}
+
+.photos figure:nth-child(n + 3) {
+  grid-column: span 2;
+  aspect-ratio: 1;
 }
 
 /* Projects */
@@ -419,45 +661,8 @@ section {
   padding-bottom: 2rem;
 }
 
-@media (max-width: 52rem) {
-  .opening,
-  .lesson-grid,
-  .projects {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .opening {
-    padding-block: 2rem 3.5rem;
-  }
-
-  .field::before {
-    display: none;
-  }
-
-  .play {
-    max-width: 28rem;
-  }
-
-  .lesson-grid,
-  .projects {
-    gap: 2rem;
-  }
-
-  section {
-    padding-block: 3.25rem;
-  }
-
-  .results > div,
-  .jobs li {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
 
 /* Writing index and articles */
-.plain::before {
-  display: none;
-}
-
 .page-title {
   padding-block: 2.5rem 3.5rem;
 }
@@ -615,4 +820,159 @@ section {
 
 .swap td:last-child {
   font-weight: 650;
+}
+
+.articles img,
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.articles {
+  max-width: none;
+}
+
+.articles li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 2.5rem;
+}
+
+.articles img {
+  grid-row: 1 / 3;
+}
+
+.articles h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+}
+
+.cover {
+  position: relative;
+  max-width: 58rem;
+  margin-top: -2.5rem;
+}
+
+.cover .sign {
+  position: relative;
+  margin: -1rem 0 0 1.25rem;
+}
+
+.field:has(+ .cover) .page-title {
+  padding-bottom: 5rem;
+}
+
+/* Contact, at camp */
+.camp {
+  padding-bottom: clamp(13rem, 30vw, 28rem);
+  background: var(--field) url("/art/camp.svg") 85% bottom / max(100%, 52rem) auto no-repeat;
+}
+
+@media (max-width: 62rem) {
+  .hero {
+    min-height: 0;
+    padding-bottom: calc(97.5vw + 1rem);
+  }
+
+  .opening h1 + p {
+    max-width: 34rem;
+  }
+
+  /* Text on the fog, bridge underneath it */
+  .view {
+    min-height: 0;
+    padding-bottom: 66vw;
+    background: #cfd1d6;
+  }
+
+  .overlook {
+    background: #8fbce6;
+  }
+
+  .view > img {
+    top: auto;
+    height: 80vw;
+    mask: linear-gradient(transparent, #000 35%);
+  }
+
+  .view .intro {
+    max-width: 34rem;
+  }
+
+  .scene {
+    top: auto;
+    height: 97.5vw;
+    overflow: hidden;
+  }
+
+  .scene > * {
+    inset: auto 0 0 auto;
+    width: 177.4vw;
+    max-width: none;
+    height: 110.9vw;
+  }
+}
+
+@media (max-width: 52rem) {
+  .lesson-grid,
+  .projects,
+  .essay-cards,
+  .duties,
+  .parks-text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .parks-text {
+    gap: 1rem;
+  }
+
+  section {
+    padding-block: 3.25rem;
+  }
+
+  .scene text {
+    font-size: 33px;
+  }
+
+  .scene .year {
+    font-size: 27px;
+  }
+
+  .ridge dl,
+  .jobs li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photos figure:nth-child(n) {
+    grid-column: span 3;
+    aspect-ratio: 4 / 5;
+  }
+
+  .photos figure:nth-child(5) {
+    grid-column: span 6;
+    aspect-ratio: 3 / 2;
+  }
+
+  .view {
+    padding-top: 3.25rem;
+  }
+
+  .articles li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .articles img {
+    grid-row: auto;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .top nav {
+    gap: 1rem;
+  }
 }

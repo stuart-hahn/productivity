@@ -25,7 +25,22 @@
   </head>
 
   <body>
-    <div class="field">
+    <div class="hero">
+      <div class="scene">
+        <img src="/art/sequoia.svg" width="1440" height="900" alt="" />
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A trail up a mountain that follows Stuart's career: English teacher in 2012, Twitch in 2013, Smart Madden in 2016, Speak_ in 2022, Socotra in 2025.">
+          <path class="trail edge" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
+          <path class="tip edge" d="M1129 221L1171 203L1184 247" />
+          <path class="trail" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
+          <path class="tip" d="M1129 221L1171 203L1184 247" />
+          <circle cx="770" cy="838" r="14" /><circle cx="1120" cy="745" r="14" /><circle cx="1190" cy="612" r="14" /><circle cx="930" cy="520" r="14" />
+          <text class="" x="800" y="852" text-anchor="start">English teacher</text><text class="year " x="800" y="852" dy="1.25em" text-anchor="start">2012</text>
+          <text class="" x="1146" y="776" text-anchor="start">Twitch</text><text class="year " x="1146" y="776" dy="1.25em" text-anchor="start">2013</text>
+          <text class="" x="1128" y="656" text-anchor="middle">Smart Madden</text><text class="year " x="1128" y="656" dy="1.25em" text-anchor="middle">2016</text>
+          <text class="" x="960" y="520" text-anchor="start">Speak_</text><text class="year " x="960" y="520" dy="1.25em" text-anchor="start">2022</text>
+          <text class="dark" x="1096" y="196" text-anchor="end">Socotra</text><text class="year dark" x="1096" y="196" dy="1.25em" text-anchor="end">2025</text>
+        </svg>
+      </div>
       <header class="wrap top">
         <a class="name" href="/">Stuart Hahn</a>
         <nav aria-label="Main">
@@ -35,60 +50,25 @@
           <a href="/writing.html">Writing</a>
         </nav>
       </header>
-
-      <div class="wrap opening">
-        <div>
+      <div class="wrap">
+        <div class="opening">
+          <p class="sign">Sequoia and Kings Canyon</p>
           <h1>I teach people how to use technology.</h1>
           <p>
-            I'm a senior solutions engineer and implementations lead at Socotra,
-            which makes the core software insurance companies run on. That's a title with a lot of nouns in it. Mostly it means I sit down with people and a system they've just met, and I stay until they can run it without me.
-          </p>
-          <p>
-            I've been doing some version of this since I taught high school English. In between, I taught strangers on the internet to win at Madden and built an AI tool that helped recruiters get through a mountain of job applications.
+            I'm a senior solutions engineer and implementations lead at Socotra, which makes the core software insurance companies run on. Mostly that means I sit down with people and a system they've just met, and I stay until they can run it without me.
           </p>
           <div class="actions">
             <a class="button" href="#lesson">Take a two-minute lesson</a>
             <a href="https://www.linkedin.com/in/stuart-a-hahn/">Message me on LinkedIn</a>
           </div>
         </div>
-
-        <svg
-          class="play"
-          viewBox="0 0 520 520"
-          role="img"
-          aria-label="A football play diagram of Stuart's career: English teacher in 2012, Twitch in 2013, Smart Madden in 2016, Speak_ in 2022, Socotra in 2025."
-        >
-          <g class="defender">
-            <path d="M300 408l22 22m0-22l-22 22" />
-            <path d="M440 330l22 22m0-22l-22 22" />
-            <path d="M60 196l22 22m0-22l-22 22" />
-            <path d="M190 70l22 22m0-22l-22 22" />
-          </g>
-          <path class="route" pathLength="1" d="M60 470V360L250 290L190 170L400 62" />
-          <path class="tip" d="M372 58L402 61L387 87" />
-          <g>
-            <circle class="stop" cx="60" cy="470" r="13" />
-            <circle class="stop" cx="60" cy="360" r="13" />
-            <circle class="stop" cx="250" cy="290" r="13" />
-            <circle class="stop" cx="190" cy="170" r="13" />
-          </g>
-          <text x="86" y="468">English teacher</text>
-          <text class="year" x="86" y="489">2012</text>
-          <text x="86" y="372">Twitch</text>
-          <text class="year" x="86" y="393">2013</text>
-          <text x="276" y="288">Smart Madden</text>
-          <text class="year" x="276" y="309">2016</text>
-          <text x="216" y="182">Speak_</text>
-          <text class="year" x="216" y="203">2022</text>
-          <text x="418" y="58">Socotra</text>
-          <text class="year" x="418" y="79">2025</text>
-        </svg>
       </div>
     </div>
 
     <main>
       <section class="lesson" id="lesson">
         <div class="wrap">
+          <p class="sign">Joshua Tree</p>
           <h2>Why AI gives you a different answer each time</h2>
           <div class="lesson-grid">
             <div>
@@ -102,7 +82,7 @@
                 Go ahead and drag it to both ends and run it a few times. If I were sorting job applications I'd want it way down. If I were naming a fantasy football team, I'd want to see what's at the other end.
               </p>
             </div>
-            <div>
+            <div class="card">
               <p class="prompt">"It's third and 12, so the offense will ____."</p>
               <ul class="bars">
                 <li><span>pass</span><span class="track"><span class="fill"></span></span><span class="pct"></span></li>
@@ -121,15 +101,22 @@
             </div>
           </div>
         </div>
+        <img class="ground" src="/art/joshua-tree.svg" width="1440" height="460" alt="" loading="lazy" />
       </section>
 
-      <section id="work">
-        <div class="wrap">
-          <h2>What I do at Socotra</h2>
-          <p class="intro soft">
+      <section class="work" id="work">
+        <div class="view gorge">
+          <img src="/photos/new-river-gorge-fog.jpg" width="2000" height="1150" alt="The New River Gorge Bridge running off into heavy fog, with pine branches in the foreground." loading="lazy" />
+          <div class="wrap">
+            <p class="sign">New River Gorge</p>
+            <h2>What I do at Socotra</h2>
+            <p class="intro">
             The customers are large insurers, some of them names you'd recognize. I've worked with them from presales through implementation.
           </p>
-          <dl class="results duties">
+          </div>
+        </div>
+        <div class="wrap">
+          <dl class="duties">
             <div>
               <dt>I coach the solutions engineers</dt>
               <dd>
@@ -158,42 +145,69 @@
         </div>
       </section>
 
-      <section class="after" id="speak">
-        <div class="wrap">
-          <h2>What I got done at Speak_</h2>
-          <p class="intro soft">
-            I was there from 2022 to 2024. I started out running the software engineering program and ended up running product and operations.
-          </p>
-          <dl class="results">
-            <div>
+      <section class="speak" id="speak">
+        <div class="view overlook">
+          <img src="/photos/shenandoah.jpg" width="2000" height="1167" alt="Evening light on an autumn hillside in Shenandoah, with layers of blue ridges in the distance." loading="lazy" />
+          <div class="wrap">
+            <p class="sign">Shenandoah</p>
+            <h2>What I got done at Speak_</h2>
+            <p class="intro">
+              I was there from 2022 to 2024. I started out running the software engineering program and ended up running product and operations.
+            </p>
+          </div>
+        </div>
+        <div class="ridges">
+            <div class="ridge"><dl class="wrap">
               <dt>25+ hours</dt>
               <dd>
                 What recruiters got back on every 1,000 applications, once the AI screening tool I developed was doing the first pass.
               </dd>
-            </div>
-            <div>
+            </dl></div>
+            <div class="ridge"><dl class="wrap">
               <dt>Nearly 50%</dt>
               <dd>
                 Of Roblox's new-grad and intern software engineering hires came through Speak_ Roblox. I led that product from one end to the other.
               </dd>
-            </div>
-            <div>
+            </dl></div>
+            <div class="ridge"><dl class="wrap">
               <dt>50 to 300+</dt>
               <dd>
                 Monthly enrollment in the software engineering program, before and after I automated the CRM and started paying attention to the analytics.
               </dd>
-            </div>
-            <div>
+            </dl></div>
+            <div class="ridge"><dl class="wrap">
               <dt>40,000+</dt>
               <dd>
                 Applications that went through a system I put together out of Airtable and JavaScript. It cut the manual screening in half.
               </dd>
-            </div>
-          </dl>
+            </dl></div>
+          </div>
+      </section>
+
+      <section class="essays" id="writing">
+        <div class="wrap">
+          <h2>Essays</h2>
+          <ul class="essay-cards">
+            <li><a href="/posts/write-your-first-ai-skill.html">
+              <img src="/photos/sequoia.jpg" width="1200" height="752" alt="A giant sequoia with a hollow burned into its base." loading="lazy" />
+              <h3>The new hire who forgets everything</h3>
+              <p>On writing your first AI skill, which is a way of explaining something for the last time.</p>
+            </a></li>
+            <li><a href="/posts/documentation-for-people-and-ai.html">
+              <img src="/photos/palms.jpg" width="1200" height="752" alt="Fan palms wearing thick, shaggy skirts of dead leaves." loading="lazy" />
+              <h3>Something is growing in the wiki</h3>
+              <p>Notes from inside a company's documentation, for the people and the machines who have to find their way through it.</p>
+            </a></li>
+            <li><a href="/posts/training-people-remember.html">
+              <img src="/photos/new-river-gorge.jpg" width="1200" height="752" alt="The New River Gorge Bridge on a grey day, seen from an empty rock overlook." loading="lazy" />
+              <h3>Any questions?</h3>
+              <p>On the silence at the end of a software training, and what a room of fifteen-year-olds knows about it.</p>
+            </a></li>
+          </ul>
         </div>
       </section>
 
-      <section class="lesson" id="projects">
+      <section class="projects-band" id="projects">
         <div class="wrap">
           <h2>Side projects</h2>
           <ul class="projects">
@@ -222,6 +236,9 @@
       <section id="experience">
         <div class="wrap">
           <h2>Experience</h2>
+          <p class="intro">
+            I've been doing some version of this since I taught high school English. In between, I taught strangers on the internet to win at Madden and built an AI tool that helped recruiters get through a mountain of job applications.
+          </p>
           <ol class="jobs">
             <li>
               <span class="soft">2025 to now</span>
@@ -268,9 +285,41 @@
           </ol>
         </div>
       </section>
+
+      <section class="parks" id="parks">
+        <div class="wrap">
+          <div class="parks-text">
+            <h2>When I'm not at a desk</h2>
+            <p>
+              My wife and I are trying to visit every national park. In 2026 we crossed off five: Joshua Tree, Shenandoah, New River Gorge, Sequoia and Kings Canyon. You've been walking through them on the way down this page.
+            </p>
+          </div>
+          <div class="photos">
+            <figure>
+              <img src="/photos/stuart.jpg" width="900" height="990" alt="Stuart in a green Sequoia National Park beanie, with pines and snowy mountains behind." loading="lazy" />
+            </figure>
+            <figure>
+              <img src="/photos/the-senate.jpg" width="1000" height="866" alt="A hiker leaning on a wooden sign that reads The Senate, in front of giant sequoias in the snow." loading="lazy" />
+              <figcaption class="sign">Sequoia</figcaption>
+            </figure>
+            <figure>
+              <img src="/photos/joshua-tree.jpg" width="1000" height="750" alt="A Joshua tree bent into an arch, with a hiker taking a photo beneath it." loading="lazy" />
+              <figcaption class="sign">Joshua Tree</figcaption>
+            </figure>
+            <figure>
+              <img src="/photos/shenandoah-falls.jpg" width="900" height="900" alt="A waterfall running down mossy rocks in bare autumn woods, with the sun behind the trees." loading="lazy" />
+              <figcaption class="sign">Shenandoah</figcaption>
+            </figure>
+            <figure>
+              <img src="/photos/lake.jpg" width="1000" height="750" alt="The sun going down behind a lake in Kings Canyon, with driftwood along the shore." loading="lazy" />
+              <figcaption class="sign">Kings Canyon</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <div class="field">
+    <div class="field camp">
       <section class="wrap contact" id="contact">
         <h2>Let's talk</h2>
         <p>
