@@ -12,13 +12,23 @@
   const stops = [...hike.querySelectorAll("a")];
   const sections = stops.map((stop) => document.querySelector(stop.getAttribute("href")));
   const lines = {
-    lesson: "Is there really a cafe?",
+    lesson: "Now I want a sandwich.",
     work: "I can't see the other side.",
     speak: "Snack break?",
+    writing: "You read. I'll hold the map.",
     experience: "Wait, he was on Twitch?",
     parks: "Hey, we've been there!",
+    contact: "I smell a campfire.",
   };
-  const taps = ["How much farther?", "My feet hurt.", "Did you pack the soup?"];
+  const taps = [
+    "How much farther?",
+    "My feet hurt.",
+    "Did you pack the sandwiches?",
+    "You said this was the easy trail.",
+    "I think we passed that tree already.",
+    "One more hill. You said that last hill.",
+  ];
+  let turned = false;
   const said = new Set();
 
   const first = 4; // where the hikers start, in percent of the screen
@@ -69,6 +79,12 @@
     camp.classList.toggle("arrived", home);
     hike.classList.toggle("on", out && !home);
 
+    // Once per visit, somebody notices they're walking the wrong way
+    if (!turned && out && !home && last >= 0 && last < current) {
+      turned = true;
+      say("Did we drop something?");
+    }
+
     if (last !== current) {
       current = last;
       stops.forEach((stop, i) => {
@@ -109,6 +125,8 @@
     void party.offsetWidth;
     party.classList.add("hop");
   });
+
+  document.addEventListener("trained", () => say("Save us a bite!"));
 
   hike.hidden = false;
   camp.classList.add("waiting");

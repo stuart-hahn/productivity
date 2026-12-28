@@ -27,14 +27,11 @@
     <link rel="apple-touch-icon" href="/art/icon.png" />
     <link rel="stylesheet" href="/home.css" />
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
-    <script defer src="/lesson.js"></script>
     <script defer src="/explain.js"></script>
     <script defer src="/stories.js"></script>
     <script defer src="/hike.js"></script>
     <script defer src="/passport.js"></script>
-    <script defer src="/take-home.js"></script>
     <script defer src="/sandwich.js"></script>
-    <script defer src="/badge.js"></script>
   </head>
 
   <body>
@@ -46,7 +43,6 @@
           <path class="tip edge" d="M1129 221L1171 203L1184 247" />
           <path class="trail" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
           <path class="tip" d="M1129 221L1171 203L1184 247" />
-          <circle cx="1190" cy="612" r="14" /><circle cx="930" cy="520" r="14" />
           <g class="stop" data-story="teacher">
             <rect class="hit" x="740" y="808" width="270" height="86" rx="12" />
             <circle cx="770" cy="838" r="14" /><path class="plus" d="M763 838h14M770 831v14" />
@@ -57,9 +53,21 @@
             <circle cx="1120" cy="745" r="14" /><path class="plus" d="M1113 745h14M1120 738v14" />
             <text x="1126" y="787" text-anchor="start">Partnered Twitch<tspan x="1126" dy="1.15em">broadcaster</tspan><tspan class="year" x="1126" dy="1.35em">2013</tspan></text>
           </g>
-          <text x="1165" y="656" text-anchor="end">Founder<tspan class="year" x="1165" dy="1.35em">2016</tspan></text>
-          <text x="960" y="520" text-anchor="start">Head of product<tspan class="year" x="960" dy="1.35em">2023</tspan></text>
-          <text class="dark" x="1096" y="196" text-anchor="end">Implementations lead<tspan class="year dark" x="1096" dy="1.35em">2025</tspan></text>
+          <g class="stop" data-story="founder">
+            <rect class="hit" x="1058" y="584" width="160" height="106" rx="12" />
+            <circle cx="1190" cy="612" r="14" /><path class="plus" d="M1183 612h14M1190 605v14" />
+            <text x="1165" y="656" text-anchor="end">Founder<tspan class="year" x="1165" dy="1.35em">2016</tspan></text>
+          </g>
+          <g class="stop" data-story="product">
+            <rect class="hit" x="902" y="484" width="250" height="78" rx="12" />
+            <circle cx="930" cy="520" r="14" /><path class="plus" d="M923 520h14M930 513v14" />
+            <text x="960" y="520" text-anchor="start">Head of product<tspan class="year" x="960" dy="1.35em">2023</tspan></text>
+          </g>
+          <g class="stop" data-story="lead">
+            <rect class="hit" x="840" y="164" width="336" height="150" rx="12" />
+            <circle cx="1145" cy="284" r="14" /><path class="plus" d="M1138 284h14M1145 277v14" />
+            <text class="dark" x="1096" y="196" text-anchor="end">Implementations lead<tspan class="year dark" x="1096" dy="1.35em">2025</tspan></text>
+          </g>
           <g class="hint" aria-hidden="true">
             <rect x="850" y="630" width="190" height="84" rx="14" /><path class="tail" d="M866 708L836 738L904 708z" />
             <text x="868" y="665">Tap a plus<tspan x="868" dy="1.2em">for the story</tspan></text>
@@ -92,7 +100,7 @@
             <button type="button" aria-pressed="false" data-say="Senior solutions engineer and implementations lead at Socotra. I lead client implementations, support seven solutions engineers and improve our processes.">a recruiter</button>
           </div>
           <div class="actions">
-            <a class="button" href="#lesson">Take a two-minute lesson</a>
+            <a class="button" href="#lesson">See how I teach</a>
             <a class="button second" href="https://www.linkedin.com/in/stuart-a-hahn/">Message me on LinkedIn</a>
           </div>
           <p class="park-note">The scenery on this page comes from <a href="#parks">national parks I've visited</a>. This one is Sequoia and Kings Canyon.</p>
@@ -104,105 +112,28 @@
       <section class="lesson" id="lesson">
         <div class="wrap">
           <p class="sign">Joshua Tree National Park</p>
-          <h2>Train the new hire</h2>
-          <div class="lesson-grid">
-            <div class="lesson-intro">
-              <p>
-                Your new park ranger is an AI. It started this morning, and so far it hasn't admitted there's anything it doesn't know.
-              </p>
-              <p>
-                This is the first hike it planned. Three things in it would ruin the day, so tap one and tell the ranger what to do about it.
-              </p>
+          <h2>How I teach</h2>
+          <p class="intro">
+            People remember a lesson better when they're laughing. Here's one of mine: teach this ranger to make a peanut butter sandwich. It has never seen one.
+          </p>
+          <div class="card sw" id="sandwich">
+            <div class="sw-stage">
+              <div class="sw-scene"></div>
+              <p class="sw-ranger" role="status"></p>
             </div>
-            <div class="card" id="ranger">
-              <div class="ranger-says">
-                <svg viewBox="0 0 80 80" width="72" height="72" aria-hidden="true">
-                  <rect x="18" y="30" width="44" height="38" rx="9" fill="#9fd0cf" />
-                  <path d="M6 32Q40 20 74 32Q40 40 6 32z" fill="#8a5a34" /><path d="M22 28Q24 8 34 12Q40 16 46 12Q56 8 58 28Q40 34 22 28z" fill="#a8713f" /><path d="M22 27Q40 33 58 27" fill="none" stroke="#55382a" stroke-width="4" />
-                  <circle cx="31" cy="47" r="4" fill="#062a2e" /><circle cx="49" cy="47" r="4" fill="#062a2e" />
-                  <path class="grin" d="M29 56Q40 66 51 56z" fill="#062a2e" /><path class="calm" d="M32 58Q40 63 48 58" fill="none" stroke="#062a2e" stroke-width="3" stroke-linecap="round" />
-                </svg>
-                <p class="request">"It's August. Plan my parents a day hike in Joshua Tree."</p>
+            <div class="sw-side" tabindex="-1">
+              <div class="sw-recipe">
+                <p class="sw-title">Peanut butter sandwich</p>
+                <ol></ol>
               </div>
-              <ul class="plan">
-                <li><button type="button" data-topic="trail" aria-pressed="false"><b>Trail</b> <span>The 19-mile one. It has the best reviews.</span></button></li>
-                <li><button type="button" data-topic="start" aria-pressed="false"><b>Start</b> <span>12 noon, so everyone can sleep in.</span></button></li>
-                <li><button type="button" data-topic="bring" aria-pressed="false"><b>Bring</b> <span>Hats and sunscreen.</span></button></li>
-                <li><button type="button" data-topic="lunch" aria-pressed="false"><b>Lunch</b> <span>The summit cafe. Try the soup.</span></button></li>
-              </ul>
-              <div class="coach" tabindex="-1">
-                <p class="say" role="status">Which line would you fix first?</p>
-                <div class="choices"></div>
-                <button class="button next" type="button" hidden></button>
-              </div>
-            </div>
-            <div class="skill-file">
-              <p class="skill-name">planning-day-hikes <span>SKILL.md</span></p>
-              <ol class="skill-rules"></ol>
-              <p class="skill-count">Nothing written yet</p>
+              <p class="sw-say" role="status"></p>
+              <div class="choices"></div>
+              <button class="button sw-go" type="button"></button>
             </div>
           </div>
           <p class="lesson-note">
-            The ranger's answers were written ahead of time, and no AI is running on this page. Real AI tools do make mistakes like these. The skills we use at Socotra are the same idea, except that they write insurance products. (I wrote about <a href="/posts/write-your-first-ai-skill.html">how to write one</a>.)
+            The ranger's answers were written ahead of time, but real AI tools do make mistakes like these. So do people, when the instructions skip a step. I wrote about <a href="/posts/write-your-first-ai-skill.html">how to write instructions an AI can follow</a>.
           </p>
-          <details class="workshop" id="take-home" hidden>
-            <summary class="button">Write a skill for your own job</summary>
-            <h3 class="step" tabindex="-1">Make a sandwich first</h3>
-            <p class="intro">Teach the ranger to make a peanut butter sandwich, and remember that it has never seen one.</p>
-            <div class="card sw" id="sandwich">
-              <div class="sw-stage">
-                <div class="sw-scene"></div>
-                <p class="sw-ranger" role="status"></p>
-              </div>
-              <div class="sw-side" tabindex="-1">
-                <div class="sw-recipe">
-                  <p class="sw-title">Peanut butter sandwich</p>
-                  <ol></ol>
-                </div>
-                <p class="sw-say" role="status"></p>
-                <div class="choices"></div>
-                <button class="button sw-go" type="button"></button>
-              </div>
-            </div>
-            <div id="own" hidden>
-              <h3 class="step" tabindex="-1">Now do it for your job</h3>
-              <p class="intro">Think of something you explain over and over. What do you always forget to mention, because to you it's obvious?</p>
-              <div class="card take-home">
-                <div class="examples"><span>Stuck? Start with one of these:</span></div>
-                <div class="take-home-grid">
-                  <form>
-                    <label for="th-job">What do you want help with?</label>
-                    <input id="th-job" name="job" maxlength="80" placeholder="Writing up customer calls" autocomplete="off" />
-                    <label for="th-ask">What does it need to ask you first?</label>
-                    <input id="th-ask" name="ask" maxlength="160" placeholder="Who was on the call" autocomplete="off" />
-                    <label for="th-check">What should it double-check?</label>
-                    <input id="th-check" name="check" maxlength="160" placeholder="Names, dates and prices" autocomplete="off" />
-                    <div class="take-home-actions">
-                      <button class="button" type="submit">Download it</button>
-                      <button class="copy" type="button">Copy the text</button>
-                    </div>
-                    <p class="done" role="status"></p>
-                  </form>
-                  <div>
-                    <pre tabindex="0" aria-label="Your skill file"></pre>
-                    <p class="take-home-note">Save it in a folder called <b class="folder"></b> and add that folder to an AI tool that supports skills. Your answers stay in this browser.</p>
-                  </div>
-                </div>
-              </div>
-              <h3 class="step">Your new hire needs a badge</h3>
-              <div class="card bd" id="badge">
-                <canvas width="800" height="1000" role="img"></canvas>
-                <div>
-                  <label for="bd-name">Who trained it?</label>
-                  <input id="bd-name" maxlength="28" placeholder="Your name" autocomplete="off" />
-                  <fieldset><legend>Pick a hat</legend></fieldset>
-                  <button class="button bd-save" type="button">Save the badge</button>
-                  <p class="bd-done" role="status"></p>
-                  <p class="bd-note">The badge is made in your browser, and your name isn't sent anywhere.</p>
-                </div>
-              </div>
-            </div>
-          </details>
           <noscript><p>This lesson needs JavaScript. The essay linked above covers the same idea.</p></noscript>
         </div>
         <img class="ground" src="/art/joshua-tree.svg" width="1440" height="460" alt="" loading="lazy" />
@@ -329,32 +260,6 @@
         </div>
       </section>
 
-      <section class="projects-band" id="projects">
-        <div class="wrap">
-          <h2>Side projects</h2>
-          <ul class="projects">
-            <li>
-              <h3><a href="https://github.com/stuart-hahn/count-the-outs">Count the outs</a></h3>
-              <p>
-                A Texas Hold'em trainer that's honest with you. Some poker decisions are provably right and some just match the usual advice, and it tells you which kind you made.
-              </p>
-            </li>
-            <li>
-              <h3><a href="https://github.com/stuart-hahn/car-detailing">Car detailing checklist</a></h3>
-              <p>
-                For people who clean cars in driveways with no signal, so it works offline. The repo also has a map in it for AI coding agents, so they don't have to read everything to change one thing.
-              </p>
-            </li>
-            <li>
-              <h3><a href="https://github.com/stuart-hahn/healthy">Workout tracker</a></h3>
-              <p>
-                It suggests what to lift next and shows you why. You can overrule it. I set the repo up so a small team of AI agents can work on it, each with its own job.
-              </p>
-            </li>
-          </ul>
-        </div>
-      </section>
-
       <section id="experience">
         <div class="wrap">
           <h2>Experience</h2>
@@ -470,7 +375,7 @@
           <p class="passport-note"></p>
           <ul>
             <li data-park="sequoia"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M46 86L48 40H52L54 86z" fill="#b4532c" /><path d="M50 10L66 34H58L70 52H58L68 66H32L42 52H30L42 34H34z" fill="#2f6f4f" /></svg><b>Sequoia</b><a href="#lesson">Start the hike</a><span>2026</span></li>
-            <li data-park="joshua-tree"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M50 86V46M50 62L32 44M50 56L68 36" stroke="#6d4527" stroke-width="7" /><circle cx="50" cy="38" r="12" fill="#6f8f34" /><circle cx="30" cy="40" r="11" fill="#6f8f34" /><circle cx="70" cy="32" r="12" fill="#6f8f34" /></svg><b>Joshua Tree</b><a href="#ranger">Train the ranger</a><span>2026</span></li>
+            <li data-park="joshua-tree"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M50 86V46M50 62L32 44M50 56L68 36" stroke="#6d4527" stroke-width="7" /><circle cx="50" cy="38" r="12" fill="#6f8f34" /><circle cx="30" cy="40" r="11" fill="#6f8f34" /><circle cx="70" cy="32" r="12" fill="#6f8f34" /></svg><b>Joshua Tree</b><a href="#sandwich">Make the sandwich</a><span>2026</span></li>
             <li data-park="new-river-gorge"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 40H90M18 78Q50 14 82 78M30 40V58M42 40V44M58 40V44M70 40V58" stroke="#4a5a66" stroke-width="5" /></svg><b>New River Gorge</b><a href="#work">Look in the fog</a><span>2026</span></li>
             <li data-park="shenandoah"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M8 74Q26 40 46 58T92 46V84H8z" fill="#cf8348" /><circle cx="42" cy="34" r="6" fill="#33241c" /><circle cx="62" cy="34" r="6" fill="#33241c" /><path d="M36 60V46A16 14 0 0 1 68 46V60z" fill="#33241c" /></svg><b>Shenandoah</b><a href="#speak">Check the ridges</a><span>2026</span></li>
             <li data-park="kings-canyon"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 56L34 24L48 42L62 18L90 56z" fill="#6b7f8c" /><path d="M62 18L72 32L62 36L54 32z" fill="#fff" /><path d="M14 66H86M24 76H76" stroke="#2b7d9a" stroke-width="5" /></svg><b>Kings Canyon</b><a href="#lake">Go to the lake</a><span>2026</span></li>
@@ -514,6 +419,39 @@
           <p>I was the second Madden streamer to become a Twitch partner, and more than 16,000 people followed the channel. They picked up a lot from watching me play, and I picked up just as much from them. With that many people watching, somebody usually knows something you don't, and I kept getting better because they told me.</p>
           <h3>What I still use</h3>
           <p>Showing up. If you put in the effort every day and keep a good attitude about it, you get better. You get better faster with deliberate practice, where you pick the part you're bad at and work on that.</p>
+        </div>
+      </article>
+      <article id="story-founder">
+        <svg viewBox="0 0 592 260" aria-hidden="true"><rect width="592" height="260" fill="#ffcf9a"/><rect y="222" width="592" height="38" fill="#8a5a34"/><rect x="146" y="26" width="300" height="184" rx="10" fill="#062a2e"/><rect x="158" y="38" width="276" height="160" rx="4" fill="#fffdf6"/><rect x="158" y="38" width="276" height="22" rx="4" fill="#0f5c5c"/><circle cx="171" cy="49" r="4" fill="#ff6f4e"/><circle cx="184" cy="49" r="4" fill="#ffe03a"/><circle cx="197" cy="49" r="4" fill="#9fdccf"/><rect x="172" y="74" width="122" height="78" rx="4" fill="#2f7a4d"/><path d="M194 74V152M218 74V152M242 74V152M266 74V152" stroke="#fff" stroke-opacity=".3" stroke-width="2"/><path d="M188 134H214C236 134 230 94 254 94H276" fill="none" stroke="#ffe03a" stroke-width="6" stroke-linecap="round"/><path d="M268 86L277 94L268 102" fill="none" stroke="#ffe03a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><rect x="310" y="78" width="104" height="12" rx="6" fill="#062a2e" opacity="1"/><rect x="310" y="100" width="88" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="310" y="116" width="98" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="310" y="132" width="70" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="310" y="156" width="92" height="28" rx="5" fill="#ffcf2e"/><path d="M328 170H384" stroke="#062a2e" stroke-width="5" stroke-linecap="round"/><rect x="172" y="162" width="112" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="172" y="178" width="84" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><path d="M112 210H480L496 226H96z" fill="#46605f"/><g transform="translate(86 74) rotate(-12)"><rect x="-30" y="-20" width="60" height="40" rx="5" fill="#fffdf6"/><path d="M-26-15L0 5L26-15" fill="none" stroke="#c4482b" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(62 136) rotate(8)"><rect x="-30" y="-20" width="60" height="40" rx="5" fill="#fffdf6"/><path d="M-26-15L0 5L26-15" fill="none" stroke="#c4482b" stroke-width="4" stroke-linejoin="round"/></g><g transform="translate(512 78) rotate(8)"><rect x="-40" y="-26" width="80" height="52" rx="6" fill="#ff6f4e"/><rect x="-40" y="-14" width="80" height="11" fill="#062a2e"/><rect x="-30" y="8" width="34" height="7" rx="3.5" fill="#fffdf6" opacity="0.9"/></g><path d="M508 222V186Q508 180 514 180H544Q550 180 550 186V222z" fill="#fffdf6"/><path d="M550 190Q568 190 568 202T550 214" fill="none" stroke="#fffdf6" stroke-width="7"/><path d="M520 170q-6-8 0-16M536 170q-6-8 0-16" fill="none" stroke="#fffdf6" stroke-width="4" stroke-linecap="round"/></svg>
+        <div class="story-text">
+          <p class="sign">2016 to 2019</p>
+          <h2 tabindex="-1">People kept asking me how to get better at Madden</h2>
+          <p>So I started Smart Madden, a subscription site that taught them. I had never done anything like it, so first I had to learn how to build a website, collect payments and manage subscriptions.</p>
+          <p>Then it turned out that a website doesn't sell itself, so I learned copywriting, email marketing and product design too. I wouldn't have picked up most of that any other way.</p>
+          <h3>What I still use</h3>
+          <p>Pretty much all of it. I also remember what it's like to be a beginner at something technical, which helps when I'm teaching one.</p>
+        </div>
+      </article>
+      <article id="story-product">
+        <svg viewBox="0 0 592 260" aria-hidden="true"><rect width="592" height="260" fill="#0f5c5c"/><rect x="20" y="22" width="352" height="216" rx="8" fill="#062a2e"/><svg x="32" y="34" width="212" height="192" viewBox="0 0 212 192"><rect width="212" height="192" rx="5" fill="#ffa982"/><rect x="18" y="18" width="104" height="66" rx="4" fill="#fffdf6"/><path d="M30 68L54 50L74 58L106 32" fill="none" stroke="#c4482b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(140 100) scale(1.25)"><path d="M-26 12L-52-14" stroke="#ffe3a3" stroke-width="13" stroke-linecap="round"/><path d="M-32 74V32Q-32 4 0 4T32 32V74z" fill="#ffe3a3"/><circle cy="-18" r="20" fill="#e9b795"/><path d="M-21-14Q-24-41 0-41T21-14Q12-29 0-29T-21-14z" fill="#2a1a16"/><path d="M-8-12Q0-4 8-12" fill="none" stroke="#062a2e" stroke-width="3" stroke-linecap="round"/></g></svg><svg x="254" y="34" width="50" height="60" viewBox="0 0 50 60"><rect width="50" height="60" rx="5" fill="#2f706c"/><g transform="translate(25 30) scale(.55)"><g transform="translate(0 0)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#ff6f4e"/><circle cy="-18" r="20" fill="#8a5a34"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#2a1a16"/></g></g></svg><svg x="310" y="34" width="50" height="60" viewBox="0 0 50 60"><rect width="50" height="60" rx="5" fill="#2f706c"/><g transform="translate(25 30) scale(.55)"><g transform="translate(0 0)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#ffe03a"/><circle cy="-18" r="20" fill="#e9b795"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#5b2f20"/></g></g></svg><svg x="254" y="100" width="50" height="60" viewBox="0 0 50 60"><rect width="50" height="60" rx="5" fill="#2f706c"/><g transform="translate(25 30) scale(.55)"><g transform="translate(0 0)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#9fdccf"/><circle cy="-18" r="20" fill="#5b2f20"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#2a1a16"/></g></g></svg><svg x="310" y="100" width="50" height="60" viewBox="0 0 50 60"><rect width="50" height="60" rx="5" fill="#2f706c"/><g transform="translate(25 30) scale(.55)"><g transform="translate(0 0)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#ffa982"/><circle cy="-18" r="20" fill="#f0c9a8"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#a8622a"/></g></g></svg><svg x="254" y="166" width="50" height="60" viewBox="0 0 50 60"><rect width="50" height="60" rx="5" fill="#2f706c"/><g transform="translate(25 30) scale(.55)"><g transform="translate(0 0)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#c4dcd3"/><circle cy="-18" r="20" fill="#a8713f"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#2a1a16"/></g></g></svg><svg x="310" y="166" width="50" height="60" viewBox="0 0 50 60"><rect width="50" height="60" rx="5" fill="#2f706c"/><g transform="translate(25 30) scale(.55)"><g transform="translate(0 0)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#ffcf2e"/><circle cy="-18" r="20" fill="#5b2f20"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#062a2e"/></g></g></svg><g transform="rotate(-3 440 74)"><rect x="396" y="34" width="82" height="76" fill="#ffe03a"/><rect x="408" y="50" width="56" height="7" rx="3.5" fill="#062a2e" opacity="0.6"/><rect x="408" y="66" width="46" height="7" rx="3.5" fill="#062a2e" opacity="0.6"/><rect x="408" y="82" width="32" height="7" rx="3.5" fill="#062a2e" opacity="0.6"/></g><g transform="rotate(4 530 80)"><rect x="490" y="42" width="82" height="76" fill="#ff9d7c"/><rect x="502" y="58" width="50" height="7" rx="3.5" fill="#062a2e" opacity="0.6"/><rect x="502" y="74" width="58" height="7" rx="3.5" fill="#062a2e" opacity="0.6"/></g><g transform="rotate(2 440 180)"><rect x="396" y="138" width="82" height="76" fill="#9fdccf"/><rect x="408" y="154" width="58" height="7" rx="3.5" fill="#062a2e" opacity="0.6"/><rect x="408" y="170" width="40" height="7" rx="3.5" fill="#062a2e" opacity="0.6"/></g><g transform="rotate(-4 530 184)"><rect x="490" y="144" width="82" height="76" fill="#fffdf6"/><path d="M510 184L526 200L554 166" fill="none" stroke="#2f7a4d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg>
+        <div class="story-text">
+          <p class="sign">2022 to 2024</p>
+          <h2 tabindex="-1">I quit guessing what people wanted</h2>
+          <p>I started out at Speak_ running the software engineering program. The courses ran in cohorts, and that's where I learned to make an online presentation fun to sit through and worth the time. I also got used to explaining technical problems to a crowd.</p>
+          <p>Then I ran the product. I'd make something, hear what people thought and make it better. I began asking for feedback before anyone offered it, because I wanted to build what people needed, and my own hunches weren't always right about that.</p>
+          <h3>What I still use</h3>
+          <p>Asking early. It's a lot easier to change something before you've finished it.</p>
+        </div>
+      </article>
+      <article id="story-lead">
+        <svg viewBox="0 0 592 260" aria-hidden="true"><rect width="592" height="260" fill="#9fd0e6"/><path d="M0 190L90 120L170 172L300 96L430 180L510 130L592 178V260H0z" fill="#6f8894"/><rect y="226" width="592" height="34" fill="#2f706c"/><path d="M130 150V230M462 150V230" stroke="#55382a" stroke-width="12"/><rect x="96" y="20" width="400" height="132" rx="6" fill="#55382a"/><rect x="104" y="28" width="384" height="116" fill="#fffdf6"/><rect x="114" y="40" width="82" height="20" rx="4" fill="#ff6f4e"/><rect x="114" y="70" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><path d="M117 78l4 5l9-12" fill="none" stroke="#c4482b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="138" y="74" width="52" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="114" y="94" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><path d="M117 102l4 5l9-12" fill="none" stroke="#c4482b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="138" y="98" width="42" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="114" y="118" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><path d="M117 126l4 5l9-12" fill="none" stroke="#c4482b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="138" y="122" width="48" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="208" y="40" width="82" height="20" rx="4" fill="#ffe03a"/><rect x="208" y="70" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><path d="M211 78l4 5l9-12" fill="none" stroke="#c4482b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="74" width="52" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="208" y="94" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><path d="M211 102l4 5l9-12" fill="none" stroke="#c4482b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="98" width="42" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="208" y="118" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><path d="M211 126l4 5l9-12" fill="none" stroke="#c4482b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="232" y="122" width="48" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="302" y="40" width="82" height="20" rx="4" fill="#9fdccf"/><rect x="302" y="70" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><path d="M305 78l4 5l9-12" fill="none" stroke="#c4482b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="326" y="74" width="52" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="302" y="94" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><path d="M305 102l4 5l9-12" fill="none" stroke="#c4482b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="326" y="98" width="42" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="302" y="118" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><rect x="326" y="122" width="48" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="396" y="40" width="82" height="20" rx="4" fill="#ffa982"/><rect x="396" y="70" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><rect x="420" y="74" width="52" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="396" y="94" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><rect x="420" y="98" width="42" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><rect x="396" y="118" width="16" height="16" rx="3" fill="none" stroke="#0f5c5c" stroke-width="3"/><rect x="420" y="122" width="48" height="9" rx="4.5" fill="#b9c9c3" opacity="1"/><g transform="translate(58 190)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#ff6f4e"/><circle cy="-18" r="20" fill="#8a5a34"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#2a1a16"/></g><g transform="translate(196 190)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#ffe3a3"/><circle cy="-18" r="20" fill="#e9b795"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#2a1a16"/><path d="M26 24L50-26" stroke="#ffe3a3" stroke-width="13" stroke-linecap="round"/></g><g transform="translate(296 196)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#0b5d5d"/><circle cy="-18" r="20" fill="#5b2f20"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#2a1a16"/></g><g transform="translate(394 192)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#ffe03a"/><circle cy="-18" r="20" fill="#f0c9a8"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#a8622a"/></g><g transform="translate(534 190)"><path d="M-32 70V32Q-32 4 0 4T32 32V70z" fill="#c4482b"/><circle cy="-18" r="20" fill="#a8713f"/><path d="M-21-18Q-21-41 0-41T21-18Q12-29 0-29T-21-18z" fill="#062a2e"/></g></svg>
+        <div class="story-text">
+          <p class="sign">2025 to now</p>
+          <h2 tabindex="-1">The good ideas are already on the team</h2>
+          <p>I'm the functional lead for the solutions engineers at Socotra, and I spend most of my time improving how we work. That starts with sitting down with everyone on the team and learning how they do things. When somebody has found a better way, I look for the part we can turn into a tool or a process, so everyone else gets it too.</p>
+          <p>Our implementation process was so big that it was hard to use. I rewrote it with one of our deployment strategists, and now it's a checklist anyone can follow.</p>
+          <h3>What I try to do</h3>
+          <p>Make the right way the easy way. If the same thing keeps going wrong, I look at the process before I look at the person.</p>
         </div>
       </article>
       <div class="story-foot">

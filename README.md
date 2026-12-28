@@ -7,7 +7,7 @@ The site is built as plain HTML and CSS with no build step or framework.
 
 ## Structure
 
-- `index.html` – portfolio homepage (styles in `home.css`, lesson script in `lesson.js`, the "Explain it like I'm" introductions in `explain.js`, the trail stories in `stories.js`, the hikers in `hike.js`, the passport in `passport.js`, the skill maker in `take-home.js`, the sandwich lesson in `sandwich.js`, the badge in `badge.js`).
+- `index.html` – portfolio homepage (styles in `home.css`, the sandwich lesson in `sandwich.js`, the "Explain it like I'm" introductions in `explain.js`, the trail stories in `stories.js`, the hikers in `hike.js`, the passport in `passport.js`).
 - `writing.html` – list of articles.
 - `posts/` – individual blog posts as standalone HTML files.
 - `feed.xml` – RSS feed (update when adding new posts).

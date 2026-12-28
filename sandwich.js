@@ -1,17 +1,7 @@
 // The peanut butter sandwich lesson. Every answer is written ahead of time. No AI is called.
-window.rangerFace = (hat = "ranger", happy = true) => {
-  const hats = {
-    ranger: `<path d="M6 32Q40 20 74 32Q40 40 6 32z" fill="#8a5a34"/><path d="M22 28Q24 8 34 12Q40 16 46 12Q56 8 58 28Q40 34 22 28z" fill="#a8713f"/><path d="M22 27Q40 33 58 27" fill="none" stroke="#55382a" stroke-width="4"/>`,
-    chef: `<path d="M22 32V20C10 18 12 2 25 5C30-4 50-4 55 5C68 2 70 18 58 20V32z" fill="#fff" stroke="#c9d6cf" stroke-width="2"/><path d="M22 26H58" stroke="#c9d6cf" stroke-width="2"/>`,
-    hard: `<path d="M18 31Q18 8 40 8T62 31z" fill="#ffcf2e"/><path d="M34 9H46V30H34z" fill="#f2b300"/><path d="M12 32H68" stroke="#f2b300" stroke-width="6" stroke-linecap="round"/>`,
-    headset: `<path d="M15 48V44Q15 20 40 20T65 44V48" fill="none" stroke="#062a2e" stroke-width="5"/><rect x="9" y="42" width="12" height="18" rx="6" fill="#ff6f4e"/><rect x="59" y="42" width="12" height="18" rx="6" fill="#ff6f4e"/><path d="M65 60Q64 70 52 71" fill="none" stroke="#062a2e" stroke-width="3" stroke-linecap="round"/>`,
-    party: `<path d="M40-4L56 31H24z" fill="#ff6f4e"/><path d="M34 9L48 14M29 20L53 26" stroke="#ffe03a" stroke-width="4"/><circle cx="40" cy="-3" r="5" fill="#ffe03a"/>`,
-  };
-  const mouth = happy ? `<path d="M29 56Q40 66 51 56z" fill="#062a2e"/>` : `<path d="M32 58Q40 63 48 58" fill="none" stroke="#062a2e" stroke-width="3" stroke-linecap="round"/>`;
-  return `<rect x="18" y="30" width="44" height="38" rx="9" fill="#9fd0cf"/>${hats[hat]}<circle cx="31" cy="47" r="4" fill="#062a2e"/><circle cx="49" cy="47" r="4" fill="#062a2e"/>${mouth}`;
-};
 (() => {
   const root = document.getElementById("sandwich"), $ = (s) => root.querySelector(s);
+  const face = (happy) => `<rect x="18" y="30" width="44" height="38" rx="9" fill="#9fd0cf"/><path d="M6 32Q40 20 74 32Q40 40 6 32z" fill="#8a5a34"/><path d="M22 28Q24 8 34 12Q40 16 46 12Q56 8 58 28Q40 34 22 28z" fill="#a8713f"/><path d="M22 27Q40 33 58 27" fill="none" stroke="#55382a" stroke-width="4"/><circle cx="31" cy="47" r="4" fill="#062a2e"/><circle cx="49" cy="47" r="4" fill="#062a2e"/>${happy ? `<path d="M29 56Q40 66 51 56z" fill="#062a2e"/>` : `<path d="M32 58Q40 63 48 58" fill="none" stroke="#062a2e" stroke-width="3" stroke-linecap="round"/>`}`;
   const jar = (x, y, s = 1, lid = true, turn = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${turn})"><rect x="-29" y="-68" width="58" height="68" rx="9" fill="#b06a2c"/><rect x="-29" y="-50" width="58" height="32" fill="#fff4d9"/><path d="M-14-34Q0-46 14-34T14-28Q0-20-14-28z" fill="#d79a52"/>${lid ? `<rect x="-31" y="-82" width="62" height="17" rx="5" fill="#c4482b"/>` : `<ellipse cy="-68" rx="25" ry="5" fill="#8a4f1f"/>`}</g>`;
   const slab = (x, y, w = 104) => `<rect x="${x - w / 2}" y="${y - 20}" width="${w}" height="20" rx="8" fill="#b9793a"/><rect x="${x - w / 2 + 4}" y="${y - 17}" width="${w - 8}" height="14" rx="6" fill="#f3d7a2"/>`;
   const pb = (x, y, w = 98, drip = true) => `<path d="M${x - w / 2} ${y}q0-11 11-11h${w - 22}q11 0 11 11${drip ? `q-2 13-9 4q-9-6-18 0q-6 15-13 1q-14-6-28-1q-6 10-12 0z` : "z"}" fill="#a8622a"/>`;
@@ -34,7 +24,7 @@ window.rangerFace = (hat = "ranger", happy = true) => {
     done: plate + pop(slab(330, 216, 128) + pb(330, 200, 116) + slab(330, 191, 128) + `<path d="M330 172V120" stroke="#8a5a34" stroke-width="4"/><path d="M332 120L368 131L332 143z" fill="#ff6f4e"/>`) + jar(505, 216) + `<g stroke="#fffdf6" stroke-width="6" stroke-linecap="round"><path d="M238 150L222 138M262 122L254 104M424 150L440 138M400 122L408 104"/></g>`,
   };
   const draw = (name, happy = true) => {
-    $(".sw-scene").innerHTML = `<svg viewBox="0 0 560 280" role="img" aria-label="${labels[name]}"><circle cx="455" cy="62" r="34" fill="#ffeec0"/><path d="M0 214L120 116L210 176L300 92L430 190L560 130V280H0z" fill="#f3a57f"/><rect y="214" width="560" height="66" fill="#8a5a34"/><rect y="214" width="560" height="9" fill="#a8713f"/><g transform="translate(24 60)"><path d="M46 104H102Q116 104 118 122V156H30V122Q32 104 46 104z" fill="#6f8f5a"/><path d="M64 104L74 118L84 104z" fill="#ffe3a3"/><circle cx="94" cy="128" r="5" fill="#ffcf2e"/><g transform="translate(4 -14) scale(1.75)">${rangerFace("ranger", happy)}</g></g><path d="M142 190Q168 214 196 206" fill="none" stroke="#6f8f5a" stroke-width="17" stroke-linecap="round"/><circle cx="200" cy="205" r="10" fill="#9fd0cf"/>${pictures[name]}</svg>`;
+    $(".sw-scene").innerHTML = `<svg viewBox="0 0 560 280" role="img" aria-label="${labels[name]}"><circle cx="455" cy="62" r="34" fill="#ffeec0"/><path d="M0 214L120 116L210 176L300 92L430 190L560 130V280H0z" fill="#f3a57f"/><rect y="214" width="560" height="66" fill="#8a5a34"/><rect y="214" width="560" height="9" fill="#a8713f"/><g transform="translate(24 60)"><path d="M46 104H102Q116 104 118 122V156H30V122Q32 104 46 104z" fill="#6f8f5a"/><path d="M64 104L74 118L84 104z" fill="#ffe3a3"/><circle cx="94" cy="128" r="5" fill="#ffcf2e"/><g transform="translate(4 -14) scale(1.75)">${face(happy)}</g></g><path d="M142 190Q168 214 196 206" fill="none" stroke="#6f8f5a" stroke-width="17" stroke-linecap="round"/><circle cx="200" cy="205" r="10" fill="#9fd0cf"/>${pictures[name]}</svg>`;
   };
   const labels = {
     start: "The ranger behind a counter with a bag of bread and a jar of peanut butter.",
@@ -72,18 +62,9 @@ window.rangerFace = (hat = "ranger", happy = true) => {
     draw("done", false); choices.replaceChildren();
     recipe(["Take two slices out of the bag.", "Open the jar and spread some on each slice with a knife.", "Put the slices together with the peanut butter on the inside."], 2);
     speak("Oh! That's what a sandwich is.", "You left out the bag, the knife and which side is the inside, because you've made a hundred of these. Your job has steps like that too.");
-    document.getElementById("own").hidden = false; dispatchEvent(new Event("own-open"));
-    go.textContent = "Now do my job"; go.hidden = false;
-    go.onclick = () => { const h = document.querySelector("#own .step"); h.scrollIntoView({ block: "start" }); h.focus({ preventScroll: true }); };
+    document.dispatchEvent(new CustomEvent("trained"));
+    go.textContent = "Start over"; go.hidden = false;
+    go.onclick = () => { reset(); side.focus({ preventScroll: true }); };
   };
   reset();
-
-  const form = document.querySelector("#own form");
-  const examples = [
-    ["Writing up customer calls", "Who was on the call", "Names, dates and prices"],
-    ["Planning a kid's birthday party", "How many kids are coming, and who has allergies", "That the party isn't during naptime"],
-    ["Being the dad at the grill", "How everyone likes their burger", "The propane, before people get here"],
-    ["Answering \"what's for dinner?\"", "What's already in the fridge", "Whether we had it last night"],
-  ];
-  document.querySelector(".examples").append(...examples.map((e) => { const b = document.createElement("button"); b.type = "button"; b.textContent = e[0]; b.onclick = () => { ["job", "ask", "check"].forEach((n, i) => (form.elements[n].value = e[i])); form.dispatchEvent(new Event("input", { bubbles: true })); }; return b; }));
 })();
