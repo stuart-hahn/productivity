@@ -153,6 +153,7 @@ function teach(line, choice, button) {
     say.textContent = `${choice.why} ${left === 1 ? "There's one more to find." : "There are two more to find."}`;
   } else {
     game.classList.add("trained");
+    document.dispatchEvent(new CustomEvent("trained"));
     lines.forEach((other) => (other.disabled = true));
     say.textContent = `${choice.why} That was the last one. Do you want to see if it holds up on a different hike?`;
     next.textContent = "Try a different hike";
@@ -166,7 +167,9 @@ function test() {
   request.textContent = "\"It's January. Plan a hike in Sequoia for me and my bad knee.\"";
   lines.forEach((line) => write(line, secondDay[line.dataset.topic]));
   say.textContent =
-    "Your instructions don't mention snow or bad knees, and it handled both. What you wrote is called a skill, which is a text file the AI reads before it does this kind of job.";
+    "Your instructions don't mention snow or bad knees, and it handled both. What you wrote is called a skill, which is a text file the AI reads before it does this kind of job. There's a blank one below for your own job.";
+  const own = document.getElementById("take-home");
+  own.open = true;
   next.textContent = "Start over";
   next.onclick = reset;
   coach.focus({ preventScroll: true });

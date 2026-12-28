@@ -15,14 +15,22 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://stuarthahn.com/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://stuarthahn.com/art/preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two hikers at the start of a yellow trail that climbs a mountain, with the words: I teach people how to use technology." />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://stuarthahn.com/" />
     <link rel="alternate" type="application/rss+xml" title="Writing by Stuart Hahn" href="/feed.xml" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="/art/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/art/icon.png" />
     <link rel="stylesheet" href="/home.css" />
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
     <script defer src="/lesson.js"></script>
     <script defer src="/hike.js"></script>
+    <script defer src="/passport.js"></script>
+    <script defer src="/take-home.js"></script>
   </head>
 
   <body>
@@ -109,8 +117,30 @@
             </div>
           </div>
           <p class="lesson-note">
-            The ranger's answers were written ahead of time, and no AI is running on this page. Real AI tools do make mistakes like these. The skills we use at Socotra are the same idea, except that they write insurance products. (<a href="/posts/write-your-first-ai-skill.html">Here's how to write one for your own job.</a>)
+            The ranger's answers were written ahead of time, and no AI is running on this page. Real AI tools do make mistakes like these. The skills we use at Socotra are the same idea, except that they write insurance products. (I wrote about <a href="/posts/write-your-first-ai-skill.html">how to write one</a>.)
           </p>
+          <details class="card take-home" id="take-home" hidden>
+            <summary>Write a skill for your own job</summary>
+            <div class="take-home-grid">
+              <form>
+                <label for="th-job">What do you want help with?</label>
+                <input id="th-job" name="job" maxlength="80" placeholder="Writing up customer calls" autocomplete="off" />
+                <label for="th-ask">What does it need to ask you first?</label>
+                <input id="th-ask" name="ask" maxlength="160" placeholder="Who was on the call" autocomplete="off" />
+                <label for="th-check">What should it double-check?</label>
+                <input id="th-check" name="check" maxlength="160" placeholder="Names, dates and prices" autocomplete="off" />
+                <div class="take-home-actions">
+                  <button class="button" type="submit">Download it</button>
+                  <button class="copy" type="button">Copy the text</button>
+                </div>
+                <p class="done" role="status"></p>
+              </form>
+              <div>
+                <pre tabindex="0" aria-label="Your skill file"></pre>
+                <p class="take-home-note">Save it in a folder called <b class="folder"></b> and add that folder to an AI tool that supports skills. Your answers stay in this browser.</p>
+              </div>
+            </div>
+          </details>
           <noscript><p>This lesson needs JavaScript. The essay linked above covers the same idea.</p></noscript>
         </div>
         <img class="ground" src="/art/joshua-tree.svg" width="1440" height="460" alt="" loading="lazy" />
@@ -119,6 +149,9 @@
       <section class="work" id="work">
         <div class="view gorge">
           <img src="/photos/new-river-gorge-fog.jpg" width="2000" height="1150" alt="The New River Gorge Bridge running off into heavy fog, with pine branches in the foreground." loading="lazy" />
+          <button class="find falcon" type="button" data-stamp="new-river-gorge" aria-label="A falcon in the fog" hidden>
+            <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M60 24C50 10 30 4 4 10C24 14 36 24 46 34C52 40 56 42 57 48L60 58L63 48C64 42 68 40 74 34C84 24 96 14 116 10C90 4 70 10 60 24z" fill="#26323a" /></svg>
+          </button>
           <div class="wrap">
             <p class="sign">New River Gorge National Park</p>
             <h2>What I do at Socotra</h2>
@@ -191,7 +224,11 @@
               <dd>
                 Of Roblox's new-grad and intern software engineering hires came through Speak_ Roblox. I led that product from one end to the other.
               </dd>
-            </dl></div>
+            </dl>
+              <button class="find bear" type="button" data-stamp="shenandoah" aria-label="A bear behind the ridge" hidden>
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="24" cy="24" r="14" fill="#33241c" /><circle cx="76" cy="24" r="14" fill="#33241c" /><circle cx="24" cy="25" r="6" fill="#7a5a45" /><circle cx="76" cy="25" r="6" fill="#7a5a45" /><path d="M14 52C14 24 30 14 50 14S86 24 86 52V100H14z" fill="#33241c" /><ellipse cx="50" cy="60" rx="18" ry="14" fill="#a07c5f" /><ellipse cx="50" cy="54" rx="7" ry="5" fill="#14100d" /><circle cx="36" cy="42" r="4" fill="#14100d" /><circle cx="64" cy="42" r="4" fill="#14100d" /><circle cx="37" cy="41" r="1.4" fill="#fff" /><circle cx="65" cy="41" r="1.4" fill="#fff" /></svg>
+              </button>
+            </div>
             <div class="ridge"><dl class="wrap">
               <dt>50 to 300+</dt>
               <dd>
@@ -333,9 +370,13 @@
               <img src="/photos/shenandoah-falls.jpg" width="900" height="900" alt="A waterfall running down mossy rocks in bare autumn woods, with the sun behind the trees." loading="lazy" />
               <figcaption class="sign">Shenandoah</figcaption>
             </figure>
-            <figure>
+            <figure id="lake">
               <img src="/photos/lake.jpg" width="1000" height="750" alt="The sun going down behind a lake in Kings Canyon, with driftwood along the shore." loading="lazy" />
               <figcaption class="sign">Kings Canyon</figcaption>
+              <button class="find stone" type="button" data-stamp="kings-canyon" hidden>
+                Skip a stone
+                <svg viewBox="0 0 400 60" aria-hidden="true"><ellipse cx="60" cy="44" rx="30" ry="6" /><ellipse cx="170" cy="36" rx="24" ry="5" /><ellipse cx="260" cy="30" rx="18" ry="4" /><ellipse cx="330" cy="26" rx="12" ry="3" /></svg>
+              </button>
             </figure>
           </div>
         </div>
@@ -350,6 +391,7 @@
         <g class="resting"><g transform="translate(738 412) scale(0.62 .62)"><path d="M0-8L34-20L46 0" stroke="#062a2e" stroke-width="12" /><path d="M-2-46V-14" stroke="#ffe3a3" stroke-width="25" /><circle cx="2" cy="-76" r="14" fill="#2a1a16" /><path d="M4-42L30-38" stroke="#ffe3a3" stroke-width="9" /><path d="M28-38L74-50" stroke="#8b7f70" stroke-width="4" /><rect x="68" y="-58" width="14" height="12" rx="4" fill="#fff6e0" /></g><g transform="translate(882 412) scale(-0.62 .62)"><path d="M0-8L34-20L46 0" stroke="#062a2e" stroke-width="12" /><path d="M-2-46V-14" stroke="#ff6f4e" stroke-width="25" /><circle cx="2" cy="-76" r="14" fill="#5b2f20" /><path d="M4-42L30-38" stroke="#ff6f4e" stroke-width="9" /><path d="M28-38L74-50" stroke="#8b7f70" stroke-width="4" /><rect x="68" y="-58" width="14" height="12" rx="4" fill="#fff6e0" /></g></g>
       </svg>
       <section class="wrap contact" id="contact">
+        <div>
         <h2>Let's talk</h2>
         <p>
           Maybe you've got a rollout that has gone quiet in the bad way, or a team looking at new software with their arms crossed. Tell me about it. I like this part.
@@ -360,8 +402,21 @@
           <a href="https://github.com/stuart-hahn">GitHub</a>
           <a href="/writing.html">Writing</a>
         </footer>
+        </div>
+        <aside class="passport" aria-labelledby="passport-title" hidden>
+          <h3 id="passport-title">Park passport</h3>
+          <p class="passport-note"></p>
+          <ul>
+            <li data-park="sequoia"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M46 86L48 40H52L54 86z" fill="#b4532c" /><path d="M50 10L66 34H58L70 52H58L68 66H32L42 52H30L42 34H34z" fill="#2f6f4f" /></svg><b>Sequoia</b><a href="#lesson">Start the hike</a><span>2026</span></li>
+            <li data-park="joshua-tree"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M50 86V46M50 62L32 44M50 56L68 36" stroke="#6d4527" stroke-width="7" /><circle cx="50" cy="38" r="12" fill="#6f8f34" /><circle cx="30" cy="40" r="11" fill="#6f8f34" /><circle cx="70" cy="32" r="12" fill="#6f8f34" /></svg><b>Joshua Tree</b><a href="#ranger">Train the ranger</a><span>2026</span></li>
+            <li data-park="new-river-gorge"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 40H90M18 78Q50 14 82 78M30 40V58M42 40V44M58 40V44M70 40V58" stroke="#4a5a66" stroke-width="5" /></svg><b>New River Gorge</b><a href="#work">Look in the fog</a><span>2026</span></li>
+            <li data-park="shenandoah"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M8 74Q26 40 46 58T92 46V84H8z" fill="#cf8348" /><circle cx="42" cy="34" r="6" fill="#33241c" /><circle cx="62" cy="34" r="6" fill="#33241c" /><path d="M36 60V46A16 14 0 0 1 68 46V60z" fill="#33241c" /></svg><b>Shenandoah</b><a href="#speak">Check the ridges</a><span>2026</span></li>
+            <li data-park="kings-canyon"><svg viewBox="0 0 100 100" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M10 56L34 24L48 42L62 18L90 56z" fill="#6b7f8c" /><path d="M62 18L72 32L62 36L54 32z" fill="#fff" /><path d="M14 66H86M24 76H76" stroke="#2b7d9a" stroke-width="5" /></svg><b>Kings Canyon</b><a href="#lake">Go to the lake</a><span>2026</span></li>
+          </ul>
+        </aside>
       </section>
     </div>
+    <p class="stamped" role="status"></p>
     <nav class="hike" aria-label="Trail" hidden>
       <div class="walked"></div>
       <a href="#lesson"><span>Lesson</span></a>
