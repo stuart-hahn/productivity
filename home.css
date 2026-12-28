@@ -1938,3 +1938,52 @@ html:has(.hike.on) {
     font-size: 30px;
   }
 }
+
+/* Phones: the hikers get their own strip so they never cover the words,
+   and the park label moves off the Senate sign */
+@media (max-width: 52rem) {
+  .hike::before {
+    position: absolute;
+    inset: -3.3rem 0 auto;
+    height: calc(3.3rem - 5px);
+    content: "";
+    background: #2f706c;
+  }
+
+  .party {
+    width: 2.6rem;
+    margin-left: -1.3rem;
+  }
+
+  .bubble {
+    bottom: 0.35rem;
+    left: calc(100% + 0.35rem);
+    width: max-content;
+    max-width: calc(45vw - 1.7rem);
+    padding: 0.15rem 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    text-wrap: balance;
+    white-space: normal;
+  }
+
+  .bubble.flip {
+    right: calc(100% + 0.35rem);
+    left: auto;
+  }
+
+  .photos figure:nth-child(2) {
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  .photos figure:nth-child(2) img {
+    transform: scale(1.35);
+    transform-origin: 55% 80%;
+  }
+
+  .photos figure:nth-child(2) .sign {
+    top: 0.9rem;
+    bottom: auto;
+  }
+}
