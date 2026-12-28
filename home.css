@@ -233,11 +233,32 @@ h1 {
   line-height: 1.45;
 }
 
-.opening h1 + p {
-  max-width: 27rem;
-  margin-top: 1.1rem;
+.hello {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 23rem);
+  gap: 1.6rem;
+  align-items: center;
+  width: fit-content;
+  margin-block: 2rem 1.9rem;
+}
+
+.hello p {
   font-weight: 550;
   line-height: 1.5;
+}
+
+.snapshot {
+  padding: 0.5rem 0.5rem 1.6rem;
+  background: #fffdf6;
+  border-radius: 3px;
+  box-shadow: 0 0.5rem 1.4rem #062a2e40;
+  transform: rotate(-3deg);
+}
+
+.snapshot img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .actions {
@@ -1622,10 +1643,6 @@ html:has(.hike.on) {
     padding-bottom: calc(97.5vw + 1rem);
   }
 
-  .opening h1 + p {
-    max-width: 34rem;
-  }
-
   /* Text on the fog, bridge underneath it */
   .view {
     min-height: 0;
@@ -1743,5 +1760,181 @@ html:has(.hike.on) {
 @media (max-width: 30rem) {
   .top nav {
     gap: 1rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hello {
+    display: flow-root;
+  }
+
+  .snapshot {
+    float: left;
+    width: 7.6rem;
+    padding: 0.4rem 0.4rem 1.1rem;
+    margin: 0.3rem 1.1rem 0.5rem 0;
+  }
+}
+
+/* Smaller laptops: keep the introduction clear of the trail */
+@media (min-width: 62.01rem) and (max-width: 82rem) {
+  .hello {
+    grid-template-columns: 9.5rem minmax(0, 21rem);
+  }
+
+  .opening .actions {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+}
+
+/* Trail stops that open a story (stories.js) */
+.hero > .wrap:not(.top) {
+  pointer-events: none;
+}
+
+.opening :is(h1, p, a, .snapshot) {
+  pointer-events: auto;
+}
+
+.scene .hint,
+.scene .plus {
+  display: none;
+}
+
+.scene.ready :is(.hint, .plus) {
+  display: inline;
+}
+
+.ready .stop {
+  cursor: pointer;
+  outline: none;
+}
+
+.stop .hit {
+  fill: transparent;
+}
+
+.ready .stop circle {
+  r: 19px;
+}
+
+.scene .stop .plus {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.ready .stop:is(:hover, :focus-visible) circle {
+  r: 23px;
+  fill: #b23a1e;
+}
+
+.ready .stop:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+
+.stop:focus-visible .hit {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.scene .hint :is(rect, .tail) {
+  fill: #fffdf6;
+  stroke: none;
+}
+
+.scene .hint text {
+  font: 700 23px Figtree, Arial, sans-serif;
+  fill: var(--night);
+}
+
+.story {
+  width: min(100% - 2rem, 37rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto auto auto max(1rem, calc((100vw - 68rem) / 2));
+  overflow: auto;
+  color: var(--night);
+  background: #fff4d9;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 1.5rem 4rem #062a2e80;
+}
+
+.story::backdrop {
+  background: #062a2e59;
+}
+
+.story svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-text {
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 0;
+}
+
+.story h2 {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.story h2:focus {
+  outline: none;
+}
+
+.story h3 {
+  margin-top: 1.4rem;
+  font-size: 1.2rem;
+}
+
+.story h2 ~ p {
+  margin-top: 0.8rem;
+}
+
+.story-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 1.75rem;
+}
+
+.story-close {
+  padding: 0.5rem 0;
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.story :focus-visible {
+  outline-color: #0b5d5d;
+}
+
+@media (max-width: 40rem) {
+  .story {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+}
+
+@media (max-width: 62rem) {
+  .scene .hint rect {
+    y: 604px;
+    width: 238px;
+    height: 104px;
+  }
+
+  .scene .hint text {
+    font-size: 30px;
   }
 }

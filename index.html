@@ -28,6 +28,7 @@
     <link rel="stylesheet" href="/home.css" />
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
     <script defer src="/lesson.js"></script>
+    <script defer src="/stories.js"></script>
     <script defer src="/hike.js"></script>
     <script defer src="/passport.js"></script>
     <script defer src="/take-home.js"></script>
@@ -37,17 +38,29 @@
     <div class="hero">
       <div class="scene">
         <img src="/art/sequoia.svg" width="1440" height="900" alt="" />
-        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="A trail up a mountain that follows Stuart's career: English teacher in 2012, partnered Twitch broadcaster in 2013, founder in 2016, head of product in 2023, implementations lead in 2025.">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" role="group" aria-label="A trail up a mountain that follows Stuart's career: English teacher in 2012, partnered Twitch broadcaster in 2013, founder in 2016, head of product in 2023, implementations lead in 2025.">
           <path class="trail edge" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
           <path class="tip edge" d="M1129 221L1171 203L1184 247" />
           <path class="trail" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
           <path class="tip" d="M1129 221L1171 203L1184 247" />
-          <circle cx="770" cy="838" r="14" /><circle cx="1120" cy="745" r="14" /><circle cx="1190" cy="612" r="14" /><circle cx="930" cy="520" r="14" />
-          <text x="800" y="852" text-anchor="start">English teacher<tspan class="year" x="800" dy="1.35em">2012</tspan></text>
-          <text x="1126" y="787" text-anchor="start">Partnered Twitch<tspan x="1126" dy="1.15em">broadcaster</tspan><tspan class="year" x="1126" dy="1.35em">2013</tspan></text>
+          <circle cx="1190" cy="612" r="14" /><circle cx="930" cy="520" r="14" />
+          <g class="stop" data-story="teacher">
+            <rect class="hit" x="740" y="808" width="270" height="86" rx="12" />
+            <circle cx="770" cy="838" r="14" /><path class="plus" d="M763 838h14M770 831v14" />
+            <text x="800" y="852" text-anchor="start">English teacher<tspan class="year" x="800" dy="1.35em">2012</tspan></text>
+          </g>
+          <g class="stop" data-story="twitch">
+            <rect class="hit" x="1096" y="716" width="270" height="122" rx="12" />
+            <circle cx="1120" cy="745" r="14" /><path class="plus" d="M1113 745h14M1120 738v14" />
+            <text x="1126" y="787" text-anchor="start">Partnered Twitch<tspan x="1126" dy="1.15em">broadcaster</tspan><tspan class="year" x="1126" dy="1.35em">2013</tspan></text>
+          </g>
           <text x="1165" y="656" text-anchor="end">Founder<tspan class="year" x="1165" dy="1.35em">2016</tspan></text>
           <text x="960" y="520" text-anchor="start">Head of product<tspan class="year" x="960" dy="1.35em">2023</tspan></text>
           <text class="dark" x="1096" y="196" text-anchor="end">Implementations lead<tspan class="year dark" x="1096" dy="1.35em">2025</tspan></text>
+          <g class="hint" aria-hidden="true">
+            <rect x="672" y="622" width="196" height="84" rx="14" /><path class="tail" d="M690 700L706 730L728 700z" />
+            <text x="692" y="657">Tap a plus<tspan x="692" dy="1.2em">for the story</tspan></text>
+          </g>
         </svg>
       </div>
       <header class="wrap top">
@@ -62,9 +75,12 @@
       <div class="wrap">
         <div class="opening">
           <h1>I teach people how to use technology.</h1>
-          <p>
-            I'm a senior solutions engineer and implementations lead at Socotra, which makes the core software insurance companies run on. Mostly that means I sit down with people and a system they've just met, and I stay until they can run it without me.
-          </p>
+          <div class="hello">
+            <div class="snapshot"><img src="/photos/stuart-small.jpg" width="450" height="495" alt="Stuart in a green Sequoia National Park beanie, with pines and snowy mountains behind." /></div>
+            <p>
+              I'm a senior solutions engineer and implementations lead at Socotra, which makes the core software insurance companies run on. Mostly that means I sit down with people and a system they've just met, and I stay until they can run it without me.
+            </p>
+          </div>
           <div class="actions">
             <a class="button" href="#lesson">Take a two-minute lesson</a>
             <a href="https://www.linkedin.com/in/stuart-a-hahn/">Message me on LinkedIn</a>
@@ -297,7 +313,7 @@
         <div class="wrap">
           <h2>Experience</h2>
           <p class="intro">
-            I've been doing some version of this since I taught high school English. In between, I taught strangers on the internet to win at Madden and built an AI tool that helped recruiters get through a mountain of job applications.
+            I've been doing some version of this since I taught high school English. In between, I streamed Madden on Twitch and built an AI tool that helped recruiters get through a mountain of job applications.
           </p>
           <ol class="jobs">
             <li>
@@ -332,7 +348,7 @@
               <span class="soft">2013 to 2016</span>
               <div>
                 <h3>Twitch</h3>
-                <p>Partnered broadcaster with 16,000+ followers. I was the second Madden streamer to become a partner.</p>
+                <p>Partnered broadcaster with 16,000+ followers. I was ranked #3 on the global Madden leaderboards, and I was the second Madden streamer to become a partner.</p>
               </div>
             </li>
             <li>
@@ -431,5 +447,33 @@
         <svg viewBox="0 0 120 130" fill="none" stroke-linecap="round"><g transform="translate(34 128)"><path class="leg" d="M0-48V0" /><path class="leg other" d="M0-48V0" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ff6f4e" /><path d="M0-84V-52" stroke="#ffe3a3" stroke-width="24" /><circle cy="-114" r="14" fill="#2a1a16" /><path d="M6-82L20-58" stroke="#ffe3a3" stroke-width="9" /></g><g transform="translate(86 128)"><path class="leg" d="M0-48V0" /><path class="leg other" d="M0-48V0" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ffe3a3" /><path d="M0-84V-52" stroke="#ff6f4e" stroke-width="24" /><circle cy="-114" r="14" fill="#5b2f20" /><path d="M6-82L22-62" stroke="#ff6f4e" stroke-width="9" /></g></svg>
       </div>
     </nav>
+    <dialog class="story" aria-label="A story from the trail">
+      <article id="story-teacher">
+        <svg viewBox="0 0 592 260" aria-hidden="true"><rect width="592" height="260" fill="#ffa982"/><rect x="40" y="22" width="400" height="168" rx="6" fill="#55382a"/><rect x="50" y="32" width="380" height="148" fill="#0f5c5c"/><g fill="none" stroke="#f4f8ee" stroke-width="5" stroke-linecap="round"><path d="M80 62H214M80 86H180" opacity=".75"/><rect x="282" y="82" width="128" height="50" rx="5"/><path d="M296 98H384M296 132V139M396 132V139"/><path d="M298 116H322"/></g><text x="338" y="121" font-family="Figtree, Arial, sans-serif" font-size="15" font-weight="700" fill="#ffe03a">12:00</text><path d="M84 152C130 158 160 142 186 124S226 104 262 107" fill="none" stroke="#ffe03a" stroke-width="9" stroke-linecap="round"/><path d="M246 90L264 107L246 124" fill="none" stroke="#ffe03a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M496 172L484 260M496 172L510 260" stroke="#062a2e" stroke-width="18" stroke-linecap="round"/><path d="M496 112V168" stroke="#ffe3a3" stroke-width="42" stroke-linecap="round"/><path d="M482 112L444 122L412 108" fill="none" stroke="#ffe3a3" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/><circle cx="496" cy="68" r="21" fill="#e9b795"/><path d="M474 68Q472 44 496 44T518 68Q508 56 496 57T474 68z" fill="#2a1a16"/><path d="M76 260V246Q76 222 110 222T144 246V260z" fill="#ff6f4e"/><circle cx="110" cy="206" r="19" fill="#8a5a34"/><path d="M179 260V246Q179 222 213 222T247 246V260z" fill="#0b5d5d"/><circle cx="213" cy="206" r="19" fill="#2a1a16"/><path d="M282 260V246Q282 222 316 222T350 246V260z" fill="#ffe03a"/><circle cx="316" cy="206" r="19" fill="#5b2f20"/></svg>
+        <div class="story-text">
+          <p class="sign">2012 to 2013</p>
+          <h2 tabindex="-1">My English class read a VCR manual</h2>
+          <p>I taught at Englewood High School in Jacksonville. For our nonfiction unit we read a technical guide on how to put together a VCR, and many of my students didn't even know what a VCR was.</p>
+          <p>The main lesson was how to write technical instructions. To my knowledge, none of them has built a VCR since.</p>
+          <h3>What I still use</h3>
+          <p>Patience, and a good lesson plan. I also learned to roll with it when the lesson plan falls apart, and to be a little entertaining, because bored people don't learn much.</p>
+        </div>
+      </article>
+      <article id="story-twitch">
+        <svg viewBox="0 0 592 260" aria-hidden="true"><rect width="592" height="260" fill="#062a2e"/><rect x="20" y="24" width="388" height="212" rx="6" fill="#2f7a4d"/><path d="M40 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M80 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M120 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M160 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M200 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M240 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M280 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M320 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M360 24V236" stroke="#fff" stroke-opacity=".28" stroke-width="2"/><path d="M150 180H215C250 180 240 70 285 70H350" fill="none" stroke="#062a2e" stroke-width="15" stroke-linecap="round"/><path d="M150 180H215C250 180 240 70 285 70H350" fill="none" stroke="#ffe03a" stroke-width="9" stroke-linecap="round"/><path d="M334 54L352 70L334 86" fill="none" stroke="#ffe03a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="130" cy="60" r="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="130" cy="95" r="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="130" cy="130" r="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="130" cy="180" r="8" fill="none" stroke="#fff" stroke-width="5"/><circle cx="90" cy="112" r="8" fill="none" stroke="#fff" stroke-width="5"/><path d="M173 53l14 14m0-14l-14 14" stroke="#ffe3a3" stroke-width="5" stroke-linecap="round"/><path d="M173 88l14 14m0-14l-14 14" stroke="#ffe3a3" stroke-width="5" stroke-linecap="round"/><path d="M173 123l14 14m0-14l-14 14" stroke="#ffe3a3" stroke-width="5" stroke-linecap="round"/><path d="M263 113l14 14m0-14l-14 14" stroke="#ffe3a3" stroke-width="5" stroke-linecap="round"/><path d="M293 183l14 14m0-14l-14 14" stroke="#ffe3a3" stroke-width="5" stroke-linecap="round"/><rect x="424" y="24" width="148" height="122" rx="6" fill="#0f3a3e"/><circle cx="438" cy="40" r="6" fill="#ff6f4e"/><rect x="452" y="35" width="90" height="10" rx="5" fill="#c4dcd3" opacity=".7"/><circle cx="438" cy="63" r="6" fill="#ffe3a3"/><rect x="452" y="58" width="60" height="10" rx="5" fill="#c4dcd3" opacity=".7"/><circle cx="438" cy="86" r="6" fill="#9fdccf"/><rect x="452" y="81" width="104" height="10" rx="5" fill="#c4dcd3" opacity=".7"/><circle cx="438" cy="109" r="6" fill="#ff6f4e"/><rect x="452" y="104" width="74" height="10" rx="5" fill="#c4dcd3" opacity=".7"/><circle cx="438" cy="132" r="6" fill="#ffe03a"/><rect x="452" y="127" width="48" height="10" rx="5" fill="#c4dcd3" opacity=".7"/><rect x="424" y="156" width="148" height="80" rx="6" fill="#ffa982"/><path d="M472 236V226Q472 206 498 206T524 226V236z" fill="#ffe3a3"/><path d="M481 182Q478 214 486 218H510Q518 214 515 182z" fill="#2a1a16"/><circle cx="498" cy="190" r="15" fill="#e9b795"/><path d="M482 188Q482 170 498 170T514 188z" fill="#2a1a16"/><path d="M481 190Q481 168 498 168T515 190" fill="none" stroke="#083c40" stroke-width="5"/><rect x="476" y="184" width="8" height="15" rx="4" fill="#ff6f4e"/><rect x="512" y="184" width="8" height="15" rx="4" fill="#ff6f4e"/></svg>
+        <div class="story-text">
+          <p class="sign">2013 to 2016</p>
+          <h2 tabindex="-1">I was ranked #3 in the world at Madden</h2>
+          <p>That was on the global leaderboards. I streamed on Twitch at least four hours a day, more than 300 days in a row, which comes to at least 1,200 hours. Around 500 people were watching at any given moment.</p>
+          <p>I was the second Madden streamer to become a Twitch partner, and more than 16,000 people followed the channel. They picked up a lot from watching me play, and I picked up just as much from them. With that many people watching, somebody usually knows something you don't, and I kept getting better because they told me.</p>
+          <h3>What I still use</h3>
+          <p>Showing up. If you put in the effort every day and keep a good attitude about it, you get better. You get better faster with deliberate practice, where you pick the part you're bad at and work on that.</p>
+        </div>
+      </article>
+      <div class="story-foot">
+        <button class="button story-next" type="button"></button>
+        <button class="story-close" type="button">Back to the trail</button>
+      </div>
+    </dialog>
   </body>
 </html>
