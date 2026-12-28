@@ -32,6 +32,8 @@
     <script defer src="/hike.js"></script>
     <script defer src="/passport.js"></script>
     <script defer src="/take-home.js"></script>
+    <script defer src="/sandwich.js"></script>
+    <script defer src="/badge.js"></script>
   </head>
 
   <body>
@@ -135,25 +137,61 @@
           <p class="lesson-note">
             The ranger's answers were written ahead of time, and no AI is running on this page. Real AI tools do make mistakes like these. The skills we use at Socotra are the same idea, except that they write insurance products. (I wrote about <a href="/posts/write-your-first-ai-skill.html">how to write one</a>.)
           </p>
-          <details class="card take-home" id="take-home" hidden>
-            <summary>Write a skill for your own job</summary>
-            <div class="take-home-grid">
-              <form>
-                <label for="th-job">What do you want help with?</label>
-                <input id="th-job" name="job" maxlength="80" placeholder="Writing up customer calls" autocomplete="off" />
-                <label for="th-ask">What does it need to ask you first?</label>
-                <input id="th-ask" name="ask" maxlength="160" placeholder="Who was on the call" autocomplete="off" />
-                <label for="th-check">What should it double-check?</label>
-                <input id="th-check" name="check" maxlength="160" placeholder="Names, dates and prices" autocomplete="off" />
-                <div class="take-home-actions">
-                  <button class="button" type="submit">Download it</button>
-                  <button class="copy" type="button">Copy the text</button>
+          <details class="workshop" id="take-home" hidden>
+            <summary class="button">Write a skill for your own job</summary>
+            <h3 class="step" tabindex="-1">Make a sandwich first</h3>
+            <p class="intro">Teach the ranger to make a peanut butter sandwich, and remember that it has never seen one.</p>
+            <div class="card sw" id="sandwich">
+              <div class="sw-stage">
+                <div class="sw-scene"></div>
+                <p class="sw-ranger" role="status"></p>
+              </div>
+              <div class="sw-side" tabindex="-1">
+                <div class="sw-recipe">
+                  <p class="sw-title">Peanut butter sandwich</p>
+                  <ol></ol>
                 </div>
-                <p class="done" role="status"></p>
-              </form>
-              <div>
-                <pre tabindex="0" aria-label="Your skill file"></pre>
-                <p class="take-home-note">Save it in a folder called <b class="folder"></b> and add that folder to an AI tool that supports skills. Your answers stay in this browser.</p>
+                <p class="sw-say" role="status"></p>
+                <div class="choices"></div>
+                <button class="button sw-go" type="button"></button>
+              </div>
+            </div>
+            <div id="own" hidden>
+              <h3 class="step" tabindex="-1">Now do it for your job</h3>
+              <p class="intro">Think of something you explain over and over. What do you always forget to mention, because to you it's obvious?</p>
+              <div class="card take-home">
+                <div class="examples"><span>Stuck? Start with one of these:</span></div>
+                <div class="take-home-grid">
+                  <form>
+                    <label for="th-job">What do you want help with?</label>
+                    <input id="th-job" name="job" maxlength="80" placeholder="Writing up customer calls" autocomplete="off" />
+                    <label for="th-ask">What does it need to ask you first?</label>
+                    <input id="th-ask" name="ask" maxlength="160" placeholder="Who was on the call" autocomplete="off" />
+                    <label for="th-check">What should it double-check?</label>
+                    <input id="th-check" name="check" maxlength="160" placeholder="Names, dates and prices" autocomplete="off" />
+                    <div class="take-home-actions">
+                      <button class="button" type="submit">Download it</button>
+                      <button class="copy" type="button">Copy the text</button>
+                    </div>
+                    <p class="done" role="status"></p>
+                  </form>
+                  <div>
+                    <pre tabindex="0" aria-label="Your skill file"></pre>
+                    <p class="take-home-note">Save it in a folder called <b class="folder"></b> and add that folder to an AI tool that supports skills. Your answers stay in this browser.</p>
+                  </div>
+                </div>
+              </div>
+              <h3 class="step">Your new hire needs a badge</h3>
+              <div class="card bd" id="badge">
+                <canvas width="800" height="1000" role="img"></canvas>
+                <div>
+                  <label for="bd-name">Who trained it?</label>
+                  <input id="bd-name" maxlength="28" placeholder="Your name" autocomplete="off" />
+                  <fieldset><legend>Pick a hat</legend></fieldset>
+                  <button class="button bd-save" type="button">Save the badge</button>
+                  <p class="bd-done" role="status"></p>
+                  <p class="bd-note">The badge is made in your browser, and your name isn't sent anywhere.</p>
+                </div>
               </div>
             </div>
           </details>

@@ -167,11 +167,17 @@ function test() {
   request.textContent = "\"It's January. Plan a hike in Sequoia for me and my bad knee.\"";
   lines.forEach((line) => write(line, secondDay[line.dataset.topic]));
   say.textContent =
-    "Your instructions don't mention snow or bad knees, and it handled both. What you wrote is called a skill, which is a text file the AI reads before it does this kind of job. There's a blank one below for your own job.";
+    "Your instructions don't mention snow or bad knees, and it handled both. What you wrote is called a skill, which is a text file the AI reads before it does this kind of job. You can write one for your own job too, but make a sandwich first.";
   const own = document.getElementById("take-home");
-  own.open = true;
-  next.textContent = "Start over";
-  next.onclick = reset;
+  next.textContent = "Make a sandwich";
+  next.onclick = () => {
+    own.open = true;
+    next.textContent = "Start over";
+    next.onclick = reset;
+    const start = own.querySelector(".step");
+    start.scrollIntoView({ block: "start" });
+    start.focus({ preventScroll: true });
+  };
   coach.focus({ preventScroll: true });
 }
 

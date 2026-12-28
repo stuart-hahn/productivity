@@ -33,6 +33,7 @@
   let current = -1;
   let frame = 0;
   let hush = 0;
+  let arriving = 0;
 
   const measure = () => {
     const top = (el) => el.getBoundingClientRect().top + scrollY;
@@ -77,8 +78,13 @@
       });
       const id = sections[last]?.id;
       if (out && !home && lines[id] && !said.has(id)) {
-        said.add(id);
-        say(lines[id]);
+        // Wait a moment, so nobody speaks up for a place the page only jumped past
+        clearTimeout(arriving);
+        arriving = setTimeout(() => {
+          if (current !== last || !hike.classList.contains("on") || said.has(id)) return;
+          said.add(id);
+          say(lines[id]);
+        }, 400);
       }
     }
     if (!frame) frame = requestAnimationFrame(step);

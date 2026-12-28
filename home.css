@@ -340,7 +340,6 @@ section {
   border-radius: 6px;
 }
 
-
 .lesson-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -841,7 +840,6 @@ section {
 .contact {
   padding-bottom: 2rem;
 }
-
 
 /* Writing index and articles */
 .page-title {
@@ -1525,12 +1523,6 @@ html:has(.hike.on) {
   margin-top: 1.75rem;
 }
 
-.take-home summary {
-  font-size: 1.2rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 .take-home-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
@@ -1985,5 +1977,280 @@ html:has(.hike.on) {
   .photos figure:nth-child(2) .sign {
     top: 0.9rem;
     bottom: auto;
+  }
+}
+
+/* Workshop: the sandwich lesson, your own skill and the badge */
+.step {
+  scroll-margin-top: 1.5rem;
+  margin-top: 3.5rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+}
+
+.step:focus {
+  outline: none;
+}
+
+.workshop .card {
+  margin-top: 1.75rem;
+}
+
+.sw {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.75rem 2.25rem;
+  align-items: start;
+}
+
+.sw-scene {
+  overflow: hidden;
+  background: #ffc89a;
+  border-radius: 6px;
+}
+
+.sw-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sw-ranger {
+  position: relative;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.4;
+  background: #fff;
+  border: 2px solid var(--night);
+  border-radius: 0.8rem;
+}
+
+.sw-ranger::before {
+  position: absolute;
+  top: -0.62rem;
+  left: 17%;
+  width: 1rem;
+  height: 1rem;
+  content: "";
+  background: #fff;
+  border: 2px solid var(--night);
+  border-width: 2px 0 0 2px;
+  transform: rotate(45deg);
+}
+
+.sw-recipe {
+  padding: 0.9rem 1.1rem 1rem;
+  background: #fffdf6;
+  border: 2px solid #e6d5ab;
+  border-radius: 4px;
+}
+
+.sw-title {
+  font-weight: 700;
+  border-bottom: 2px solid #f0a58c;
+}
+
+.sw-recipe ol {
+  padding-left: 1.4rem;
+  margin-top: 0.5rem;
+}
+
+.sw-recipe li {
+  padding-block: 0.15rem;
+  line-height: 1.45;
+}
+
+.sw-recipe li.fresh {
+  border-radius: 3px;
+}
+
+.sw-say {
+  margin-top: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.sw-side:focus {
+  outline: none;
+}
+
+.sw-go {
+  margin-top: 1rem;
+}
+
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  font-weight: 650;
+}
+
+.examples span {
+  width: 100%;
+}
+
+.examples button {
+  padding: 0.4rem 0.8rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--night);
+  cursor: pointer;
+  background: #fff;
+  border: 2px solid #b9a878;
+  border-radius: 2rem;
+}
+
+.examples button:hover {
+  border-color: #c4482b;
+}
+
+.bd {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 22rem);
+  gap: 2rem 3rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.bd canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.2rem;
+  box-shadow: 0 0.8rem 2rem #062a2e40;
+  transform: rotate(-2deg);
+}
+
+.bd label:first-child,
+.bd legend {
+  font-weight: 650;
+}
+
+#bd-name {
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  margin: 0.3rem 0 1.2rem;
+  font: inherit;
+  color: var(--night);
+  background: #fff;
+  border: 2px solid #8d7f5c;
+  border-radius: 4px;
+}
+
+.bd fieldset {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-bottom: 1.4rem;
+  border: 0;
+}
+
+.bd legend {
+  margin-bottom: 0.4rem;
+}
+
+.bd fieldset label {
+  position: relative;
+  cursor: pointer;
+}
+
+.bd fieldset input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.bd fieldset svg {
+  display: block;
+  width: 100%;
+  background: #fff;
+  border: 2px solid #e6d5ab;
+  border-radius: 6px;
+}
+
+.bd input:checked + svg {
+  border-color: #c4482b;
+  box-shadow: 0 0 0 2px #c4482b;
+}
+
+.bd input:focus-visible + svg {
+  outline: 3px solid #0b5d5d;
+  outline-offset: 3px;
+}
+
+.bd-note {
+  font-size: 0.95rem;
+}
+
+.bd-done {
+  min-height: 1.6em;
+  margin-top: 0.5rem;
+}
+
+.workshop {
+  margin-top: 1.75rem;
+}
+
+.workshop > summary {
+  list-style: none;
+}
+
+.workshop > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 52rem) {
+  .sw,
+  .bd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bd canvas {
+    max-width: 19rem;
+    margin-inline: auto;
+  }
+
+  /* Keep the ranger in view while people read the choices */
+  .sw {
+    gap: 0.5rem;
+  }
+
+  .sw-stage {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: 0.6rem 0.7rem;
+    margin-top: -0.6rem;
+    background: #fff4d9;
+  }
+
+  .sw-ranger {
+    padding: 0.5rem 0.8rem;
+    margin-top: 0.8rem;
+    font-size: 1.02rem;
+  }
+
+  .sw-recipe {
+    padding: 0.6rem 0.9rem 0.7rem;
+  }
+
+  .sw .choices button {
+    padding-block: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-pop {
+    animation: sw-pop 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+  }
+
+  @keyframes sw-pop {
+    from {
+      translate: 0 -34px;
+    }
   }
 }
