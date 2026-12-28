@@ -1615,7 +1615,7 @@ html:has(.hike.on) {
   margin-left: calc(50% - max(50%, 24rem));
 }
 
-@media (max-width: 62rem) {
+@media (max-width: 68rem) {
   .contact {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1769,15 +1769,9 @@ html:has(.hike.on) {
 }
 
 /* Smaller laptops: keep the introduction clear of the trail */
-@media (min-width: 62.01rem) and (max-width: 82rem) {
+@media (min-width: 68.01rem) and (max-width: 82rem) {
   .hello {
     grid-template-columns: 9.5rem minmax(0, 21rem);
-  }
-
-  .opening .actions {
-    flex-direction: column;
-    gap: 0.5rem;
-    align-items: flex-start;
   }
 }
 
@@ -1786,7 +1780,7 @@ html:has(.hike.on) {
   pointer-events: none;
 }
 
-.opening :is(h1, p, a, .snapshot) {
+.opening :is(h1, p, a, button, .snapshot) {
   pointer-events: auto;
 }
 
@@ -1919,9 +1913,13 @@ html:has(.hike.on) {
   }
 }
 
-@media (max-width: 62rem) {
+@media (max-width: 68rem) {
+  .scene .hint {
+    transform: translate(-178px, -8px);
+  }
+
   .scene .hint rect {
-    y: 604px;
+    y: 612px;
     width: 238px;
     height: 104px;
   }
@@ -2252,5 +2250,121 @@ html:has(.hike.on) {
     from {
       translate: 0 -34px;
     }
+  }
+}
+
+/* "Explain it like I'm...": a different introduction for each reader */
+.hello .explain p {
+  font-size: 1.15rem;
+}
+
+.like {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-weight: 650;
+}
+
+.like[hidden] {
+  display: none;
+}
+
+.like span {
+  width: 100%;
+}
+
+.like button {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--night);
+  cursor: pointer;
+  background: #fffdf6;
+  border: 2px solid var(--night);
+  border-radius: 2rem;
+}
+
+.like button:hover {
+  background: var(--butter);
+}
+
+.like button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--night);
+}
+
+.like button:focus-visible {
+  outline-color: var(--night);
+}
+
+/* The two buttons are a matching pair */
+.opening .actions {
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.opening .actions .button {
+  padding: 0.65rem 1.2rem;
+  text-align: center;
+  border: 2px solid var(--pen);
+}
+
+.opening .actions .button:hover {
+  border-color: #ffe169;
+}
+
+.opening .actions .second,
+.opening .actions .second:hover {
+  color: var(--night);
+  border-color: var(--night);
+}
+
+.opening .actions .second {
+  background: #fffdf6;
+}
+
+.opening .actions .second:hover {
+  background: var(--butter);
+}
+
+@media (max-width: 40rem) {
+  .hello .explain p {
+    min-height: 10.6em;
+    font-size: 1.06rem;
+  }
+
+  .like,
+  .opening .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 24rem;
+  }
+
+  .like span,
+  .opening .actions .button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Keep the scenery note clear of the logs, which grow with the screen */
+@media (min-width: 68.01rem) {
+  .hero {
+    padding-bottom: 7vw;
+  }
+}
+
+/* Laptops: a little less space between the rows */
+@media (min-width: 68.01rem) and (max-width: 100rem) {
+  .hello {
+    margin-block: 1.4rem 1.2rem;
+  }
+
+  .opening .actions {
+    margin-top: 1.3rem;
+  }
+
+  .opening .park-note {
+    margin-top: 1rem;
   }
 }
