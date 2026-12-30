@@ -1,6 +1,11 @@
 // The peanut butter sandwich lesson. Every answer is written ahead of time. No AI is called.
 (() => {
   const root = document.getElementById("sandwich"), $ = (s) => root.querySelector(s);
+  // The page also carries the lesson as plain text, open, for anyone without JavaScript.
+  // Here it can fold away under the game, still there for anyone who prefers to read it.
+  root.hidden = false;
+  const text = document.getElementById("sandwich-text");
+  if (text) text.open = false;
   const face = (happy) => `<rect x="18" y="30" width="44" height="38" rx="9" fill="#9fd0cf"/><path d="M6 32Q40 20 74 32Q40 40 6 32z" fill="#8a5a34"/><path d="M22 28Q24 8 34 12Q40 16 46 12Q56 8 58 28Q40 34 22 28z" fill="#a8713f"/><path d="M22 27Q40 33 58 27" fill="none" stroke="#55382a" stroke-width="4"/><circle cx="31" cy="47" r="4" fill="#062a2e"/><circle cx="49" cy="47" r="4" fill="#062a2e"/>${happy ? `<path d="M29 56Q40 66 51 56z" fill="#062a2e"/>` : `<path d="M32 58Q40 63 48 58" fill="none" stroke="#062a2e" stroke-width="3" stroke-linecap="round"/>`}`;
   const jar = (x, y, s = 1, lid = true, turn = 0) => `<g transform="translate(${x} ${y}) scale(${s}) rotate(${turn})"><rect x="-29" y="-68" width="58" height="68" rx="9" fill="#b06a2c"/><rect x="-29" y="-50" width="58" height="32" fill="#fff4d9"/><path d="M-14-34Q0-46 14-34T14-28Q0-20-14-28z" fill="#d79a52"/>${lid ? `<rect x="-31" y="-82" width="62" height="17" rx="5" fill="#c4482b"/>` : `<ellipse cy="-68" rx="25" ry="5" fill="#8a4f1f"/>`}</g>`;
   const slab = (x, y, w = 104) => `<rect x="${x - w / 2}" y="${y - 20}" width="${w}" height="20" rx="8" fill="#b9793a"/><rect x="${x - w / 2 + 4}" y="${y - 17}" width="${w - 8}" height="14" rx="6" fill="#f3d7a2"/>`;
