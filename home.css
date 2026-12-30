@@ -41,6 +41,12 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
   font-size: 1.0625rem;
@@ -389,6 +395,72 @@ section {
 
 [hidden] {
   display: none !important;
+}
+
+/* The same lesson as plain text: open without JavaScript, folded under the game with it */
+.sw-text {
+  margin-top: 1rem;
+}
+
+.sw-text > summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sw-text[open] > summary {
+  margin-bottom: 0.8rem;
+}
+
+.sw-text h3 {
+  margin-top: 1.6rem;
+  font-size: 1.25rem;
+}
+
+.sw-text p,
+.sw-text ol {
+  max-width: 40rem;
+  margin-top: 0.6rem;
+}
+
+.sw-text ol {
+  padding-left: 1.4rem;
+}
+
+.sw-so-far {
+  font-weight: 700;
+}
+
+.sw-picks {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 40rem;
+  margin-top: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sw-picks summary {
+  padding: 0.65rem 0.8rem;
+  line-height: 1.4;
+  color: #fff;
+  cursor: pointer;
+  background: var(--teal);
+  border-radius: 4px;
+}
+
+.sw-picks summary:hover {
+  background: var(--field);
+}
+
+.sw-picks details[open] summary {
+  border-radius: 4px 4px 0 0;
+}
+
+.sw-picks details p {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  background: #f3e3bd;
+  border-radius: 0 0 4px 4px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1041,6 +1113,40 @@ section {
 
 .bubble.on {
   opacity: 1;
+}
+
+/* Back to the trailhead: a hiker walks up the side of the screen */
+.uphill {
+  padding: 0.1rem 0.8rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.uphill::before {
+  content: "\2191\00a0";
+  content: "\2191\00a0" / "";
+}
+
+.climber {
+  position: fixed;
+  right: 1.7rem;
+  bottom: 4.5rem;
+  z-index: 11;
+  width: 2.6rem;
+  pointer-events: none;
+  translate: 0 calc(var(--up, 0) * (8rem - 100dvh));
+  transition: opacity 0.4s;
+}
+
+.climber svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  rotate: -90deg;
+}
+
+.climber.gone {
+  opacity: 0;
 }
 
 html:has(.hike.on) {

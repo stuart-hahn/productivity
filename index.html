@@ -32,6 +32,7 @@
     <script defer src="/hike.js"></script>
     <script defer src="/passport.js"></script>
     <script defer src="/sandwich.js"></script>
+    <script defer src="/trailhead.js"></script>
   </head>
 
   <body>
@@ -74,7 +75,7 @@
           </g>
         </svg>
       </div>
-      <header class="wrap top">
+      <header class="wrap top" id="top" tabindex="-1">
         <a class="name" href="/">Stuart Hahn</a>
         <nav aria-label="Main">
           <a href="#lesson">Lesson</a>
@@ -116,7 +117,7 @@
           <p class="intro">
             People remember a lesson better when they're laughing. Here's one of mine: teach this ranger to make a peanut butter sandwich. It has never seen one.
           </p>
-          <div class="card sw" id="sandwich">
+          <div class="card sw" id="sandwich" hidden>
             <div class="sw-stage">
               <div class="sw-scene"></div>
               <p class="sw-ranger" role="status"></p>
@@ -131,10 +132,59 @@
               <button class="button sw-go" type="button"></button>
             </div>
           </div>
+          <details class="card sw-text" id="sandwich-text" open>
+            <summary>Read the lesson as text</summary>
+            <p>The ranger has never seen a sandwich. On each try, open an instruction to see what the ranger does with it.</p>
+            <h3>Try 1</h3>
+            <p class="sw-so-far">The instructions so far:</p>
+            <ol>
+              <li>Put the peanut butter on the bread.</li>
+            </ol>
+            <p>The ranger balances the closed jar on top of the bag of bread. "Done! The peanut butter is on the bread."</p>
+            <p>Well, it is. What do you add?</p>
+            <ul class="sw-picks">
+                <li><details><summary>Do it properly this time.</summary><p>The ranger moves the jar to the exact middle of the bag. "Done properly! I put it right in the middle." It thought it did it properly the first time.</p></details></li>
+                <li><details><summary>Take two slices out of the bag first.</summary><p>That's the one. The ranger adds it to the instructions.</p></details></li>
+                <li><details><summary>That's too much peanut butter.</summary><p>A tiny jar appears on the bag. "Good note. I found a smaller jar." It fixed the thing you mentioned. You just didn't mention the bag.</p></details></li>
+            </ul>
+            <h3>Try 2</h3>
+            <p class="sw-so-far">The instructions so far:</p>
+            <ol>
+              <li>Take two slices out of the bag.</li>
+              <li>Put the peanut butter on the bread.</li>
+            </ol>
+            <p>Two slices sit on a plate, and the closed jar is standing on one of them. "Two slices, as requested. The peanut butter is on the bread again."</p>
+            <p>Progress. It's still a jar, though. What now?</p>
+            <ul class="sw-picks">
+                <li><details><summary>Open the jar.</summary><p>The open jar is on one slice and its lid is on the other. "It's open! I put the lid on the other slice, so they match." You told it to open the jar, and that's as far as it got.</p></details></li>
+                <li><details><summary>Spread it around.</summary><p>The closed jar is lying on its side on the bread. "I rolled it back and forth. It's a very sturdy jar." It spread the jar around. Nobody told it about the knife.</p></details></li>
+                <li><details><summary>Open the jar and spread some on each slice with a knife.</summary><p>That's the one. The ranger adds it to the instructions.</p></details></li>
+            </ul>
+            <h3>Try 3</h3>
+            <p class="sw-so-far">The instructions so far:</p>
+            <ol>
+              <li>Take two slices out of the bag.</li>
+              <li>Open the jar and spread some on each slice with a knife.</li>
+            </ol>
+            <p>The ranger hands you a sandwich with the peanut butter on the outside. "Done! I even closed it for you."</p>
+            <p>The peanut butter is on the outside. One more try.</p>
+            <ul class="sw-picks">
+                <li><details><summary>Put the slices together with the peanut butter on the inside.</summary><p>That's the one. The ranger adds it to the instructions.</p></details></li>
+                <li><details><summary>Turn it over.</summary><p>"Turned over! It's stuck to the plate now." There's peanut butter on both sides, so that was never going to help.</p></details></li>
+                <li><details><summary>Make it look like a normal sandwich.</summary><p>The messy sandwich is now inside a plastic bag. "Normal sandwiches come in a bag, so I got it a bag." You know what a normal sandwich looks like. It was guessing.</p></details></li>
+            </ul>
+            <h3>The sandwich</h3>
+            <ol>
+              <li>Take two slices out of the bag.</li>
+              <li>Open the jar and spread some on each slice with a knife.</li>
+              <li>Put the slices together with the peanut butter on the inside.</li>
+            </ol>
+            <p>"Oh! That's what a sandwich is."</p>
+            <p>You left out the bag, the knife and which side is the inside, because you've made a hundred of these. Your job has steps like that too.</p>
+          </details>
           <p class="lesson-note">
             The ranger's answers were written ahead of time, but real AI tools do make mistakes like these. So do people, when the instructions skip a step. I wrote about <a href="/posts/write-your-first-ai-skill.html">how to write instructions an AI can follow</a>.
           </p>
-          <noscript><p>This lesson needs JavaScript. The essay linked above covers the same idea.</p></noscript>
         </div>
         <img class="ground" src="/art/joshua-tree.svg" width="1440" height="460" alt="" loading="lazy" />
       </section>
@@ -351,6 +401,7 @@
           <span>Stuart Hahn, Raleigh-Durham, NC</span>
           <a href="https://github.com/stuart-hahn">GitHub</a>
           <a href="/writing.html">Writing</a>
+          <a class="uphill" href="#top">Back to the trailhead</a>
         </footer>
         </div>
         <aside class="passport" aria-labelledby="passport-title" hidden>
@@ -367,6 +418,9 @@
       </section>
     </div>
     <p class="stamped" role="status"></p>
+    <div class="climber" aria-hidden="true" hidden>
+      <svg viewBox="0 0 68 130" fill="none" stroke-linecap="round"><g transform="translate(34 128)"><path class="leg" d="M0-48V0" /><path class="leg other" d="M0-48V0" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ff6f4e" /><path d="M0-84V-52" stroke="#ffe3a3" stroke-width="24" /><circle cy="-114" r="14" fill="#2a1a16" /><path d="M6-82L20-58" stroke="#ffe3a3" stroke-width="9" /></g></svg>
+    </div>
     <nav class="hike" aria-label="Trail" hidden>
       <div class="walked"></div>
       <a href="#lesson"><span>Lesson</span></a>
