@@ -632,8 +632,10 @@ section {
 }
 
 /* Story panel (stories.js): a tall panel from the left with a map of the five stops */
+/* Keep the scroll bar's space while the page is locked, so nothing shifts sideways */
 html:has(.story[open]) {
   overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 .story {
