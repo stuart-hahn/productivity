@@ -16,6 +16,7 @@ The site is built as plain HTML and CSS with no build step or framework.
 - `home.css` – all the styles, in the order things appear on the page. Each part keeps its own media queries next to it.
 - `fonts/` – Figtree and Young Serif, served from this site. Both are under the SIL Open Font License (`fonts/OFL.txt`).
 - `art/` – drawn park scenes (SVG).
+- `projects/` – pictures of things I've built. The Fernhollow page is a screenshot from the app's own test run, and the garden pictures are drawn by Fernhollow's art code.
 - `photos/` – park photos, resized for the web with metadata removed. Each JPEG has an AVIF copy next to it, which browsers that support AVIF load instead.
 - `CNAME` – custom domain configuration for GitHub Pages.
 
