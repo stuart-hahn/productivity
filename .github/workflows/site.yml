@@ -1,0 +1,89 @@
+name: Site
+
+# Publishes stuarthahn.com to GitHub Pages. Besides the files in this
+# repository, it adds a hidden Fernhollow download page with the newest
+# installers from stuart-hahn/fernhollow. The page's address lives in the
+# FERNHOLLOW_PAGE_PATH secret, not in this public repository.
+#
+# Every 15 minutes it looks for a newer Fernhollow build and redeploys only
+# when there is one, so the page catches up shortly after each merge.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Anything new?
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.check.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+          FERNHOLLOW_READ_TOKEN: ${{ secrets.FERNHOLLOW_READ_TOKEN }}
+          FERNHOLLOW_PAGE_PATH: ${{ secrets.FERNHOLLOW_PAGE_PATH }}
+        run: bash .github/download-page/build.sh check
+
+  deploy:
+    name: Build and publish
+    needs: check
+    if: needs.check.outputs.deploy == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/configure-pages@v5
+
+      - name: Build the site the way GitHub Pages always has
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Add the Fernhollow download page
+        id: downloads
+        env:
+          EVENT: ${{ github.event_name }}
+          FERNHOLLOW_READ_TOKEN: ${{ secrets.FERNHOLLOW_READ_TOKEN }}
+          FERNHOLLOW_PAGE_PATH: ${{ secrets.FERNHOLLOW_PAGE_PATH }}
+        run: |
+          bash .github/download-page/build.sh stage "$RUNNER_TEMP/downloads"
+          if [ -d "$RUNNER_TEMP/downloads" ]; then sudo cp -r "$RUNNER_TEMP/downloads/." _site/; fi
+
+      - id: upload
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./_site
+          retention-days: 1
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
+
+      # The site bundle holds the installers and the page's address, and anyone
+      # can download a public repository's run files, so remove it once it's live.
+      - name: Remove the site bundle from the run
+        if: always() && steps.upload.outputs.artifact_id
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X DELETE "repos/${{ github.repository }}/actions/artifacts/${{ steps.upload.outputs.artifact_id }}"
