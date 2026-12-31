@@ -1,5 +1,5 @@
 /* stuarthahn.com styles, in page order:
-   tokens, base, shared pieces, header, opening trail, story cards, lesson,
+   tokens, base, shared pieces, header, opening trail, story panel, lesson,
    Socotra, Speak_, essays, experience, parks, camp and contact, things to find,
    hikers, writing pages, lost-hiker page. Each part keeps its own media queries. */
 
@@ -631,21 +631,170 @@ section {
   }
 }
 
-/* Story cards (stories.js) */
+/* Story panel (stories.js): a tall panel from the left with a map of the five stops */
+html:has(.story[open]) {
+  overflow: hidden;
+}
+
 .story {
-  width: min(100% - 2rem, 37rem);
-  max-height: calc(100dvh - 2rem);
-  margin: auto auto auto max(1rem, calc((100vw - 68rem) / 2));
-  overflow: auto;
+  width: min(100%, 31rem);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
   color: var(--night);
   background: #fff4d9;
   border: 0;
-  border-radius: 8px;
   box-shadow: 0 1.5rem 4rem #062a2e80;
 }
 
+.story[open] {
+  display: flex;
+  flex-direction: column;
+}
+
 .story::backdrop {
-  background: #062a2e59;
+  background: #062a2e80;
+}
+
+.story .sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The wooden sign along the top: which stop this is, and the close button */
+.story-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  color: #ffcf4a;
+  background: #55382a;
+}
+
+.story-count {
+  margin-right: auto;
+  padding-left: clamp(1rem, 4vw, 1.75rem);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.story .story-x {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0.5rem;
+  color: #fff4d9;
+  cursor: pointer;
+  background: #ffffff1f;
+  border: 0;
+  border-radius: 50%;
+}
+
+.story .story-x:hover {
+  background: #ffffff38;
+}
+
+.story .story-x svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.story .story-x:focus-visible {
+  outline-color: var(--pen);
+}
+
+/* The little trail map: every stop, with a pin on the one you're reading */
+.story-map {
+  flex: 1 0 100%;
+  padding: 0.9rem clamp(1rem, 4vw, 1.75rem) 0.6rem;
+  color: #fff;
+  background: var(--teal);
+}
+
+.story-map ol {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  list-style: none;
+}
+
+.story-map ol::before {
+  position: absolute;
+  top: 1.05rem;
+  right: 1.5rem;
+  left: 1.5rem;
+  height: 6px;
+  content: "";
+  background: var(--pen);
+  border-radius: 3px;
+}
+
+.story-map button {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+  min-width: 3rem;
+  min-height: 44px;
+  padding: 0.3rem 0;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.story-map .dot {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: var(--field);
+  border: 3px solid #fff;
+  border-radius: 50%;
+}
+
+.story-map button:hover .dot,
+.story-map [aria-current] .dot {
+  background: #b23a1e;
+}
+
+.story-map [aria-current] .dot {
+  box-shadow: 0 0 0 4px #ffcf4a;
+}
+
+.story-map .here {
+  display: none;
+}
+
+.story-map [aria-current] .here {
+  display: block;
+  font-size: 0.75rem;
+  color: #ffcf4a;
+}
+
+.story .story-map :focus-visible {
+  outline-color: var(--pen);
+}
+
+/* The story itself. Only this part scrolls. */
+.story-pages {
+  flex: 1;
+  overflow: auto;
 }
 
 .story svg {
@@ -655,7 +804,7 @@ section {
 }
 
 .story-text {
-  padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 0;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem);
 }
 
 .story h2 {
@@ -681,7 +830,23 @@ section {
   flex-wrap: wrap;
   gap: 0.75rem 1.25rem;
   align-items: center;
-  padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 1.75rem;
+  padding: 1rem clamp(1.25rem, 4vw, 2rem) 1.2rem;
+  border-top: 1px solid #dccfb2;
+}
+
+.story .story-prev {
+  padding: 0.62rem 1.1rem;
+  font: inherit;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+}
+
+.story .story-prev:hover {
+  background: #062a2e12;
 }
 
 .story-close {
@@ -700,13 +865,25 @@ section {
   outline-color: #0b5d5d;
 }
 
-@media (max-width: 40rem) {
-  .story {
-    width: 100%;
-    max-width: 100%;
-    max-height: 88dvh;
-    margin: auto 0 0;
-    border-radius: 14px 14px 0 0;
+@media (prefers-reduced-motion: no-preference) {
+  .story[open] {
+    animation: story-slide 0.28s ease-out;
+  }
+
+  .story article.enter {
+    animation: story-fade 0.25s ease-out;
+  }
+
+  @keyframes story-slide {
+    from {
+      translate: -100% 0;
+    }
+  }
+
+  @keyframes story-fade {
+    from {
+      opacity: 0;
+    }
   }
 }
 
