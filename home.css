@@ -749,6 +749,25 @@ section {
   font-size: 1.15rem;
 }
 
+/* The camp clock, on Raleigh-Durham time */
+.contact .clock {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  max-width: 34rem;
+  margin-block: -0.5rem 1.75rem;
+  font-size: 1.05rem;
+}
+
+.contact .clock[hidden] {
+  display: none;
+}
+
+.clock svg {
+  flex: none;
+  width: 5.5rem;
+}
+
 .contact footer {
   display: flex;
   flex-wrap: wrap;
@@ -1490,10 +1509,107 @@ html:has(.hike.on) {
   font-size: 1.15rem;
 }
 
-.lost > svg {
-  display: block;
+.woods {
+  position: relative;
   width: max(100%, 48rem);
   margin-left: calc(50% - max(50%, 24rem));
+}
+
+.woods svg {
+  display: block;
+  width: 100%;
+}
+
+/* Turn the map around, and the hikers point at the sign */
+.woods .map {
+  transform: rotate(180deg);
+  transform-box: view-box;
+  transform-origin: 610px 186px;
+}
+
+.woods .arm {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
+
+.woods .sign {
+  opacity: 0;
+  transform: translateY(-120px);
+}
+
+.turned .map {
+  transform: none;
+}
+
+.turned .arm {
+  transform: rotate(-72deg);
+}
+
+.turned .puzzled {
+  opacity: 0;
+}
+
+.turned .sign {
+  opacity: 1;
+  transform: none;
+}
+
+.turn,
+.sign-link {
+  position: absolute;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.turn {
+  top: 42%;
+  left: 46%;
+  width: 9.6%;
+  height: 20%;
+  padding: 0;
+}
+
+.turn:hover {
+  background: rgb(255 244 217 / 0.15);
+}
+
+.turn:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+}
+
+.sign-link {
+  top: 9%;
+  left: 35%;
+  width: 31.7%;
+  height: 17%;
+  visibility: hidden;
+}
+
+.turned .sign-link {
+  visibility: visible;
+}
+
+.found:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .woods .map,
+  .woods .arm {
+    transition: transform 0.7s ease-in-out;
+  }
+
+  .woods .sign,
+  .woods .puzzled {
+    transition: opacity 0.4s, transform 0.5s ease-out;
+  }
+
+  .turned .sign {
+    transition-delay: 0.5s;
+  }
 }
 
 @media (max-width: 68rem) {

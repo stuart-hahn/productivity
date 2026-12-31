@@ -9,6 +9,7 @@
     <link rel="apple-touch-icon" href="/art/icon.png" />
     <link rel="stylesheet" href="/home.css" />
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
+    <script defer src="/lost.js"></script>
   </head>
 
   <body>
@@ -25,21 +26,26 @@
       <main class="wrap">
         <h1>You've wandered off the trail</h1>
         <p>
-          There's no page at this address. My old blog used to be around here, so you may have followed a link to that. These two would help, but they're holding the map upside down.
+          There's no page at this address. My old blog used to be around here, so you may have followed a link to that. These two would help, but they're holding the map upside down.<span class="hint" hidden> Tap the map to turn it around.</span>
         </p>
+        <p class="found" role="status"></p>
         <div class="actions">
           <a class="button" href="/">Back to the trailhead</a>
           <a href="/writing.html">Read the essays</a>
         </div>
       </main>
+      <div class="woods">
       <svg viewBox="0 0 1200 360" fill="none" stroke-linecap="round" role="img" aria-label="Two hikers in the woods looking at an upside-down map.">
         <path d="M0 250L180 130L330 210L520 90L720 220L900 120L1200 240V360H0z" fill="#1f5a63" />
         <path d="M40 140L67 207.5H55.75L85 290H-5L24.25 207.5H13z" fill="#0a2f33" /><path d="M130 106L164.2 191.5H149.95L187 296H73L110.05 191.5H95.80000000000001z" fill="#0a2f33" /><path d="M230 150L255.2 213H244.7L272 290H188L215.3 213H204.8z" fill="#0a2f33" /><path d="M330 122L360.6 198.5H347.85L381 292H279L312.15 198.5H299.4z" fill="#0a2f33" /><path d="M880 112L912.4 193H898.9L934 292H826L861.1 193H847.6z" fill="#0a2f33" /><path d="M980 156L1005.2 219H994.7L1022 296H938L965.3 219H954.8z" fill="#0a2f33" /><path d="M1070 90L1106 180H1091L1130 290H1010L1049 180H1034z" fill="#0a2f33" /><path d="M1165 146L1192 213.5H1180.75L1210 296H1120L1149.25 213.5H1138z" fill="#0a2f33" />
         <path d="M0 290Q600 262 1200 290V360H0z" fill="#0f5c5c" />
-        <g transform="translate(530 300) scale(1.5)"><path d="M0-48L-9 0M0-48L10 0" stroke="#062a2e" stroke-width="11" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ff6f4e" /><path d="M0-84V-52" stroke="#ffe3a3" stroke-width="24" /><circle cy="-114" r="14" fill="#2a1a16" /><path d="M6-82L38-72" stroke="#ffe3a3" stroke-width="9" /></g><g transform="translate(690 300) scale(-1.5 1.5)"><path d="M0-48L-9 0M0-48L10 0" stroke="#062a2e" stroke-width="11" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ffe3a3" /><path d="M0-84V-52" stroke="#ff6f4e" stroke-width="24" /><circle cy="-114" r="14" fill="#5b2f20" /><path d="M6-82L38-72" stroke="#ff6f4e" stroke-width="9" /></g>
-        <g transform="rotate(180 610 186)"><rect x="572" y="156" width="76" height="60" rx="3" fill="#fff4d9" /><path d="M580 206L598 180L608 194L620 170L640 206z" fill="#6b7f8c" /><path d="M582 210C600 200 612 212 638 200" stroke="#ff6f4e" stroke-width="3" stroke-dasharray="5 6" /><path d="M597 156V216M623 156V216" stroke="#d9c7a8" stroke-width="2" /></g>
-        <path d="M604 70C604 56 626 56 626 70C626 80 615 80 615 90M615 102V103" stroke="#ffe03a" stroke-width="6" />
+        <g transform="translate(530 300) scale(1.5)"><path d="M0-48L-9 0M0-48L10 0" stroke="#062a2e" stroke-width="11" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ff6f4e" /><path d="M0-84V-52" stroke="#ffe3a3" stroke-width="24" /><circle cy="-114" r="14" fill="#2a1a16" /><path class="arm" d="M6-82L38-72" stroke="#ffe3a3" stroke-width="9" /></g><g transform="translate(690 300) scale(-1.5 1.5)"><path d="M0-48L-9 0M0-48L10 0" stroke="#062a2e" stroke-width="11" /><rect x="-26" y="-92" width="20" height="38" rx="7" fill="#ffe3a3" /><path d="M0-84V-52" stroke="#ff6f4e" stroke-width="24" /><circle cy="-114" r="14" fill="#5b2f20" /><path class="arm" d="M6-82L38-72" stroke="#ff6f4e" stroke-width="9" /></g>
+        <g class="map"><rect x="572" y="156" width="76" height="60" rx="3" fill="#fff4d9" /><path d="M580 206L598 180L608 194L620 170L640 206z" fill="#6b7f8c" /><path d="M582 210C600 200 612 212 638 200" stroke="#ff6f4e" stroke-width="3" stroke-dasharray="5 6" /><path d="M597 156V216M623 156V216" stroke="#d9c7a8" stroke-width="2" /></g>
+        <path class="puzzled" d="M604 70C604 56 626 56 626 70C626 80 615 80 615 90M615 102V103" stroke="#ffe03a" stroke-width="6" />
+        <g class="sign"><path d="M610 92V146" stroke="#55382a" stroke-width="8" /><rect x="420" y="34" width="380" height="60" rx="6" fill="#55382a" /><rect x="428" y="42" width="364" height="44" rx="3" fill="#fff4d9" /><text x="610" y="70" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="18" font-weight="700" fill="#062a2e">Essays this way</text></g>
       </svg>
+      <button class="turn" type="button" aria-pressed="false" aria-label="Turn the map around" hidden></button>
+      </div>
     </div>
   </body>
 </html>
