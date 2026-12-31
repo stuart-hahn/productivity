@@ -15,6 +15,7 @@
     lesson: "Now I want a sandwich.",
     work: "I can't see the other side.",
     speak: "Snack break?",
+    fernhollow: "Is that fern getting bigger?",
     writing: "You read. I'll hold the map.",
     experience: "Wait, he was on Twitch?",
     parks: "Hey, we've been there!",

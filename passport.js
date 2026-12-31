@@ -43,7 +43,6 @@
   };
 
   document.querySelectorAll(".find").forEach((find) => {
-    find.hidden = false;
     find.addEventListener("click", () => {
       find.classList.remove("found");
       void find.offsetWidth; // let it play again
@@ -64,6 +63,5 @@
     { rootMargin: "0px 0px -55% 0px" },
   ).observe(document.getElementById("lesson"));
 
-  book.hidden = false;
   draw();
 })();

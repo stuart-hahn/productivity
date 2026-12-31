@@ -4,7 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Off the trail | Stuart Hahn</title>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script>document.documentElement.classList.add("js")</script>
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/art/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/art/icon.png" />
     <link rel="stylesheet" href="/home.css" />
@@ -26,7 +28,7 @@
       <main class="wrap">
         <h1>You've wandered off the trail</h1>
         <p>
-          There's no page at this address. My old blog used to be around here, so you may have followed a link to that. These two would help, but they're holding the map upside down.<span class="hint" hidden> Tap the map to turn it around.</span>
+          There's no page at this address. My old blog used to be around here, so you may have followed a link to that. These two would help, but they're holding the map upside down.<span class="hint js-only"> Tap the map to turn it around.</span>
         </p>
         <p class="found" role="status"></p>
         <div class="actions">
@@ -44,7 +46,7 @@
         <path class="puzzled" d="M604 70C604 56 626 56 626 70C626 80 615 80 615 90M615 102V103" stroke="#ffe03a" stroke-width="6" />
         <g class="pointer"><path d="M610 92V146" stroke="#55382a" stroke-width="8" /><rect x="420" y="34" width="380" height="60" rx="6" fill="#55382a" /><rect x="428" y="42" width="364" height="44" rx="3" fill="#fff4d9" /><text x="610" y="70" text-anchor="middle" font-family="Figtree, Arial, sans-serif" font-size="18" font-weight="700" fill="#062a2e">Essays this way</text></g>
       </svg>
-      <button class="turn" type="button" aria-pressed="false" aria-label="Turn the map around" hidden></button>
+      <button class="turn" type="button" aria-pressed="false" aria-label="Turn the map around"></button>
       </div>
     </div>
   </body>

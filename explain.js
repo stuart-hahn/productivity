@@ -12,5 +12,4 @@
       text.textContent = on ? button.dataset.say : plain;
     }),
   );
-  picker.hidden = false;
 })();
