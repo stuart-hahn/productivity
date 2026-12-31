@@ -1293,6 +1293,7 @@ html:has(.story[open]) {
 }
 
 .ridges {
+  --ridge-rise: clamp(2.5rem, 7vw, 6.5rem); /* how tall each ridge's hilltop is */
   padding-top: 0;
 }
 
@@ -1307,7 +1308,7 @@ html:has(.story[open]) {
   right: 0;
   bottom: calc(100% - 1px);
   left: 0;
-  height: clamp(2.5rem, 7vw, 6.5rem);
+  height: var(--ridge-rise);
   content: "";
   background: inherit;
   mask: url("/art/ridge.svg") bottom / 100% 100% no-repeat;
@@ -1796,7 +1797,11 @@ html:has(.story[open]) {
 }
 
 .bear {
-  bottom: 0;
+  /* The ridge in front of the bear gets shorter on narrow screens, but the
+     bear doesn't. Below 1024px wide, sink the bear by as much as the ridge
+     shrinks at its lowest dip (37% of the hilltop), so it peeks out the same
+     amount it does at 1024px. Wider screens keep bottom: 0. */
+  bottom: min(0px, (var(--ridge-rise) - 4.48rem) * 0.37);
   left: 68%;
   width: 5rem;
   height: 5rem;
