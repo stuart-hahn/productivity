@@ -43,6 +43,19 @@ Leave `loading="lazy"` off anything at the top of a page.
 The site is served by GitHub Pages from this repository. The `CNAME` file
 ensures requests are routed to `stuarthahn.com`.
 
+`.github/workflows/site.yml` builds and publishes it on every push to `main`. It
+also adds a hidden download page for Fernhollow, with the newest Windows and Mac
+installers from the private `stuart-hahn/fernhollow` repository. Every 15 minutes
+it checks for a newer Fernhollow build and publishes again when there is one.
+The page's text is in `.github/download-page/`. Its address is kept in a
+repository secret, so it never appears here. The workflow needs two secrets:
+
+- `FERNHOLLOW_READ_TOKEN`: a fine-grained token with read-only Contents and
+  Actions access to `stuart-hahn/fernhollow` and nothing else.
+- `FERNHOLLOW_PAGE_PATH`: the page's folder name on the site.
+
+Without them, the workflow publishes the site without the download page.
+
 ## Authoring posts
 
 1. Create a new HTML file in the `posts/` directory, for example:
@@ -60,4 +73,4 @@ ensures requests are routed to `stuarthahn.com`.
    and `pubDate` (RFC 2822 format), and a new `<url>` to `sitemap.xml`.
 
 There is no build step – once you commit and push to the default branch,
-GitHub Pages will redeploy the updated site.
+the site workflow redeploys the updated site.

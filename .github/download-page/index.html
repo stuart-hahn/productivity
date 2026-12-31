@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Try Fernhollow | Stuart Hahn</title>
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/art/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/art/icon.png" />
+    <link rel="stylesheet" href="/home.css" />
+    <style>
+      .get {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .get li {
+        padding: 1.4rem 1.5rem 1.5rem;
+        background: var(--panel);
+        border-radius: 6px;
+      }
+
+      .get h2 {
+        margin-top: 0;
+      }
+
+      .get p {
+        margin-top: 0.4rem;
+        font-size: 1rem;
+      }
+
+      .get .button {
+        margin-top: 1rem;
+      }
+
+      .get .how {
+        display: block;
+        margin-top: 0.75rem;
+        font-size: 1rem;
+      }
+
+      .article ol {
+        margin-top: 1rem;
+        padding-left: 1.4rem;
+      }
+
+      .article ol li + li {
+        margin-top: 0.6rem;
+      }
+
+      .article a {
+        color: var(--link);
+      }
+
+      .article .button {
+        color: #12211a;
+      }
+
+      .article .button:focus-visible {
+        outline: 3px solid var(--link);
+        outline-offset: 3px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="field plain">
+      <header class="wrap top">
+        <a class="name" href="/">Stuart Hahn</a>
+      </header>
+      <div class="wrap page-title">
+        <h1>Try Fernhollow</h1>
+        <p>Version __VERSION__, build __BUILD__, from <time datetime="__DATE_ISO__">__DATE__</time></p>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <div class="article">
+        <p>Thanks for trying Fernhollow. It's a calm writing app I'm building. The page stays quiet while you write, and in the corner a fern grows with your words while Pip, a small moss sprite, looks after the garden.</p>
+        <p>It isn't out yet, and this page is only for friends, so please don't pass the link along. If anything looks off, or Pip does something odd, I'd love to hear about it.</p>
+
+        <ul class="get">
+          <li>
+            <h2>Mac</h2>
+            <p>For Apple silicon and Intel Macs, macOS 10.15 or newer.</p>
+            <a class="button" href="Fernhollow.dmg" download>Download for Mac</a>
+            <p class="soft">__MAC_SIZE__</p>
+            <a class="how" href="#mac">How to install it on a Mac</a>
+          </li>
+          <li>
+            <h2>Windows</h2>
+            <p>For Windows 10 and 11.</p>
+            <a class="button" href="Fernhollow-Setup.exe" download>Download for Windows</a>
+            <p class="soft">__WIN_SIZE__</p>
+            <a class="how" href="#windows">How to install it on Windows</a>
+          </li>
+        </ul>
+
+        <h2 id="warning">About the warning you'll see</h2>
+        <p>Macs and Windows PCs warn you the first time you open an app from someone who hasn't paid Apple or Microsoft to sign it. I haven't done that yet, so you'll get a warning once. The steps below get you past it, and after that Fernhollow opens like any other app.</p>
+
+        <h2 id="mac">Install it on a Mac</h2>
+        <ol>
+          <li>Open Fernhollow.dmg from your Downloads folder, then drag Fernhollow into your Applications folder.</li>
+          <li>Open Fernhollow from Applications. Your Mac will say it can't check the app for malware. Click Done. (Not Move to Trash.)</li>
+          <li>Open System Settings, then Privacy &amp; Security. Scroll down until you see a note about Fernhollow, and click Open Anyway.</li>
+          <li>Enter your Mac's password if it asks, then click Open Anyway one more time.</li>
+        </ol>
+
+        <h2 id="windows">Install it on Windows</h2>
+        <ol>
+          <li>If your browser says the file isn't commonly downloaded, choose Keep. In Edge, that's under the three dots next to the download, then Show more, then Keep anyway.</li>
+          <li>Open Fernhollow-Setup.exe from your Downloads folder.</li>
+          <li>If a blue box says "Windows protected your PC", click More info, then Run anyway.</li>
+          <li>Follow the installer. When it's done, you'll find Fernhollow in your Start menu.</li>
+        </ol>
+
+        <h2 id="updates">Getting a newer version</h2>
+        <p>This page always has the newest version. To update, come back here, download it again and install it the same way. Fernhollow is still early, so keep your own copy of anything you can't lose.</p>
+      </div>
+    </main>
+  </body>
+</html>
