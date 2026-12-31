@@ -1512,7 +1512,6 @@ html:has(.hike.on) {
 
 .woods .sign {
   opacity: 0;
-  transform: translateY(-120px);
 }
 
 .turned .map {
@@ -1529,7 +1528,6 @@ html:has(.hike.on) {
 
 .turned .sign {
   opacity: 1;
-  transform: none;
 }
 
 .turn,
@@ -1582,7 +1580,7 @@ html:has(.hike.on) {
 
   .woods .sign,
   .woods .puzzled {
-    transition: opacity 0.4s, transform 0.5s ease-out;
+    transition: opacity 0.4s;
   }
 
   .turned .sign {

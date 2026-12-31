@@ -6,6 +6,7 @@
   if (!woods || !turn) return;
   const found = document.querySelector(".found");
   const label = woods.querySelector(".sign text");
+  const room = 340; // the board's inside is 364 wide
 
   // Words from the old blog's addresses and topics, sorted by the essay that comes closest
   const essays = [
@@ -62,6 +63,12 @@
     const href = essay ? essay.href : "/writing.html";
     signLink.href = href;
     label.textContent = essay ? essay.title : "Essays this way";
+    // Squeeze a long title to fit the board, in case a fallback font draws it wider
+    label.removeAttribute("textLength");
+    if (label.getComputedTextLength?.() > room) {
+      label.setAttribute("textLength", room);
+      label.setAttribute("lengthAdjust", "spacingAndGlyphs");
+    }
     const link = document.createElement("a");
     link.href = href;
     if (essay) {
