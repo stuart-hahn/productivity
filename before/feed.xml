@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Writing by Stuart Hahn</title>
+    <link>https://stuarthahn.com/writing.html</link>
+    <description>Articles on teaching software and working with AI.</description>
+    <atom:link href="https://stuarthahn.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The new hire who forgets everything</title>
+      <link>https://stuarthahn.com/posts/write-your-first-ai-skill.html</link>
+      <description>How to write your first AI skill, so you can stop explaining the same thing every morning.</description>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://stuarthahn.com/posts/write-your-first-ai-skill.html</guid>
+    </item>
+    <item>
+      <title>Something is growing in the wiki</title>
+      <link>https://stuarthahn.com/posts/documentation-for-people-and-ai.html</link>
+      <description>On cleaning up a company wiki so that people and AI tools can both find things in it.</description>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://stuarthahn.com/posts/documentation-for-people-and-ai.html</guid>
+    </item>
+    <item>
+      <title>Any questions?</title>
+      <link>https://stuarthahn.com/posts/training-people-remember.html</link>
+      <description>On the silence at the end of a software training, and what a room of fifteen-year-olds knows about it.</description>
+      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
+      <guid isPermaLink="true">https://stuarthahn.com/posts/training-people-remember.html</guid>
+    </item>
+  </channel>
+</rss>

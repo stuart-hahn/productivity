@@ -1,0 +1,2189 @@
+@import url("https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400..800&display=swap");
+
+:root {
+  color-scheme: light dark;
+  --field: #083c40;
+  --teal: #0f5c5c;
+  --chalk: #f4f8ee;
+  --chalk-soft: #c4dcd3;
+  --butter: #ffe3a3;
+  --night: #062a2e;
+  --pen: #ffe03a;
+  --bg: #fffaf0;
+  --panel: #f6ebd3;
+  --ink: #062a2e;
+  --ink-soft: #46605f;
+  --rule: #dccfb2;
+  --link: #0b5d5d;
+  --serif: "Young Serif", Georgia, serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #07211f;
+    --panel: #0f3231;
+    --ink: #f0f4ea;
+    --ink-soft: #a9c0b9;
+    --rule: #21494a;
+    --link: #9fdccf;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(2.1rem, 4.6vw, 3.5rem);
+  line-height: 1.05;
+}
+
+h3 {
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+
+.soft {
+  color: var(--ink-soft);
+}
+
+/* Field: header and opening */
+.field {
+  position: relative;
+  isolation: isolate;
+  color: var(--chalk);
+  background: var(--field);
+}
+
+.field a {
+  color: var(--chalk);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.1rem;
+}
+
+.top a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  text-decoration: none;
+}
+
+.top a:hover {
+  text-decoration: underline;
+}
+
+.name {
+  font-weight: 700;
+}
+
+.top nav {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.button,
+.field .button {
+  display: inline-block;
+  padding: 0.75rem 1.3rem;
+  font: inherit;
+  font-weight: 700;
+  color: #12211a;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--pen);
+  border: 0;
+  border-radius: 4px;
+}
+
+.button:hover {
+  background: #ffe169;
+}
+
+/* Opening: a career trail through Sequoia and Kings Canyon */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: max(56vw, min(58rem, 100svh));
+  padding-bottom: 3rem;
+  overflow: hidden;
+  color: var(--night);
+  background: #ffa982;
+}
+
+.hero a:not(.button) {
+  color: inherit;
+}
+
+.scene,
+.scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.scene {
+  z-index: -1;
+}
+
+.scene img {
+  object-fit: cover;
+  object-position: right bottom;
+}
+
+.scene path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-width: 13;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scene .edge {
+  stroke: var(--night);
+  stroke-width: 20;
+}
+
+.scene circle {
+  fill: var(--field);
+  stroke: #fff;
+  stroke-width: 6;
+}
+
+.scene text {
+  font-family: var(--serif);
+  font-size: 25px;
+  fill: #fff;
+}
+
+.scene .year {
+  font-family: "Figtree", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.scene .dark {
+  fill: var(--night);
+}
+
+h1 {
+  font-size: clamp(2.7rem, 5.2vw, 4.7rem);
+  line-height: 1;
+}
+
+.opening h1 {
+  max-width: 14ch;
+}
+
+.opening h1 {
+  margin-top: clamp(1rem, 2.5vw, 2rem);
+}
+
+.park-note {
+  text-wrap: balance;
+  max-width: 21rem;
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.hello {
+  display: grid;
+  grid-template-columns: 10.5rem minmax(0, 23rem);
+  gap: 1.6rem;
+  align-items: center;
+  width: fit-content;
+  margin-block: 2rem 1.9rem;
+}
+
+.hello p {
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.snapshot {
+  padding: 0.5rem 0.5rem 1.6rem;
+  background: #fffdf6;
+  border-radius: 3px;
+  box-shadow: 0 0.5rem 1.4rem #062a2e40;
+  transform: rotate(-3deg);
+}
+
+.snapshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  align-items: center;
+  margin-top: 1.5rem;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .trail {
+    stroke-dasharray: 1;
+    animation: draw 2s ease-in-out both;
+  }
+
+  .tip {
+    animation: appear 0.2s 1.9s both;
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* Wooden park signs */
+.sign {
+  display: inline-block;
+  padding: 0.35rem 2rem 0.4rem 1rem;
+  margin-bottom: 1.1rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffcf4a;
+  background: #55382a;
+  clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 50%, calc(100% - 1.1rem) 100%, 0 100%);
+}
+
+/* Sections */
+section {
+  padding-block: 4.5rem;
+}
+
+.intro {
+  max-width: 40rem;
+  margin-top: 0.9rem;
+}
+
+/* Lesson: Joshua Tree */
+.lesson {
+  padding-bottom: 0;
+  color: #fff;
+  background: linear-gradient(#1b549c, #3f86cf);
+}
+
+.ground {
+  display: block;
+  width: 100%;
+  height: clamp(17rem, 32vw, 34rem);
+  margin-top: 1rem;
+  object-fit: cover;
+  object-position: 52% bottom;
+}
+
+.card {
+  --ink-soft: #46605f;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--night);
+  background: #fff4d9;
+  border-radius: 6px;
+}
+
+.lesson-note {
+  max-width: 44rem;
+  margin-top: 2rem;
+}
+
+.lesson-note a {
+  color: inherit;
+}
+
+.choices button {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  font: inherit;
+  line-height: 1.4;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.choices {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+
+.choices button {
+  color: #fff;
+  background: var(--teal);
+  border: 0;
+}
+
+.choices button:hover:enabled {
+  background: var(--field);
+}
+
+.choices button:disabled {
+  color: #5d6b66;
+  text-decoration: line-through;
+  cursor: default;
+  background: #e8dcc0;
+}
+
+.lesson :focus-visible {
+  outline-color: #c4482b;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* The same lesson as plain text: open without JavaScript, folded under the game with it */
+.sw-text {
+  margin-top: 1rem;
+}
+
+.sw-text > summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sw-text[open] > summary {
+  margin-bottom: 0.8rem;
+}
+
+.sw-text h3 {
+  margin-top: 1.6rem;
+  font-size: 1.25rem;
+}
+
+.sw-text p,
+.sw-text ol {
+  max-width: 40rem;
+  margin-top: 0.6rem;
+}
+
+.sw-text ol {
+  padding-left: 1.4rem;
+}
+
+.sw-so-far {
+  font-weight: 700;
+}
+
+.sw-picks {
+  display: grid;
+  gap: 0.45rem;
+  max-width: 40rem;
+  margin-top: 0.8rem;
+  padding: 0;
+  list-style: none;
+}
+
+.sw-picks summary {
+  padding: 0.65rem 0.8rem;
+  line-height: 1.4;
+  color: #fff;
+  cursor: pointer;
+  background: var(--teal);
+  border-radius: 4px;
+}
+
+.sw-picks summary:hover {
+  background: var(--field);
+}
+
+.sw-picks details[open] summary {
+  border-radius: 4px 4px 0 0;
+}
+
+.sw-picks details p {
+  margin: 0;
+  padding: 0.65rem 0.8rem;
+  background: #f3e3bd;
+  border-radius: 0 0 4px 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fresh {
+    animation: fresh 0.9s ease-out;
+  }
+
+  @keyframes fresh {
+    from {
+      background: var(--pen);
+    }
+  }
+}
+
+/* Socotra: New River Gorge */
+.work {
+  padding-top: 0;
+  color: #f1f3f4;
+  background: #2b3337;
+}
+
+.work a {
+  color: var(--butter);
+}
+
+.view {
+  position: relative;
+  min-height: clamp(30rem, 50vw, 46rem);
+  padding-top: 4.5rem;
+  color: var(--night);
+}
+
+.view > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 60%;
+}
+
+.overlook > img {
+  object-position: 40% 100%;
+}
+
+.view.overlook h2 {
+  max-width: none;
+}
+
+.view.overlook .intro {
+  max-width: 34rem;
+}
+
+.view .wrap {
+  position: relative;
+}
+
+.view h2 {
+  max-width: 10ch;
+}
+
+.view .intro {
+  max-width: 21rem;
+  font-weight: 550;
+}
+
+.big-result {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+  align-items: center;
+  padding-top: 3rem;
+  margin-top: 3rem;
+  border-top: 1px solid rgb(255 255 255 / 0.22);
+}
+
+.big-result h3 {
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.02;
+  color: var(--pen);
+}
+
+.duties {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 4rem;
+  padding-top: 3rem;
+}
+
+.duties dt {
+  margin-bottom: 0.5rem;
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  line-height: 1.15;
+  color: var(--butter);
+}
+
+/* Speak_: autumn ridges in Shenandoah, one number each */
+.speak {
+  padding-block: 0;
+  color: var(--night);
+  background: #d49a4a;
+}
+
+.ridges {
+  padding-top: 0;
+}
+
+.ridge {
+  position: relative;
+  padding-block: 1.5rem clamp(4.5rem, 9vw, 8rem);
+  background: #dca552;
+}
+
+.ridge::before {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% - 1px);
+  left: 0;
+  height: clamp(2.5rem, 7vw, 6.5rem);
+  content: "";
+  background: inherit;
+  mask: url("art/ridge.svg") bottom / 100% 100% no-repeat;
+  pointer-events: none; /* so the bear behind it can be clicked */
+}
+
+.ridge:nth-child(even)::before {
+  transform: scaleX(-1);
+}
+
+.ridge:nth-child(2) {
+  background: #cf8348;
+}
+
+.ridge:nth-child(3) {
+  color: #fff;
+  background: #6d4527;
+}
+
+.ridge:nth-child(4) {
+  padding-bottom: 4.5rem;
+  color: #fff;
+  background: #2b3a2c;
+}
+
+.ridge dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0.5rem 3rem;
+  align-items: center;
+}
+
+.ridge dt {
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6.4vw, 5rem);
+  line-height: 1;
+}
+
+/* Essays */
+.essays {
+  color: var(--night);
+  background: var(--butter);
+}
+
+.essay-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.25rem;
+  list-style: none;
+}
+
+.essay-cards a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.essay-cards a:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+.essay-cards img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+
+.essay-cards p {
+  margin-top: 0.5rem;
+}
+
+/* Parks */
+/* The sun goes down here, so the page is dark by the time it reaches camp */
+.parks {
+  padding-bottom: 9rem;
+  color: var(--night);
+  background: linear-gradient(#ffb394, #f79a80 38%, #c9707a 68%, #5b4a70 86%, #083c40);
+}
+
+@media (prefers-color-scheme: light) {
+  #experience {
+    background: linear-gradient(var(--bg) 35%, #ffe8bd 80%, #ffcf9f);
+  }
+}
+
+.parks-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 3rem;
+  align-items: end;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 2.25rem;
+}
+
+.photos figure {
+  position: relative;
+}
+
+.photos .sign {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 0;
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.photos img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.photos figure:nth-child(1) img {
+  position: absolute;
+  inset: 0;
+  object-position: 80% 50%;
+}
+
+.photos figure:nth-child(1) {
+  grid-column: span 2;
+}
+
+.photos figure:nth-child(2) {
+  grid-column: span 4;
+}
+
+.photos figure:nth-child(n + 3) {
+  grid-column: span 2;
+  aspect-ratio: 1;
+}
+
+/* Projects */
+/* Experience */
+.jobs {
+  margin-top: 2.25rem;
+  list-style: none;
+}
+
+.jobs li {
+  display: grid;
+  grid-template-columns: 9rem minmax(0, 1fr);
+  gap: 0.25rem 2rem;
+  padding-block: 1.3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.jobs p {
+  max-width: 40rem;
+}
+
+/* Contact */
+.contact p {
+  max-width: 36rem;
+  margin-block: 0.9rem 1.75rem;
+  font-size: 1.15rem;
+}
+
+/* The camp clock, on Raleigh-Durham time */
+.contact .clock {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  max-width: 34rem;
+  margin-block: -0.5rem 1.75rem;
+  font-size: 1.05rem;
+}
+
+.contact .clock[hidden] {
+  display: none;
+}
+
+.clock svg {
+  flex: none;
+  width: 5.5rem;
+}
+
+.contact footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 4rem;
+}
+
+.contact {
+  padding-bottom: 2rem;
+}
+
+/* Writing index and articles */
+.page-title {
+  padding-block: 2.5rem 3.5rem;
+}
+
+.page-title h1 {
+  max-width: 48rem;
+  font-size: clamp(2rem, 5vw, 3.3rem);
+  line-height: 1.08;
+}
+
+.page-title p {
+  margin-top: 1rem;
+  color: var(--chalk-soft);
+}
+
+.article,
+.articles {
+  max-width: 42rem;
+  padding-block: 3rem 2rem;
+}
+
+.article {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.article h2 {
+  margin-top: 2.5rem;
+  font-size: 1.4rem;
+}
+
+.article p,
+.article ul,
+.article pre {
+  margin-top: 1rem;
+}
+
+.article > p:first-child {
+  margin-top: 0;
+}
+
+.article ul {
+  padding-left: 1.25rem;
+}
+
+.article pre {
+  padding: 1.25rem;
+  overflow-x: auto;
+  font-family: ui-monospace, Consolas, Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  background: var(--panel);
+  border-radius: 4px;
+}
+
+.article code {
+  font-family: inherit;
+}
+
+.articles {
+  list-style: none;
+}
+
+.articles li + li {
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
+.articles h2 {
+  font-size: 1.5rem;
+}
+
+.articles p {
+  margin-top: 0.6rem;
+}
+
+.page-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding-block: 2rem 3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.article sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+
+.article sup a {
+  padding: 0.3em;
+  text-decoration: none;
+}
+
+.article .notes {
+  padding: 1.25rem 0 0 1.25rem;
+  margin-top: 3rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--rule);
+}
+
+.notes li + li {
+  margin-top: 0.75rem;
+}
+
+.article > p:first-child {
+  font-size: 1.4rem;
+  font-weight: 550;
+  line-height: 1.45;
+}
+
+.article h2 + p {
+  margin-top: 0.6rem;
+}
+
+.article blockquote {
+  padding: 1.25rem 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: #12211a;
+  background: var(--pen);
+  border-radius: 4px;
+}
+
+.article blockquote p {
+  margin: 0;
+}
+
+.swap {
+  width: 100%;
+  margin-block: 1.5rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  border-collapse: collapse;
+}
+
+.swap th,
+.swap td {
+  width: 50%;
+  padding: 0.8rem 1rem 0.8rem 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+}
+
+.swap td:first-child {
+  color: var(--ink-soft);
+}
+
+.swap td:last-child {
+  font-weight: 650;
+}
+
+.articles img,
+.cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.articles {
+  max-width: none;
+}
+
+.articles li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 2.5rem;
+}
+
+.articles img {
+  grid-row: 1 / 3;
+}
+
+.articles h2 {
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+}
+
+.cover {
+  position: relative;
+  max-width: 58rem;
+  margin-top: -2.5rem;
+}
+
+.cover .sign {
+  position: relative;
+  margin: -1rem 0 0 1.25rem;
+}
+
+.field:has(+ .cover) .page-title {
+  padding-bottom: 5rem;
+}
+
+/* Contact, at camp */
+.camp {
+  padding-bottom: clamp(13rem, 30vw, 28rem);
+  background: var(--field) url("art/camp.svg") 85% bottom / max(100%, 52rem) auto no-repeat;
+}
+
+.fireside {
+  position: absolute;
+  bottom: 0;
+  left: calc(85% - 0.85 * max(100%, 52rem));
+  z-index: -1;
+  width: max(100%, 52rem);
+}
+
+.camp {
+  overflow: hidden;
+}
+
+/* The hikers, along the bottom of the screen */
+.hike {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  height: calc(2.1rem + env(safe-area-inset-bottom));
+  background: #0a484a;
+  border-top: 5px solid #5d8a83;
+  transform: translateY(8rem);
+  visibility: hidden;
+  transition: transform 0.6s ease, visibility 0s 0.6s;
+}
+
+.hike.on {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.6s ease;
+}
+
+.walked {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 100%;
+  height: 5px;
+  background: var(--pen);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.hike a {
+  position: absolute;
+  top: -0.75rem;
+  min-width: 2.2rem;
+  height: 2.85rem;
+  padding-top: 1.25rem;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--chalk);
+  text-align: center;
+  text-decoration: none;
+  transform: translateX(-50%);
+}
+
+.hike a::before {
+  position: absolute;
+  top: 0.2rem;
+  left: calc(50% - 0.45rem);
+  width: 0.9rem;
+  height: 0.9rem;
+  content: "";
+  background: #0a484a;
+  border: 3px solid #a9c8c0;
+  border-radius: 50%;
+}
+
+.hike a.passed::before {
+  background: var(--field);
+  border-color: #fff;
+}
+
+.hike a:hover span {
+  text-decoration: underline;
+}
+
+.party {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  width: 3.6rem;
+  margin-left: -1.8rem;
+  cursor: pointer;
+}
+
+.party svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.party.back svg {
+  transform: scaleX(-1);
+}
+
+.leg {
+  stroke: #062a2e;
+  stroke-width: 11;
+  transform-origin: 0 -48px;
+  transform: rotate(11deg);
+}
+
+.leg.other {
+  transform: rotate(-11deg);
+}
+
+.walking .leg {
+  animation: stride 0.28s ease-in-out infinite alternate;
+}
+
+.walking .leg.other {
+  animation-direction: alternate-reverse;
+}
+
+.hop svg {
+  animation: hop 0.45s ease-out;
+}
+
+.bubble {
+  position: absolute;
+  bottom: calc(100% + 0.5rem);
+  left: 50%;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--night);
+  white-space: nowrap;
+  pointer-events: none;
+  background: #fff;
+  border: 2px solid var(--night);
+  border-radius: 0.8rem 0.8rem 0.8rem 0;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.bubble.flip {
+  right: 50%;
+  left: auto;
+  border-radius: 0.8rem 0.8rem 0;
+}
+
+.bubble.on {
+  opacity: 1;
+}
+
+/* Back to the trailhead: a plain link to the top of the page */
+.uphill {
+  padding: 0.1rem 0.8rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+}
+
+.uphill::before {
+  content: "\2191\00a0";
+  content: "\2191\00a0" / "";
+}
+
+html:has(.hike.on) {
+  scroll-padding-bottom: 7rem;
+}
+
+/* The fire is lit when the hikers reach it */
+.waiting .fire,
+.waiting .resting {
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+
+.waiting.arrived .resting {
+  opacity: 1;
+  transition-delay: 0.3s;
+}
+
+.waiting.arrived .fire {
+  opacity: 1;
+  transition-delay: 1s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .flame {
+    transform-origin: 810px 408px;
+    animation: flicker 0.5s ease-in-out infinite alternate;
+  }
+
+  .inner {
+    animation-duration: 0.37s;
+  }
+
+  .glow {
+    animation: glow 1.6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes stride {
+  from {
+    transform: rotate(-26deg);
+  }
+
+  to {
+    transform: rotate(26deg);
+  }
+}
+
+@keyframes hop {
+  40% {
+    translate: 0 -1.1rem;
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(1.06, 0.9);
+  }
+
+  to {
+    transform: scale(0.94, 1.14);
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.7;
+  }
+}
+
+@media print {
+  .hike {
+    display: none;
+  }
+}
+
+/* Things to find along the trail */
+.find {
+  position: absolute;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.find svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.falcon {
+  top: 17%;
+  left: 47%;
+  z-index: 1;
+  width: 4.5rem;
+  padding: 0.7rem;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+
+.falcon:hover,
+.falcon:focus-visible {
+  opacity: 0.9;
+}
+
+.bear {
+  bottom: 0;
+  left: 68%;
+  width: 5rem;
+  height: 5rem;
+  transform: translateY(2%);
+  transition: transform 0.5s cubic-bezier(0.3, 1.6, 0.6, 1);
+}
+
+.bear:hover,
+.bear:focus-visible {
+  transform: translateY(-4%);
+}
+
+.bear.found {
+  transform: translateY(-26%);
+}
+
+.stone {
+  top: 0.9rem;
+  right: 0.9rem;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--night);
+  background: var(--pen);
+  border-radius: 4px;
+}
+
+.stone svg {
+  position: absolute;
+  top: 9.5rem;
+  right: 0;
+  width: 15rem;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+
+.stone ellipse {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .falcon svg {
+    animation: glide 5s ease-in-out infinite alternate;
+  }
+
+  .falcon.found {
+    animation: away 3s ease-in;
+  }
+
+  .stone.found ellipse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ripple 1.1s ease-out;
+  }
+
+  .stone.found ellipse:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+
+  .stone.found ellipse:nth-child(3) {
+    animation-delay: 0.45s;
+  }
+
+  .stone.found ellipse:nth-child(4) {
+    animation-delay: 0.6s;
+  }
+}
+
+@keyframes glide {
+  to {
+    transform: translate(0.9rem, -0.5rem) rotate(-5deg);
+  }
+}
+
+@keyframes away {
+  0% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 1;
+    transform: translate(28vw, -9rem) rotate(-14deg) scale(1.5);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(34vw, -12rem) rotate(-14deg) scale(1.6);
+  }
+}
+
+@keyframes ripple {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+/* A note at the top of the screen when a stamp is earned */
+.stamped {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 11;
+  max-width: calc(100vw - 2rem);
+  padding: 0.7rem 1.1rem;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--night);
+  background: #fff4d9;
+  border: 2px dashed #b4532c;
+  border-radius: 6px;
+  opacity: 0;
+  visibility: hidden;
+  transform: rotate(-1deg) scale(1.15);
+  transition: opacity 0.25s, transform 0.25s, visibility 0s 0.25s;
+}
+
+.stamped.on {
+  opacity: 1;
+  visibility: visible;
+  transform: rotate(-1deg);
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+/* Park passport, at camp */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
+  gap: 2.5rem 4rem;
+  align-items: start;
+}
+
+.passport {
+  padding: 1.4rem 1.5rem 1.5rem;
+  color: var(--night);
+  background: #fff4d9;
+  border-radius: 6px;
+}
+
+.contact .passport-note {
+  margin-block: 0.35rem 1.1rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.passport ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 0.5rem;
+  justify-content: center;
+  list-style: none;
+}
+
+.passport li {
+  width: calc((100% - 1rem) / 3);
+  font-size: 0.85rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.passport li svg {
+  display: block;
+  width: 5.4rem;
+  padding: 0.45rem;
+  margin: 0 auto 0.4rem;
+  border: 2px dashed #b9a67c;
+  border-radius: 50%;
+}
+
+.passport li svg > * {
+  opacity: 0;
+}
+
+.passport b,
+.passport li a,
+.passport li span {
+  display: block;
+}
+
+.passport li a {
+  color: #0b5d5d;
+}
+
+.passport li span,
+.passport .got a {
+  display: none;
+}
+
+.passport .got span {
+  display: block;
+}
+
+.passport .got svg {
+  border: 4px double #b4532c;
+  transform: rotate(-7deg);
+}
+
+.passport .got:nth-child(even) svg {
+  transform: rotate(6deg);
+}
+
+.passport .got svg > * {
+  opacity: 1;
+}
+
+/* Page not found */
+.lost {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow: hidden;
+}
+
+.lost main {
+  flex: 1;
+  padding-top: clamp(1.5rem, 6vw, 4rem);
+}
+
+.lost main p {
+  max-width: 34rem;
+  margin-block: 1.1rem 1.6rem;
+  font-size: 1.15rem;
+}
+
+.woods {
+  position: relative;
+  width: max(100%, 48rem);
+  margin-left: calc(50% - max(50%, 24rem));
+}
+
+.woods svg {
+  display: block;
+  width: 100%;
+}
+
+/* Turn the map around, and the hikers point at the sign */
+.woods .map {
+  transform: rotate(180deg);
+  transform-box: view-box;
+  transform-origin: 610px 186px;
+}
+
+.woods .arm {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
+
+.woods .pointer {
+  opacity: 0;
+}
+
+.turned .map {
+  transform: none;
+}
+
+.turned .arm {
+  transform: rotate(-72deg);
+}
+
+.turned .puzzled {
+  opacity: 0;
+}
+
+.turned .pointer {
+  opacity: 1;
+}
+
+.turn,
+.sign-link {
+  position: absolute;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  border-radius: 0.5rem;
+}
+
+.turn {
+  top: 42%;
+  left: 46%;
+  width: 9.6%;
+  height: 20%;
+  padding: 0;
+}
+
+.turn:hover {
+  background: rgb(255 244 217 / 0.15);
+}
+
+.turn:focus-visible {
+  outline: 3px solid var(--pen);
+  outline-offset: 2px;
+}
+
+.sign-link {
+  top: 9%;
+  left: 35%;
+  width: 31.7%;
+  height: 17%;
+  visibility: hidden;
+}
+
+.turned .sign-link {
+  visibility: visible;
+}
+
+.found:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .woods .map,
+  .woods .arm {
+    transition: transform 0.7s ease-in-out;
+  }
+
+  .woods .pointer,
+  .woods .puzzled {
+    transition: opacity 0.4s;
+  }
+
+  .turned .pointer {
+    transition-delay: 0.5s;
+  }
+}
+
+@media (max-width: 68rem) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .passport {
+    max-width: 27rem;
+  }
+
+  .falcon {
+    top: auto;
+    bottom: 50vw;
+    left: 40%;
+  }
+
+  .hero {
+    min-height: 0;
+    padding-bottom: calc(97.5vw + 1rem);
+  }
+
+  /* Text on the fog, bridge underneath it */
+  .view {
+    min-height: 0;
+    padding-bottom: 66vw;
+    background: #cfd1d6;
+  }
+
+  .overlook {
+    background: #8fbce6;
+  }
+
+  .view > img {
+    top: auto;
+    height: 80vw;
+    mask: linear-gradient(transparent, #000 35%);
+  }
+
+  .view .intro {
+    max-width: 34rem;
+  }
+
+  .scene {
+    top: auto;
+    height: 97.5vw;
+    overflow: hidden;
+  }
+
+  .scene > * {
+    inset: auto 0 0 auto;
+    width: 177.4vw;
+    max-width: none;
+    height: 110.9vw;
+  }
+}
+
+@media (max-width: 52rem) {
+  .party {
+    width: 3.1rem;
+    margin-left: -1.55rem;
+  }
+
+  .hike a span {
+    visibility: hidden;
+  }
+
+  .hike a[aria-current] span {
+    visibility: visible;
+  }
+
+  .essay-cards,
+  .big-result,
+  .duties,
+  .parks-text {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .parks-text {
+    gap: 1rem;
+  }
+
+  section {
+    padding-block: 3.25rem;
+  }
+
+  .scene text {
+    font-size: 33px;
+  }
+
+  .scene .year {
+    font-size: 27px;
+  }
+
+  .ridge dl,
+  .jobs li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .photos figure:nth-child(n) {
+    grid-column: span 3;
+    aspect-ratio: 4 / 5;
+  }
+
+  .photos figure:nth-child(5) {
+    grid-column: span 6;
+    aspect-ratio: 3 / 2;
+  }
+
+  .view {
+    padding-top: 3.25rem;
+  }
+
+  .articles li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .articles img {
+    grid-row: auto;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .top nav {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 40rem) {
+  .hello {
+    display: flow-root;
+  }
+
+  .snapshot {
+    float: left;
+    width: 7.6rem;
+    padding: 0.4rem 0.4rem 1.1rem;
+    margin: 0.3rem 1.1rem 0.5rem 0;
+  }
+}
+
+/* Smaller laptops: keep the introduction clear of the trail */
+@media (min-width: 68.01rem) and (max-width: 82rem) {
+  .hello {
+    grid-template-columns: 9.5rem minmax(0, 21rem);
+  }
+}
+
+/* Trail stops that open a story (stories.js) */
+.hero > .wrap:not(.top) {
+  pointer-events: none;
+}
+
+.opening :is(h1, p, a, button, .snapshot) {
+  pointer-events: auto;
+}
+
+.scene .hint,
+.scene .plus {
+  display: none;
+}
+
+.scene.ready :is(.hint, .plus) {
+  display: inline;
+}
+
+.ready .stop {
+  cursor: pointer;
+  outline: none;
+}
+
+.stop .hit {
+  fill: transparent;
+}
+
+.ready .stop circle {
+  r: 19px;
+}
+
+.scene .stop .plus {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.ready .stop:is(:hover, :focus-visible) circle {
+  r: 23px;
+  fill: #b23a1e;
+}
+
+.ready .stop:is(:hover, :focus-visible) text {
+  text-decoration: underline;
+}
+
+.stop:focus-visible .hit {
+  stroke: #fff;
+  stroke-width: 4;
+}
+
+.scene .hint :is(rect, .tail) {
+  fill: #fffdf6;
+  stroke: none;
+}
+
+.scene .hint text {
+  font: 700 23px Figtree, Arial, sans-serif;
+  fill: var(--night);
+}
+
+.story {
+  width: min(100% - 2rem, 37rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto auto auto max(1rem, calc((100vw - 68rem) / 2));
+  overflow: auto;
+  color: var(--night);
+  background: #fff4d9;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 1.5rem 4rem #062a2e80;
+}
+
+.story::backdrop {
+  background: #062a2e59;
+}
+
+.story svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.story-text {
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 0;
+}
+
+.story h2 {
+  font-size: clamp(1.6rem, 4vw, 2.1rem);
+  line-height: 1.1;
+}
+
+.story h2:focus {
+  outline: none;
+}
+
+.story h3 {
+  margin-top: 1.4rem;
+  font-size: 1.2rem;
+}
+
+.story h2 ~ p {
+  margin-top: 0.8rem;
+}
+
+.story-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  padding: 1.5rem clamp(1.25rem, 4vw, 2rem) 1.75rem;
+}
+
+.story-close {
+  padding: 0.5rem 0;
+  font: inherit;
+  font-weight: 650;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+.story :focus-visible {
+  outline-color: #0b5d5d;
+}
+
+@media (max-width: 40rem) {
+  .story {
+    width: 100%;
+    max-width: 100%;
+    max-height: 88dvh;
+    margin: auto 0 0;
+    border-radius: 14px 14px 0 0;
+  }
+}
+
+@media (max-width: 68rem) {
+  .scene .hint {
+    transform: translate(-178px, -8px);
+  }
+
+  .scene .hint rect {
+    y: 612px;
+    width: 238px;
+    height: 104px;
+  }
+
+  .scene .hint text {
+    font-size: 30px;
+  }
+}
+
+/* Phones: the hikers get their own strip so they never cover the words,
+   and the park label moves off the Senate sign */
+@media (max-width: 52rem) {
+  .hike::before {
+    position: absolute;
+    inset: -3.3rem 0 auto;
+    height: calc(3.3rem - 5px);
+    content: "";
+    background: #2f706c;
+  }
+
+  .party {
+    width: 2.6rem;
+    margin-left: -1.3rem;
+  }
+
+  .bubble {
+    bottom: 0.35rem;
+    left: calc(100% + 0.35rem);
+    width: max-content;
+    max-width: calc(45vw - 1.7rem);
+    padding: 0.15rem 0.6rem;
+    font-size: 0.8rem;
+    line-height: 1.15;
+    text-wrap: balance;
+    white-space: normal;
+  }
+
+  .bubble.flip {
+    right: calc(100% + 0.35rem);
+    left: auto;
+  }
+
+  .photos figure:nth-child(2) {
+    overflow: hidden;
+    border-radius: 6px;
+  }
+
+  .photos figure:nth-child(2) img {
+    transform: scale(1.35);
+    transform-origin: 55% 80%;
+  }
+
+  .photos figure:nth-child(2) .sign {
+    top: 0.9rem;
+    bottom: auto;
+  }
+}
+
+/* The sandwich lesson */
+.sw {
+  display: grid;
+  margin-top: 1.75rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.75rem 2.25rem;
+  align-items: start;
+}
+
+.sw-scene {
+  overflow: hidden;
+  background: #ffc89a;
+  border-radius: 6px;
+}
+
+.sw-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sw-ranger {
+  position: relative;
+  padding: 0.8rem 1rem;
+  margin: 1rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 650;
+  line-height: 1.4;
+  background: #fff;
+  border: 2px solid var(--night);
+  border-radius: 0.8rem;
+}
+
+.sw-ranger::before {
+  position: absolute;
+  top: -0.62rem;
+  left: 17%;
+  width: 1rem;
+  height: 1rem;
+  content: "";
+  background: #fff;
+  border: 2px solid var(--night);
+  border-width: 2px 0 0 2px;
+  transform: rotate(45deg);
+}
+
+.sw-recipe {
+  padding: 0.9rem 1.1rem 1rem;
+  background: #fffdf6;
+  border: 2px solid #e6d5ab;
+  border-radius: 4px;
+}
+
+.sw-title {
+  font-weight: 700;
+  border-bottom: 2px solid #f0a58c;
+}
+
+.sw-recipe ol {
+  padding-left: 1.4rem;
+  margin-top: 0.5rem;
+}
+
+.sw-recipe li {
+  padding-block: 0.15rem;
+  line-height: 1.45;
+}
+
+.sw-recipe li.fresh {
+  border-radius: 3px;
+}
+
+.sw-say {
+  margin-top: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.sw-side:focus {
+  outline: none;
+}
+
+.sw-go {
+  margin-top: 1rem;
+}
+
+@media (max-width: 52rem) {
+  .sw {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Keep the ranger in view while people read the choices */
+  .sw {
+    gap: 0.5rem;
+  }
+
+  .sw-stage {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: 0.6rem 0.7rem;
+    margin-top: -0.6rem;
+    background: #fff4d9;
+  }
+
+  .sw-ranger {
+    padding: 0.5rem 0.8rem;
+    margin-top: 0.8rem;
+    font-size: 1.02rem;
+  }
+
+  .sw-recipe {
+    padding: 0.6rem 0.9rem 0.7rem;
+  }
+
+  .sw .choices button {
+    padding-block: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sw-pop {
+    animation: sw-pop 0.45s cubic-bezier(0.3, 1.6, 0.6, 1) both;
+  }
+
+  @keyframes sw-pop {
+    from {
+      translate: 0 -34px;
+    }
+  }
+}
+
+/* "Explain it like I'm...": a different introduction for each reader */
+.hello .explain p {
+  font-size: 1.15rem;
+}
+
+.like {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-weight: 650;
+}
+
+.like[hidden] {
+  display: none;
+}
+
+.like span {
+  width: 100%;
+}
+
+.like button {
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--night);
+  cursor: pointer;
+  background: #fffdf6;
+  border: 2px solid var(--night);
+  border-radius: 2rem;
+}
+
+.like button:hover {
+  background: var(--butter);
+}
+
+.like button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--night);
+}
+
+.like button:focus-visible {
+  outline-color: var(--night);
+}
+
+/* The two buttons are a matching pair */
+.opening .actions {
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.opening .actions .button {
+  padding: 0.65rem 1.2rem;
+  text-align: center;
+  border: 2px solid var(--pen);
+}
+
+.opening .actions .button:hover {
+  border-color: #ffe169;
+}
+
+.opening .actions .second,
+.opening .actions .second:hover {
+  color: var(--night);
+  border-color: var(--night);
+}
+
+.opening .actions .second {
+  background: #fffdf6;
+}
+
+.opening .actions .second:hover {
+  background: var(--butter);
+}
+
+@media (max-width: 40rem) {
+  .hello .explain p {
+    min-height: 10.6em;
+    font-size: 1.06rem;
+  }
+
+  .like,
+  .opening .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-width: 24rem;
+  }
+
+  .like span,
+  .opening .actions .button {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Keep the scenery note clear of the logs, which grow with the screen */
+@media (min-width: 68.01rem) {
+  .hero {
+    padding-bottom: 7vw;
+  }
+}
+
+/* Laptops: a little less space between the rows */
+@media (min-width: 68.01rem) and (max-width: 100rem) {
+  .hello {
+    margin-block: 1.4rem 1.2rem;
+  }
+
+  .opening .actions {
+    margin-top: 1.3rem;
+  }
+
+  .opening .park-note {
+    margin-top: 1rem;
+  }
+}

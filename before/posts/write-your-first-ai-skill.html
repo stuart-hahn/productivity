@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The new hire who forgets everything | Stuart Hahn</title>
+    <meta name="description" content="How to write your first AI skill, so you can stop explaining the same thing every morning." />
+    <meta property="og:title" content="The new hire who forgets everything" />
+    <meta property="og:description" content="How to write your first AI skill, so you can stop explaining the same thing every morning." />
+    <meta property="og:image" content="https://stuarthahn.com/photos/sequoia.jpg" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://stuarthahn.com/posts/write-your-first-ai-skill.html" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://stuarthahn.com/posts/write-your-first-ai-skill.html" />
+    <link rel="alternate" type="application/rss+xml" title="Writing by Stuart Hahn" href="../feed.xml" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="icon" href="../art/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../art/icon.png" />
+    <link rel="stylesheet" href="../home.css" />
+  </head>
+
+  <body>
+    <div class="field plain">
+      <header class="wrap top">
+        <a class="name" href="../index.html">Stuart Hahn</a>
+        <nav aria-label="Main">
+          <a href="../#lesson">Lesson</a>
+          <a href="../#work">Work</a>
+          <a href="../#experience">Experience</a>
+          <a href="../writing.html">Writing</a>
+        </nav>
+      </header>
+      <div class="wrap page-title">
+        <h1>The new hire who forgets everything</h1>
+        <p><time datetime="2026-12-27">December 27, 2026</time>, 3 minute read</p>
+      </div>
+    </div>
+
+    <figure class="wrap cover">
+      <img src="../photos/sequoia.jpg" width="1200" height="752" alt="A giant sequoia with a hollow burned into its base." />
+      <figcaption class="sign">Sequoia National Park</figcaption>
+    </figure>
+
+    <main class="wrap">
+      <article class="article">
+<p>Imagine a new hire who has read more or less everything and is cheerful at four in the morning. It's a little alarming.</p>
+<p>On Monday you explain how your team writes up customer calls. Open questions go at the top. Every task gets a name beside it, and if nobody volunteered you write that down too, because the tasks nobody volunteered for are the ones that come back in March.</p>
+<p>The new hire gets it immediately. The notes are perfect.</p>
+<p>On Tuesday the new hire walks in, shakes your hand and introduces themselves.</p>
+
+<h2>You're already halfway to a skill</h2>
+<p>This is roughly what it's like to work with an AI model.<sup><a href="#n1" id="r1" aria-label="Note 1">1</a></sup> You explain the thing again. You get good at explaining the thing. Maybe you save the explanation in a file on your desktop called PROMPTS FINAL 2 and paste it in every morning.</p>
+<p>At which point, whether or not you meant to, you've done most of the work of writing a skill.</p>
+<p>A skill is that file given a proper home: a folder with a text document in it named SKILL.md. I use them at work to write configuration and plugin code for insurance products.</p>
+
+<h2>Here's a whole one</h2>
+<p>It looks pretty ordinary.</p>
+<pre><code>---
+name: writing-call-notes
+description: Turns a customer call transcript into
+  notes. Use when the user shares a transcript or
+  asks for call notes.
+---
+
+# Call notes
+
+1. List open questions first. Put a name next to each.
+2. List tasks next, with an owner and a due date.
+3. If nobody took a task, write "No owner".
+4. Finish with a summary of five sentences or fewer.
+
+Quote the customer exactly when they describe a problem.</code></pre>
+
+<h2>The description decides whether it gets opened</h2>
+<p>When a conversation starts, the model hasn't read your skill. It has read the name and the description, the way you might walk past a shelf reading spines. When a job turns up, it goes back along the shelf looking for a match.</p>
+<p>"Helps with notes" is a blank spine. Somewhere behind it sit your careful instructions, which nobody is ever going to open.</p>
+<p>So say what the skill does, and then say when to reach for it.</p>
+
+<h2>Write it by being difficult</h2>
+<p>The best way I know to write the instructions is to put off writing them. Do the job once in an ordinary chat, and be the person who sends back the soup.</p>
+<p>Then scroll up. Every place <a href="../#lesson">you had to step in</a> is something the model <a href="../posts/documentation-for-people-and-ai.html#marsh">had no way of knowing</a>. Tidy those up, put them in order, and you more or less have the file.</p>
+<p>Everything it got right without you can stay out. You'll want to explain what a transcript is anyway. Leave it out.</p>
+
+<h2>Be bossy about the parts that break</h2>
+<p>If a step will wreck something when it's done out of order, give the order, and don't be shy.</p>
+<p>But there are a dozen decent ways to sum up a phone call. Legislate against eleven of them and you'll get the kind of prose people write when they're afraid of their manager.</p>
+
+<h2>Test it on someone who hasn't met you</h2>
+<p>That means a brand new conversation. In the old one, the model has been listening to you complain for an hour and will do well for the wrong reasons.</p>
+<p>Give it a real transcript and read what comes back, all the way to the bottom.</p>
+<p>If something's off, fix it in the file. A correction typed into the chat is gone by tomorrow.<sup><a href="#n2" id="r2" aria-label="Note 2">2</a></sup></p>
+
+<h2>Then, one morning</h2>
+<p>Do that enough times and there comes a day when the new hire walks in, shakes your hand, introduces themselves, sits down, and does the job the way you would have done it.</p>
+<p>Read the notes anyway. They're brilliant, but they did just get here.</p>
+<ol class="notes">
+<li id="n1">Some of these tools have a memory feature now, and it does help, about as much as a sticky note on the new hire's monitor would. <a href="#r1" aria-label="Back to the text">Back</a></li>
+<li id="n2">There's a good deal more to it than this. If your skill writes code, add a step that runs the tests, and have a person look before a customer does. <a href="#r2" aria-label="Back to the text">Back</a></li>
+</ol>
+      </article>
+    </main>
+
+    <footer class="wrap page-footer">
+      <a href="../index.html">Home</a>
+      <a href="../writing.html">All articles</a>
+      <a href="https://www.linkedin.com/in/stuart-a-hahn/">LinkedIn</a>
+      <a href="../feed.xml">RSS</a>
+    </footer>
+  </body>
+</html>
