@@ -1134,7 +1134,7 @@ section {
   opacity: 1;
 }
 
-/* Back to the trailhead: a hiker walks up the side of the screen */
+/* Back to the trailhead: a plain link to the top of the page */
 .uphill {
   padding: 0.1rem 0.8rem;
   border: 2px solid currentColor;
@@ -1144,28 +1144,6 @@ section {
 .uphill::before {
   content: "\2191\00a0";
   content: "\2191\00a0" / "";
-}
-
-.climber {
-  position: fixed;
-  right: 1.7rem;
-  bottom: 4.5rem;
-  z-index: 11;
-  width: 2.6rem;
-  pointer-events: none;
-  translate: 0 calc(var(--up, 0) * (8rem - 100dvh));
-  transition: opacity 0.4s;
-}
-
-.climber svg {
-  display: block;
-  width: 100%;
-  overflow: visible;
-  rotate: -90deg;
-}
-
-.climber.gone {
-  opacity: 0;
 }
 
 html:has(.hike.on) {

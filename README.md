@@ -7,7 +7,7 @@ The site is built as plain HTML and CSS with no build step or framework.
 
 ## Structure
 
-- `index.html` – portfolio homepage (styles in `home.css`, the sandwich lesson in `sandwich.js`, the "Explain it like I'm" introductions in `explain.js`, the trail stories in `stories.js`, the hikers in `hike.js`, the passport in `passport.js`, the "Back to the trailhead" climb in `trailhead.js`, the camp clock by Let's talk in `clock.js`). The sandwich lesson also lives in `index.html` as plain text, which shows when JavaScript is off and folds away under the game when it's on. If you change the ranger's lines in `sandwich.js`, change them there too.
+- `index.html` – portfolio homepage (styles in `home.css`, the sandwich lesson in `sandwich.js`, the "Explain it like I'm" introductions in `explain.js`, the trail stories in `stories.js`, the hikers in `hike.js`, the passport in `passport.js`, the camp clock by Let's talk in `clock.js`). The sandwich lesson also lives in `index.html` as plain text, which shows when JavaScript is off and folds away under the game when it's on. If you change the ranger's lines in `sandwich.js`, change them there too.
 - `404.html` – the lost-hiker page. `lost.js` lets visitors turn the map around, and the hikers point to the essay closest to the old link they followed.
 - `writing.html` – list of articles.
 - `posts/` – individual blog posts as standalone HTML files.
