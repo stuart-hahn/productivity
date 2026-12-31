@@ -5,7 +5,7 @@
   const turn = document.querySelector(".turn");
   if (!woods || !turn) return;
   const found = document.querySelector(".found");
-  const label = woods.querySelector(".sign text");
+  const label = woods.querySelector(".pointer text");
   const room = 340; // the board's inside is 364 wide
 
   // Words from the old blog's addresses and topics, sorted by the essay that comes closest

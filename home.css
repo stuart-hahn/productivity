@@ -1510,7 +1510,7 @@ html:has(.hike.on) {
   transform-origin: 0 0;
 }
 
-.woods .sign {
+.woods .pointer {
   opacity: 0;
 }
 
@@ -1526,7 +1526,7 @@ html:has(.hike.on) {
   opacity: 0;
 }
 
-.turned .sign {
+.turned .pointer {
   opacity: 1;
 }
 
@@ -1578,12 +1578,12 @@ html:has(.hike.on) {
     transition: transform 0.7s ease-in-out;
   }
 
-  .woods .sign,
+  .woods .pointer,
   .woods .puzzled {
     transition: opacity 0.4s;
   }
 
-  .turned .sign {
+  .turned .pointer {
     transition-delay: 0.5s;
   }
 }
