@@ -81,6 +81,4 @@
   };
 
   turn.addEventListener("click", () => show(turn.getAttribute("aria-pressed") !== "true"));
-  turn.hidden = false;
-  document.querySelector(".hint").hidden = false;
 })();

@@ -58,7 +58,6 @@
   };
 
   tick();
-  clock.hidden = false;
   // Line up with the turn of the minute, then keep time
   setTimeout(() => {
     tick();

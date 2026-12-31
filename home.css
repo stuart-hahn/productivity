@@ -3,6 +3,42 @@
    Socotra, Speak_, essays, experience, parks, camp and contact, things to find,
    hikers, writing pages, lost-hiker page. Each part keeps its own media queries. */
 
+/* Fonts, served from this site. The "fallback" faces resize Arial and Georgia
+   to take up the same space, so the page doesn't jump when the real fonts arrive. */
+@font-face {
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/figtree.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Young Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/young-serif.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Figtree fallback";
+  src: local("Arial");
+  size-adjust: 100.72%;
+  ascent-override: 94.32%;
+  descent-override: 24.82%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Young Serif fallback";
+  src: local("Georgia");
+  size-adjust: 114.63%;
+  ascent-override: 91.25%;
+  descent-override: 31.93%;
+  line-gap-override: 0%;
+}
+
 /* Tokens */
 :root {
   color-scheme: light dark;
@@ -19,7 +55,8 @@
   --ink-soft: #46605f;
   --rule: #dccfb2;
   --link: #0b5d5d;
-  --serif: "Young Serif", Georgia, serif;
+  --sans: "Figtree", "Figtree fallback", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Young Serif", "Young Serif fallback", Georgia, serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -53,7 +90,7 @@ html {
 }
 
 body {
-  font-family: "Figtree", "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--sans);
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--ink);
@@ -71,6 +108,18 @@ a {
 }
 
 [hidden] {
+  display: none !important;
+}
+
+/* Photos come as AVIF where the browser takes it, JPEG where it doesn't.
+   The picture element stays out of the layout, so the img is styled as before. */
+picture {
+  display: contents;
+}
+
+/* Things that only work with JavaScript. The page adds the js class before it
+   draws anything, so they take their space from the start and nothing jumps. */
+html:not(.js) .js-only {
   display: none !important;
 }
 
@@ -259,7 +308,7 @@ section {
 }
 
 .scene .year {
-  font-family: "Figtree", Arial, sans-serif;
+  font-family: var(--sans);
   font-size: 18px;
   font-weight: 600;
 }
@@ -398,7 +447,7 @@ section {
 }
 
 .scene .hint text {
-  font: 700 23px Figtree, Arial, sans-serif;
+  font: 700 23px var(--sans);
   fill: var(--night);
 }
 
@@ -665,7 +714,7 @@ section {
 .lesson {
   padding-bottom: 0;
   color: #fff;
-  background: linear-gradient(#1b549c, #3f86cf);
+  background: linear-gradient(#1b549c, #3274bb);
 }
 
 .ground {
@@ -724,7 +773,8 @@ section {
   background: #e8dcc0;
 }
 
-.lesson :focus-visible {
+/* On the blue sky the focus ring stays yellow. On the cream cards it turns red. */
+.lesson .card :focus-visible {
   outline-color: #c4482b;
 }
 
@@ -956,7 +1006,7 @@ section {
   color: var(--night);
 }
 
-.view > img {
+.view img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -965,7 +1015,7 @@ section {
   object-position: 70% 60%;
 }
 
-.overlook > img {
+.overlook img {
   object-position: 40% 100%;
 }
 
@@ -1033,7 +1083,7 @@ section {
     background: #8fbce6;
   }
 
-  .view > img {
+  .view img {
     top: auto;
     height: 80vw;
     mask: linear-gradient(transparent, #000 35%);
@@ -1914,7 +1964,7 @@ html:has(.hike.on) {
 .articles li {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-  grid-template-rows: auto 1fr;
+  grid-template-rows: auto auto 1fr;
   gap: 0 2.5rem;
 }
 
@@ -1925,7 +1975,7 @@ html:has(.hike.on) {
 }
 
 .articles img {
-  grid-row: 1 / 3;
+  grid-row: 1 / 4;
 }
 
 .articles h2 {
