@@ -224,7 +224,7 @@
             <div class="fern">{{HERO_PLANT}}</div>
             <button type="button" class="pip" id="pip" aria-label="Wave at Pip"><svg viewBox="-40 -64 80 66" aria-hidden="true" focusable="false"><g id="pip-art">{{PIP}}</g></svg></button>
           </div>
-          <p class="still-row js-only"><button type="button" class="chip" id="still" aria-pressed="false">Pause the garden</button></p>
+          <p class="still-row js-only"><button type="button" class="chip" id="still">Pause the garden</button></p>
         </div>
       </div>
     </div>
@@ -316,11 +316,12 @@
           });
         }
 
-        // Pause the garden: stops Pip and the fern moving, and stays that way on this device
+        // Pause the garden: stops Pip and the fern moving, and stays that way on this device until played again
         const still = $("still");
         const setStill = (on) => {
           d.classList.toggle("still", on);
-          still.setAttribute("aria-pressed", String(on));
+          // the button says what it will do next, so it reads "Play the garden" while the garden is paused
+          still.textContent = on ? "Play the garden" : "Pause the garden";
         };
         try { setStill(localStorage.getItem("fernhollow-still") === "1"); } catch {}
         if (matchMedia("(prefers-reduced-motion: reduce)").matches) still.hidden = true;
