@@ -44,8 +44,23 @@ version = newest["version"] if newest else build.get("version", "")
 when = newest["date"] if newest else build.get("when", "")[:10]
 
 pip = art.get("pip", "")
-plants = art.get("plants", [])
-small = pip.replace('viewBox="-40 -64 80 66"', 'viewBox="-40 -64 80 66" width="52" height="43"')
+plants = list(art.get("plants", []))
+
+
+def with_id(svg, ident):
+    """Wraps a drawing's insides in a group with an id, so the page can draw it again with <use>."""
+    start = svg.find(">") + 1
+    end = svg.rfind("</svg>")
+    if start <= 0 or end < start:
+        return svg
+    return f'{svg[:start]}<g id="{ident}">{svg[start:end]}</g>{svg[end:]}'
+
+
+# the newest version's fern is also the big one beside Pip, so it's drawn once and reused
+hero = ""
+if plants:
+    hero = with_id(plants[0], "fern-newest")
+    plants[0] = '<svg viewBox="-60 -128 120 168" aria-hidden="true" focusable="false"><use href="#fern-newest"/></svg>'
 
 
 def entry(i, u):
@@ -53,7 +68,7 @@ def entry(i, u):
     tag = ' <span class="tag">On this page now</span>' if i == 0 else ""
     notes = "".join(f"<li>{esc(n)}</li>" for n in u.get("notes", []))
     return (
-        f'<li class="update"><div class="art" aria-hidden="true">{plant}</div><div>'
+        f'<li class="update"><div aria-hidden="true">{plant}</div><div>'
         f'<h3>{esc(u["version"])}: {esc(u.get("title", ""))}{tag}</h3>'
         f'<p class="when"><time datetime="{esc(u["date"])}">{esc(day(u["date"]))}</time></p>'
         f"<ul>{notes}</ul></div></li>"
@@ -79,8 +94,7 @@ for key, value in {
     "{{MAC_SIZE}}": size("Fernhollow.dmg"),
     "{{WIN_SIZE}}": size("Fernhollow-Setup.exe"),
     "{{PIP}}": pip,
-    "{{PIP_SMALL}}": small,
-    "{{HERO_PLANT}}": art.get("hero", ""),
+    "{{HERO_PLANT}}": hero,
     "{{UPDATES}}": listing,
 }.items():
     out = out.replace(key, value)

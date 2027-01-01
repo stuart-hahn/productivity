@@ -9,11 +9,25 @@ const [root, countArg] = process.argv.slice(2);
 const count = Math.max(1, Number(countArg) || 1);
 const art = await import(pathToFileURL(join(root, "src/ui/art.ts")).href);
 
-const pip = `<svg viewBox="-40 -64 80 66" aria-hidden="true" focusable="false">${art.pipSvg({ wear: {} })}</svg>`;
-// one plant per version, from a first curl to a full fern for the newest
+// one decimal place is plenty at these sizes, and it roughly halves the file
+// and a smooth stem drawn as dozens of short lines keeps its shape with every fourth point
+const thin = (d: string) => {
+  const pts = d.slice(1).split("L");
+  if (pts.length < 12) return d;
+  const kept = pts.filter((_, i) => i % 4 === 0 || i === pts.length - 1);
+  return "M" + kept.join("L");
+};
+const trim = (svg: string) =>
+  svg
+    .replace(/(-?\d+\.\d)\d+/g, "$1")
+    .replace(/(class="stem[^"]*" d=")([^"]+)"/g, (_, a, d) => a + thin(d) + '"')
+    .replace(/\s{2,}/g, " ");
+
+// Pip's drawing on its own, so the page can draw it once and reuse it
+const pip = trim(art.pipSvg({ wear: {} }));
+// one plant per version, from a first curl to a full fern for the newest, which is also the big one beside Pip
 const plants = Array.from({ length: count }, (_, i) => {
   const p = count === 1 ? 1 : 0.18 + (0.82 * (count - 1 - i)) / (count - 1);
-  return art.plantCard("lady", p, false, 64);
+  return trim(art.plantCard("lady", p, false, 64));
 });
-const hero = art.plantCard("lady", 1, false, 120);
-process.stdout.write(JSON.stringify({ pip, plants, hero }));
+process.stdout.write(JSON.stringify({ pip, plants }));
