@@ -70,6 +70,8 @@
       /* The dark green top, with Pip */
       .field { color: var(--chalk); background: var(--field); }
       .field a { color: var(--chalk); }
+      /* .field a would turn the button text white on yellow, so the button keeps its dark text here, in every state */
+      .field .button, .field .button:hover, .field .button:focus-visible, .field .button:active { color: #12211a; }
       .top { padding-block: 1.1rem; }
       .top a { display: inline-block; padding-block: 0.35rem; font-weight: 700; text-decoration: none; }
       .top a:hover { text-decoration: underline; }
@@ -94,7 +96,6 @@
       .pip svg { display: block; width: clamp(7rem, 17vw, 10rem); height: auto; aspect-ratio: 80 / 66; overflow: visible; }
       .bubble { max-width: 21rem; margin: 0 auto 1.2rem; padding: 0.8rem 1rem; font-size: 1rem; line-height: 1.45; color: #12211a; background: #fffaf0; border-radius: 14px 14px 14px 4px; }
       .still-row { margin-top: 1.4rem; text-align: center; }
-      .still-chip { color: var(--chalk); background: transparent; border-color: var(--chalk-soft); }
       .still .pip-bob, .still .eyes circle, .still .clump, .still .pip-wave { animation: none !important; }
       .started:empty { display: block; padding: 0; margin: 0; background: none; }
       .started { max-width: 36rem; margin-top: 1.25rem; padding: 0.9rem 1.1rem; color: #12211a; background: #fffaf0; border-radius: 6px; }
@@ -223,7 +224,7 @@
             <div class="fern">{{HERO_PLANT}}</div>
             <button type="button" class="pip" id="pip" aria-label="Wave at Pip"><svg viewBox="-40 -64 80 66" aria-hidden="true" focusable="false"><g id="pip-art">{{PIP}}</g></svg></button>
           </div>
-          <p class="still-row js-only"><button type="button" class="chip still-chip" id="still" aria-pressed="false">Pause the garden</button></p>
+          <p class="still-row js-only"><button type="button" class="chip" id="still" aria-pressed="false">Pause the garden</button></p>
         </div>
       </div>
     </div>
