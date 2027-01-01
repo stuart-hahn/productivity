@@ -65,6 +65,7 @@
       .button { display: inline-block; padding: 0.95rem 1.5rem; font: inherit; font-size: 1.1rem; font-weight: 700; color: #12211a; text-decoration: none; cursor: pointer; background: var(--pen); border: 0; border-radius: 4px; }
       .button:hover { background: #ffe169; }
       .soft { color: var(--ink-soft); }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
       /* The dark green top, with Pip */
       .field { color: var(--chalk); background: var(--field); }
@@ -80,10 +81,11 @@
       .buttons { display: flex; flex-wrap: wrap; gap: 0.75rem; }
       .meta { margin-top: 0.7rem; font-size: 0.95rem; color: var(--chalk-soft); }
       .field .other { margin-top: 0.5rem; font-size: 0.95rem; }
-      .field .other a { color: var(--butter); }
+      .linkish { min-height: 44px; padding: 0; font: inherit; color: var(--butter); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; background: none; border: 0; }
       .promise { margin-top: 1.25rem; font-size: 0.95rem; color: var(--chalk-soft); }
       .phone { display: none; max-width: 32rem; margin-top: 1.5rem; padding: 1rem 1.2rem; color: #12211a; background: var(--butter); border-radius: 6px; }
       .phone p + p { margin-top: 0.5rem; }
+      .phone :focus-visible { outline-color: var(--field); }
       .stage { position: relative; isolation: isolate; display: flex; gap: 0.25rem; align-items: flex-end; justify-content: center; }
       .stage::after { position: absolute; right: 12%; bottom: -0.4rem; left: 12%; z-index: -1; height: 1.2rem; content: ""; background: color-mix(in srgb, #6c8a4f 55%, var(--field)); border-radius: 50%; }
       .stage .fern { width: clamp(6rem, 14vw, 8.5rem); }
@@ -91,6 +93,10 @@
       .pip { padding: 0; cursor: pointer; background: none; border: 0; border-radius: 50%; }
       .pip svg { display: block; width: clamp(7rem, 17vw, 10rem); height: auto; aspect-ratio: 80 / 66; overflow: visible; }
       .bubble { max-width: 21rem; margin: 0 auto 1.2rem; padding: 0.8rem 1rem; font-size: 1rem; line-height: 1.45; color: #12211a; background: #fffaf0; border-radius: 14px 14px 14px 4px; }
+      .still-row { margin-top: 1.4rem; text-align: center; }
+      .still-chip { color: var(--chalk); background: transparent; border-color: var(--chalk-soft); }
+      .still .pip-bob, .still .eyes circle, .still .clump, .still .pip-wave { animation: none !important; }
+      .started:empty { display: block; padding: 0; margin: 0; background: none; }
       .started { max-width: 36rem; margin-top: 1.25rem; padding: 0.9rem 1.1rem; color: #12211a; background: #fffaf0; border-radius: 6px; }
 
       /* Show the right download and steps for this computer */
@@ -107,6 +113,7 @@
       .article { max-width: 42rem; padding-block: 3rem 1rem; font-size: 1.125rem; line-height: 1.7; }
       .article h2 { margin-top: 3rem; font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15; }
       .article > h2:first-child { margin-top: 0; }
+      .article section > h3 { margin-top: 2.25rem; font-size: clamp(1.35rem, 2.8vw, 1.7rem); line-height: 1.2; }
       .article p, .article ol, .article ul { margin-top: 1rem; }
       .article h2 + p { margin-top: 0.6rem; }
       .article ol { padding-left: 1.4rem; }
@@ -117,7 +124,7 @@
       .says { display: flex; gap: 0.9rem; align-items: center; margin-top: 1.25rem; padding: 0.8rem 1rem; background: var(--panel); border-radius: 8px; }
       .says svg { flex: none; width: 3.2rem; height: auto; aspect-ratio: 80 / 66; overflow: visible; }
       .says q { font-style: italic; quotes: none; }
-      .chip { min-height: 44px; padding: 0.6rem 1rem; font: inherit; font-weight: 650; color: var(--ink); cursor: pointer; background: var(--bg); border: 1px solid var(--rule); border-radius: 999px; }
+      .chip { min-height: 44px; padding: 0.6rem 1rem; font: inherit; font-weight: 650; color: var(--ink); cursor: pointer; background: var(--bg); border: 1px solid var(--ink-soft); border-radius: 999px; }
       .phone .chip { margin-top: 0.75rem; color: #12211a; background: #fffaf0; }
       .updates { margin-top: 1.5rem; list-style: none; }
       .update { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem; border-top: 1px solid var(--rule); }
@@ -165,7 +172,9 @@
       }
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
+        .stage .waving .pip-wave { opacity: 1; }
       }
+      .still .stage .waving .pip-wave { opacity: 1; }
       @keyframes bob { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-1.5px) scaleY(1.02); } }
       @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
       @keyframes sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(1.6deg); } 70% { transform: rotate(-1.4deg); } }
@@ -193,8 +202,8 @@
               <a class="button" id="get-win" href="Fernhollow-Setup.exe" download>Download for Windows</a>
             </div>
             <p class="meta">Version {{VERSION}}, from {{DATE}}. Mac {{MAC_SIZE}}, Windows {{WIN_SIZE}}.</p>
-            <p class="other" id="other-win"><a href="#get" data-show="all">Need it for Windows instead?</a></p>
-            <p class="other" id="other-mac"><a href="#get" data-show="all">Need it for a Mac instead?</a></p>
+            <p class="other" id="other-win"><button type="button" class="linkish" data-show="all">Need it for Windows instead?</button></p>
+            <p class="other" id="other-mac"><button type="button" class="linkish" data-show="all">Need it for a Mac instead?</button></p>
           </div>
 
           <div class="phone">
@@ -205,7 +214,7 @@
           </div>
 
           <p class="promise">Free for friends. Nothing to sign up for, and no email to give.</p>
-          <p class="started" id="started" role="status" hidden></p>
+          <p class="started" id="started" role="status"></p>
         </div>
 
         <div>
@@ -214,6 +223,7 @@
             <div class="fern">{{HERO_PLANT}}</div>
             <button type="button" class="pip" id="pip" aria-label="Wave at Pip"><svg viewBox="-40 -64 80 66" aria-hidden="true" focusable="false"><g id="pip-art">{{PIP}}</g></svg></button>
           </div>
+          <p class="still-row js-only"><button type="button" class="chip still-chip" id="still" aria-pressed="false">Pause the garden</button></p>
         </div>
       </div>
     </div>
@@ -225,7 +235,7 @@
         <p class="switch"><button type="button" class="chip" id="switch"><span class="for-mac">Show the Windows steps</span><span class="for-win">Show the Mac steps</span></button></p>
 
         <section id="steps-mac" aria-labelledby="mac">
-          <h2 id="mac">On a Mac</h2>
+          <h3 id="mac">On a Mac</h3>
           <ol>
             <li>Open <strong>Fernhollow.dmg</strong> from your Downloads folder, and drag Fernhollow into Applications.</li>
             <li>Open Fernhollow from Applications. Your Mac says it can't check the app for malware. Click <span class="press">Done</span>, not Move to Trash.</li>
@@ -236,7 +246,7 @@
         </section>
 
         <section id="steps-win" aria-labelledby="windows">
-          <h2 id="windows">On Windows</h2>
+          <h3 id="windows">On Windows</h3>
           <ol>
             <li>If your browser says the file isn't commonly downloaded, choose <span class="press">Keep</span>. In Edge, that's under the three dots beside the download, then <span class="press">Show more</span>, then <span class="press">Keep anyway</span>.</li>
             <li>Open <strong>Fernhollow-Setup.exe</strong> from your Downloads folder.</li>
@@ -254,7 +264,7 @@
         </ul>
 
         <h2 id="which">Which version do I have?</h2>
-        <p>Open Fernhollow, press <span class="press keys-win">Ctrl+K</span><span class="keys-or"> or </span><span class="press keys-mac">⌘K</span> and type "about". Your version is right under the first line.</p>
+        <p>Open Fernhollow, press <span class="press keys-win">Ctrl+K</span><span class="keys-or"> or </span><span class="press keys-mac"><span aria-hidden="true">⌘K</span><span class="sr-only">Command K</span></span> and type "about". Your version is right under the first line.</p>
         <p>If About doesn't show a version, yours is from before January 1, 2027, and the list below shows what you're missing. To get the newest, download it again and install it the same way. Fernhollow is still early, so keep your own copy of anything you can't lose.</p>
 
         <h2 id="new">What's new in the garden</h2>
@@ -284,10 +294,10 @@
         const file = { mac: "Fernhollow.dmg", win: "Fernhollow-Setup.exe" };
 
         // "Need it for the other one?" shows both buttons
-        for (const a of document.querySelectorAll("[data-show]")) {
-          a.addEventListener("click", (e) => {
-            e.preventDefault();
+        for (const b of document.querySelectorAll("[data-show]")) {
+          b.addEventListener("click", () => {
             d.dataset.os = "any";
+            $("get-" + (b.closest("#other-win") ? "win" : "mac")).focus();
           });
         }
 
@@ -300,12 +310,24 @@
         for (const which of ["mac", "win"]) {
           $("get-" + which).addEventListener("click", () => {
             d.dataset.steps = which;
-            const box = $("started");
-            box.hidden = false;
-            box.textContent = "Your download has started. When it's done, open " + file[which] +
+            $("started").textContent = "Your download has started. When it's done, open " + file[which] +
               " from your Downloads folder, and the steps below take it from there. Pip will wait.";
           });
         }
+
+        // Pause the garden: stops Pip and the fern moving, and stays that way on this device
+        const still = $("still");
+        const setStill = (on) => {
+          d.classList.toggle("still", on);
+          still.setAttribute("aria-pressed", String(on));
+        };
+        try { setStill(localStorage.getItem("fernhollow-still") === "1"); } catch {}
+        if (matchMedia("(prefers-reduced-motion: reduce)").matches) still.hidden = true;
+        still.addEventListener("click", () => {
+          const on = !d.classList.contains("still");
+          setStill(on);
+          try { localStorage.setItem("fernhollow-still", on ? "1" : "0"); } catch {}
+        });
 
         // Pip waves back when you wave
         const pip = $("pip");
@@ -313,6 +335,8 @@
           pip.classList.remove("waving");
           void pip.offsetWidth;
           pip.classList.add("waving");
+          clearTimeout(pip.t);
+          pip.t = setTimeout(() => pip.classList.remove("waving"), 2000);
         });
 
         $("copy").addEventListener("click", async () => {

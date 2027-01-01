@@ -77,11 +77,11 @@ def entry(i, u):
 
 if updates:
     items = [entry(i, u) for i, u in enumerate(updates)]
-    listing = f'<ol class="updates">{"".join(items[:3])}</ol>'
+    listing = f'<ol class="updates" role="list">{"".join(items[:3])}</ol>'
     if len(items) > 3:
         listing += (
             f'<details class="older"><summary>Older versions ({len(items) - 3})</summary>'
-            f'<ol class="updates" start="4">{"".join(items[3:])}</ol></details>'
+            f'<ol class="updates" role="list" start="4">{"".join(items[3:])}</ol></details>'
         )
 else:
     listing = f'<p>This is build {esc(str(build.get("build", "")))}. The list of changes starts with version 0.7.0.</p>'
