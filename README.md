@@ -47,7 +47,7 @@ ensures requests are routed to `stuarthahn.com`.
 also adds a hidden download page for Fernhollow, with the newest Windows and Mac
 installers from the private `stuart-hahn/fernhollow` repository. Every 15 minutes
 it checks for a newer Fernhollow build and publishes again when there is one.
-The page's text is in `.github/download-page/`. Its address is kept in a
+The page's text is in `.github/download-page/`. It lists what changed in each version from Fernhollow's `updates.json`, and draws Pip and the ferns with Fernhollow's own art code, both taken from the commit the installers were built from. Its address is kept in a
 repository secret, so it never appears here. The workflow needs two secrets:
 
 - `FERNHOLLOW_READ_TOKEN`: a fine-grained token with read-only Contents and

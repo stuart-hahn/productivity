@@ -61,6 +61,11 @@ jobs:
           source: ./
           destination: ./_site
 
+      # Node 22 draws Pip for the download page with Fernhollow's own art code
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Add the Fernhollow download page
         id: downloads
         env:

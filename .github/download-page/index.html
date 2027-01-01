@@ -6,67 +6,352 @@
     <title>Try Fernhollow | Stuart Hahn</title>
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="referrer" content="no-referrer" />
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/art/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/art/icon.png" />
     <link rel="stylesheet" href="/home.css" />
     <style>
-      .get {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-        gap: 1rem;
-        margin-top: 2rem;
-        padding: 0;
-        list-style: none;
+      /* Fernhollow's own garden colours, for the pictures drawn by its art code */
+      .art {
+        --moss: #6c8a4f;
+        --fern: color-mix(in srgb, var(--moss) 88%, #3d5a2a);
+        --fern2: color-mix(in srgb, var(--moss) 70%, #2c4220);
+        --stem: color-mix(in srgb, var(--moss) 70%, #1e2a14);
       }
+      .art .g-leaf { fill: color-mix(in srgb, var(--moss) 90%, #000); }
+      .art .g-leaf-hi { fill: color-mix(in srgb, var(--moss) 70%, #fff); }
+      .art .g-moss { fill: var(--moss); }
+      .art .g-moss-hi { fill: color-mix(in srgb, var(--moss) 65%, #fff); }
+      .art .g-stem { stroke: var(--stem); stroke-width: 2.2; fill: none; stroke-linecap: round; }
+      .art .stem { fill: none; stroke: var(--stem); stroke-width: 1.6; stroke-linecap: round; }
+      .art .lf { fill: var(--fern); stroke: var(--fern2); stroke-width: 0.5; }
+      .art .bud { fill: color-mix(in srgb, var(--moss) 70%, #c9d8a8); }
+      .art .pot-body { fill: #c0714a; }
+      .art .pot-rim { fill: #d0855a; }
+      .art .pot-shade { stroke: #a65e3c; stroke-width: 2; fill: none; }
+      .art svg { display: block; overflow: visible; }
 
-      .get li {
-        padding: 1.4rem 1.5rem 1.5rem;
-        background: var(--panel);
+      /* The top: Pip says hello beside the download */
+      .hello-band {
+        padding-block: 1.5rem 4rem;
+      }
+      .hello-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+        gap: 2rem;
+        align-items: center;
+      }
+      .hello-grid h1 {
+        font-size: clamp(2.4rem, 6vw, 4rem);
+      }
+      .kicker {
+        margin-bottom: 0.6rem;
+        color: var(--chalk-soft);
+        font-weight: 650;
+      }
+      .lede {
+        max-width: 34rem;
+        margin-top: 1rem;
+        font-size: 1.15rem;
+      }
+      .get {
+        margin-top: 1.75rem;
+      }
+      .get[hidden],
+      .phone-note[hidden],
+      .other[hidden],
+      .get .button[hidden] {
+        display: none;
+      }
+      .get .button {
+        padding: 0.95rem 1.5rem;
+        font-size: 1.1rem;
+      }
+      .button:focus-visible,
+      .chip:focus-visible,
+      .pip-button:focus-visible {
+        outline: 3px solid var(--pen);
+        outline-offset: 3px;
+      }
+      .article .button:focus-visible,
+      .article .chip:focus-visible {
+        outline-color: var(--link);
+      }
+      .meta {
+        margin-top: 0.7rem;
+        color: var(--chalk-soft);
+        font-size: 0.95rem;
+      }
+      .other {
+        margin-top: 0.5rem;
+        font-size: 0.95rem;
+      }
+      .field .other a {
+        color: var(--butter);
+      }
+      .promise {
+        margin-top: 1.25rem;
+        color: var(--chalk-soft);
+        font-size: 0.95rem;
+      }
+      .both {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .phone-note {
+        max-width: 32rem;
+        margin-top: 1.5rem;
+        padding: 1rem 1.2rem;
+        color: #12211a;
+        background: var(--butter);
         border-radius: 6px;
       }
+      .phone-note p + p {
+        margin-top: 0.5rem;
+      }
+      .phone-note .chip {
+        margin-top: 0.75rem;
+      }
 
-      .get h2 {
+      .stage {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        gap: 0.5rem;
+        align-items: flex-end;
+        justify-content: center;
+        min-height: 15rem;
+      }
+      .stage::after {
+        position: absolute;
+        right: 10%;
+        bottom: -0.3rem;
+        left: 10%;
+        z-index: -1;
+        height: 1.2rem;
+        content: "";
+        background: color-mix(in srgb, #6c8a4f 55%, var(--field));
+        border-radius: 50%;
+      }
+      .stage .fern svg {
+        width: clamp(6rem, 14vw, 8.5rem);
+        height: auto;
+      }
+      .pip-button {
+        padding: 0;
+        cursor: pointer;
+        background: none;
+        border: 0;
+        border-radius: 50%;
+      }
+      .pip-button svg {
+        width: clamp(7rem, 17vw, 10rem);
+        height: auto;
+      }
+      .bubble {
+        max-width: 22rem;
+        margin: 0 auto 1rem;
+        padding: 0.8rem 1rem;
+        color: #12211a;
+        background: #fffaf0;
+        border-radius: 14px 14px 14px 4px;
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+
+      /* After the download starts */
+      .started {
+        max-width: 36rem;
+        margin-top: 1.25rem;
+        padding: 0.9rem 1.1rem;
+        color: #12211a;
+        background: #fffaf0;
+        border-radius: 6px;
+      }
+      .started[hidden] {
+        display: none;
+      }
+
+      /* Body */
+      .article h2 {
+        margin-top: 3rem;
+        font-size: clamp(1.6rem, 3.4vw, 2.1rem);
+      }
+      .article > h2:first-child {
         margin-top: 0;
       }
-
-      .get p {
-        margin-top: 0.4rem;
-        font-size: 1rem;
-      }
-
-      .get .button {
-        margin-top: 1rem;
-      }
-
-      .get .how {
-        display: block;
-        margin-top: 0.75rem;
-        font-size: 1rem;
-      }
-
       .article ol {
         margin-top: 1rem;
         padding-left: 1.4rem;
       }
-
       .article ol li + li {
-        margin-top: 0.6rem;
+        margin-top: 0.7rem;
       }
-
       .article a {
         color: var(--link);
       }
-
-      .article .button {
+      .press {
+        display: inline-block;
+        padding: 0.05rem 0.5rem;
+        font-size: 0.95em;
+        font-weight: 700;
+        white-space: nowrap;
+        background: var(--panel);
+        border: 1px solid var(--rule);
+        border-radius: 5px;
+      }
+      .says {
+        display: flex;
+        gap: 0.9rem;
+        align-items: center;
+        margin-top: 1.25rem;
+        padding: 0.8rem 1rem;
+        background: var(--panel);
+        border-radius: 8px;
+      }
+      .says svg {
+        flex: none;
+        width: 3.2rem;
+        height: auto;
+      }
+      .says q {
+        quotes: none;
+        font-style: italic;
+      }
+      .chip {
+        display: inline-block;
+        min-height: 44px;
+        padding: 0.6rem 1rem;
+        font: inherit;
+        font-weight: 650;
+        color: var(--ink);
+        cursor: pointer;
+        background: var(--bg);
+        border: 1px solid var(--rule);
+        border-radius: 999px;
+      }
+      .phone-note .chip {
         color: #12211a;
+        background: #fffaf0;
+      }
+      .switch {
+        margin-top: 1rem;
+      }
+      .steps[hidden],
+      .switch .chip[hidden] {
+        display: none;
       }
 
-      .article .button:focus-visible {
-        outline: 3px solid var(--link);
-        outline-offset: 3px;
+      /* The list of updates */
+      .updates {
+        margin-top: 1.5rem;
+        padding: 0;
+        list-style: none;
       }
+      .update {
+        display: grid;
+        grid-template-columns: 4.5rem minmax(0, 1fr);
+        gap: 1rem;
+        padding-block: 1.25rem;
+        border-top: 1px solid var(--rule);
+      }
+      .update .art {
+        align-self: start;
+        justify-self: center;
+      }
+      .update .art svg {
+        width: 3.6rem;
+        height: auto;
+      }
+      .update h3 {
+        font-family: var(--sans);
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      .update .when {
+        margin-top: 0.15rem;
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+      }
+      .update ul {
+        margin-top: 0.6rem;
+        padding-left: 1.2rem;
+        font-size: 1.05rem;
+      }
+      .update li + li {
+        margin-top: 0.35rem;
+      }
+      .tag {
+        display: inline-block;
+        margin-left: 0.4rem;
+        padding: 0.05rem 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #12211a;
+        vertical-align: 0.15em;
+        background: var(--pen);
+        border-radius: 999px;
+      }
+      details.older {
+        border-top: 1px solid var(--rule);
+      }
+      details.older summary {
+        padding-block: 1rem;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      .goodbye {
+        padding-block: 1rem 4rem;
+      }
+
+      @media (max-width: 52rem) {
+        .hello-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .stage {
+          min-height: 11rem;
+        }
+      }
+
+      /* Gentle motion, only for people who haven't asked for less */
+      @media (prefers-reduced-motion: no-preference) {
+        .pip-bob {
+          animation: bob 4.5s ease-in-out infinite;
+          transform-box: fill-box;
+          transform-origin: 50% 100%;
+        }
+        .eyes circle {
+          animation: blink 5.3s infinite;
+          transform-box: fill-box;
+          transform-origin: center;
+        }
+        .fern svg > g {
+          animation: sway 6s ease-in-out infinite;
+          transform-box: fill-box;
+          transform-origin: 50% 100%;
+        }
+        .waving .pip-wave {
+          animation: wave-hello 1.8s ease-in-out both;
+          transform-box: fill-box;
+          transform-origin: 90% 90%;
+        }
+        .waving .pip-bob {
+          animation: hop 0.55s ease-out 2;
+        }
+        .bubble {
+          animation: rise 0.5s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+        }
+      }
+      @keyframes bob { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-1.5px) scaleY(1.02); } }
+      @keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+      @keyframes sway { 0%, 100% { transform: rotate(0); } 30% { transform: rotate(1.6deg); } 70% { transform: rotate(-1.4deg); } }
+      @keyframes wave-hello { 0% { opacity: 0; transform: rotate(0); } 12% { opacity: 1; } 25%, 55% { transform: rotate(-22deg); } 40%, 70% { transform: rotate(14deg); } 88% { opacity: 1; transform: rotate(0); } 100% { opacity: 0; } }
+      @keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px) scaleY(1.04); } }
+      @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
     </style>
   </head>
 
@@ -75,56 +360,167 @@
       <header class="wrap top">
         <a class="name" href="/">Stuart Hahn</a>
       </header>
-      <div class="wrap page-title">
-        <h1>Try Fernhollow</h1>
-        <p>Version __VERSION__, build __BUILD__, from <time datetime="__DATE_ISO__">__DATE__</time></p>
+
+      <div class="wrap hello-band">
+        <div class="hello-grid">
+          <div>
+            <p class="kicker">For friends of the garden</p>
+            <h1>Try Fernhollow</h1>
+            <p class="lede">A calm app for writing a book. While you type, a fern grows in the corner and Pip, a small moss sprite, looks after the garden.</p>
+
+            <div class="get" id="get">
+              <div class="both">
+                <a class="button" id="get-mac" href="Fernhollow.dmg" download>Download for Mac</a>
+                <a class="button" id="get-win" href="Fernhollow-Setup.exe" download>Download for Windows</a>
+              </div>
+              <p class="meta">Version {{VERSION}}, from {{DATE}}. Mac {{MAC_SIZE}}, Windows {{WIN_SIZE}}.</p>
+              <p class="other" id="other" hidden></p>
+            </div>
+
+            <div class="phone-note" id="phone" hidden>
+              <p><strong>Fernhollow is for Mac and Windows computers.</strong> It doesn't run on phones or tablets yet.</p>
+              <p>Open this page on your computer to get it. You could send yourself the link.</p>
+              <button type="button" class="chip" id="copy">Copy the link</button>
+              <p id="copied" role="status"></p>
+            </div>
+
+            <p class="promise">It's free for friends. There's nothing to sign up for and no email to give. You just get the app.</p>
+
+            <div class="started" id="started" role="status" hidden></div>
+          </div>
+
+          <div>
+            <p class="bubble">Oh, hello! You found the hollow. Stuart said you might stop by.</p>
+            <div class="stage art">
+              <div class="fern">{{HERO_PLANT}}</div>
+              <button type="button" class="pip-button" id="pip" aria-label="Wave at Pip">{{PIP}}</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
     <main class="wrap">
       <div class="article">
-        <p>Thanks for trying Fernhollow. It's a calm writing app I'm building. The page stays quiet while you write, and in the corner a fern grows with your words while Pip, a small moss sprite, looks after the garden.</p>
-        <p>It isn't out yet, and this page is only for friends, so please don't pass the link along. If anything looks off, or Pip does something odd, I'd love to hear about it.</p>
+        <h2 id="install">Installing it</h2>
+        <p>Macs and Windows PCs show a warning the first time you open an app from someone who hasn't paid Apple or Microsoft to sign it. I haven't yet, so you'll see one warning, once. These steps get you past it.</p>
+        <p class="switch js-only"><button type="button" class="chip" id="switch" hidden></button></p>
 
-        <ul class="get">
-          <li>
-            <h2>Mac</h2>
-            <p>For Apple silicon and Intel Macs, macOS 10.15 or newer.</p>
-            <a class="button" href="Fernhollow.dmg" download>Download for Mac</a>
-            <p class="soft">__MAC_SIZE__</p>
-            <a class="how" href="#mac">How to install it on a Mac</a>
-          </li>
-          <li>
-            <h2>Windows</h2>
-            <p>For Windows 10 and 11.</p>
-            <a class="button" href="Fernhollow-Setup.exe" download>Download for Windows</a>
-            <p class="soft">__WIN_SIZE__</p>
-            <a class="how" href="#windows">How to install it on Windows</a>
-          </li>
-        </ul>
+        <section class="steps" id="steps-mac" aria-labelledby="mac">
+          <h2 id="mac">On a Mac</h2>
+          <ol>
+            <li>Open <strong>Fernhollow.dmg</strong> from your Downloads folder, then drag Fernhollow into your Applications folder.</li>
+            <li>Open Fernhollow from Applications. Your Mac says it can't check the app for malware. Click <span class="press">Done</span>, not Move to Trash.</li>
+            <li>Open System Settings, then <span class="press">Privacy &amp; Security</span>. Scroll down to the note about Fernhollow and click <span class="press">Open Anyway</span>.</li>
+            <li>Enter your Mac's password if it asks, then click <span class="press">Open Anyway</span> once more.</li>
+          </ol>
+          <div class="says art">{{PIP_SMALL}}<q>Your Mac is being careful. That's a good Mac. It only asks this once.</q></div>
+        </section>
 
-        <h2 id="warning">About the warning you'll see</h2>
-        <p>Macs and Windows PCs warn you the first time you open an app from someone who hasn't paid Apple or Microsoft to sign it. I haven't done that yet, so you'll get a warning once. The steps below get you past it, and after that Fernhollow opens like any other app.</p>
+        <section class="steps" id="steps-win" aria-labelledby="windows">
+          <h2 id="windows">On Windows</h2>
+          <ol>
+            <li>If your browser says the file isn't commonly downloaded, choose <span class="press">Keep</span>. In Edge, it's under the three dots next to the download, then <span class="press">Show more</span>, then <span class="press">Keep anyway</span>.</li>
+            <li>Open <strong>Fernhollow-Setup.exe</strong> from your Downloads folder.</li>
+            <li>If a blue box says "Windows protected your PC", click <span class="press">More info</span>, then <span class="press">Run anyway</span>.</li>
+            <li>Follow the installer. When it's done, Fernhollow is in your Start menu.</li>
+          </ol>
+          <div class="says art">{{PIP_SMALL}}<q>The blue box sounds very serious. It just hasn't met me yet.</q></div>
+        </section>
 
-        <h2 id="mac">Install it on a Mac</h2>
-        <ol>
-          <li>Open Fernhollow.dmg from your Downloads folder, then drag Fernhollow into your Applications folder.</li>
-          <li>Open Fernhollow from Applications. Your Mac will say it can't check the app for malware. Click Done. (Not Move to Trash.)</li>
-          <li>Open System Settings, then Privacy &amp; Security. Scroll down until you see a note about Fernhollow, and click Open Anyway.</li>
-          <li>Enter your Mac's password if it asks, then click Open Anyway one more time.</li>
-        </ol>
+        <h2 id="which">Which version do I have?</h2>
+        <p>Open Fernhollow, press <span class="press" id="finder-keys">Ctrl+K</span><span id="either"> (<span class="press">⌘K</span> on a Mac)</span> and type "about". The version is right under the first line.</p>
+        <p>If About doesn't show a version, yours is from before January 1, 2027, and the list below shows what you're missing. Getting the new one is the same as the first time: download it and install it. Fernhollow is still early, so keep your own copy of anything you can't lose.</p>
 
-        <h2 id="windows">Install it on Windows</h2>
-        <ol>
-          <li>If your browser says the file isn't commonly downloaded, choose Keep. In Edge, that's under the three dots next to the download, then Show more, then Keep anyway.</li>
-          <li>Open Fernhollow-Setup.exe from your Downloads folder.</li>
-          <li>If a blue box says "Windows protected your PC", click More info, then Run anyway.</li>
-          <li>Follow the installer. When it's done, you'll find Fernhollow in your Start menu.</li>
-        </ol>
+        <h2 id="new">What's new in the garden</h2>
+        <p>Each version, newest first. This page always has the newest one.</p>
+        {{UPDATES}}
+        <div class="says art">{{PIP_SMALL}}<q>I'm not saying what I dig up in each version. Some things you have to find yourself.</q></div>
+      </div>
 
-        <h2 id="updates">Getting a newer version</h2>
-        <p>This page always has the newest version. To update, come back here, download it again and install it the same way. Fernhollow is still early, so keep your own copy of anything you can't lose.</p>
+      <div class="article goodbye">
+        <h2>That's everything</h2>
+        <p>Thanks for trying it. If anything looks off, or Pip does something odd, I'd love to hear about it. And since Fernhollow isn't out yet, please keep this page between friends.</p>
+        <p><a href="#get">Back to the download</a></p>
       </div>
     </main>
+
+    <script>
+      {
+        const ua = navigator.userAgent;
+        const touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+        const phone = /Android|iPhone|iPad|iPod|Mobile/.test(ua) || touchMac;
+        const plat = navigator.userAgentData?.platform || navigator.platform || ua;
+        const os = phone ? "phone" : /Mac/i.test(plat) ? "mac" : /Win/i.test(plat) ? "win" : "other";
+        const $ = (id) => document.getElementById(id);
+        const name = { mac: "Mac", win: "Windows" };
+        const other = { mac: "win", win: "mac" };
+
+        // Show the steps for one computer, with a button for the other set
+        const steps = (which) => {
+          $("steps-mac").hidden = which === "win";
+          $("steps-win").hidden = which === "mac";
+          const s = $("switch");
+          s.hidden = false;
+          s.textContent = which === "mac" ? "Show the Windows steps" : "Show the Mac steps";
+          s.onclick = () => steps(which === "mac" ? "win" : "mac");
+        };
+
+        // Show the download for this computer first, with a quiet link to the other one
+        const mine = os === "mac" || os === "win" ? os : null;
+        if (os === "phone") {
+          $("get").hidden = true;
+          $("phone").hidden = false;
+        } else if (mine) {
+          const them = other[mine];
+          $("get-" + them).hidden = true;
+          const o = $("other");
+          const link = document.createElement("a");
+          link.href = "#get";
+          link.textContent = "Need it for " + name[them] + " instead?";
+          link.addEventListener("click", (e) => {
+            e.preventDefault();
+            $("get-" + them).hidden = false;
+            o.hidden = true;
+          });
+          o.append(link);
+          o.hidden = false;
+          steps(mine);
+          if (mine === "mac") $("finder-keys").textContent = "⌘K";
+          $("either").hidden = true;
+        }
+
+        // After a click, say what to do next, because a finished download is easy to forget
+        for (const which of ["mac", "win"]) {
+          $("get-" + which).addEventListener("click", () => {
+            const box = $("started");
+            box.hidden = false;
+            box.textContent = "Your download has started. When it's done, open " +
+              (which === "mac" ? "Fernhollow.dmg" : "Fernhollow-Setup.exe") +
+              " from your Downloads folder, and the steps below take it from there. Pip will wait.";
+            steps(which);
+          });
+        }
+
+        // Pip waves when you wave
+        const pip = $("pip");
+        const wave = () => {
+          pip.classList.remove("waving");
+          void pip.offsetWidth;
+          pip.classList.add("waving");
+        };
+        pip.addEventListener("click", wave);
+        setTimeout(wave, 900);
+
+        $("copy").addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(location.href);
+            $("copied").textContent = "Copied. Send it to yourself and open it on your computer.";
+          } catch {
+            $("copied").textContent = "Your phone didn't let me copy it. You can copy the address from the address bar.";
+          }
+        });
+      }
+    </script>
   </body>
 </html>
