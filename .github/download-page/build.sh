@@ -46,8 +46,6 @@ live_run() {
   curl -fsS --max-time 30 "$SITE/$FERNHOLLOW_PAGE_PATH/build.json" 2>/dev/null | jq -r '.run_id // empty' 2>/dev/null || true
 }
 
-size() { awk -v b="$(stat -c %s "$1")" 'BEGIN { printf "%.1f MB", b / 1048576 }'; }
-
 check() {
   if ! ready; then
     echo "::notice::The Fernhollow download page isn't set up yet, so the site deploys without it."
@@ -79,8 +77,6 @@ stage() {
     sha=$(jq -r .head_sha <<<"$info")
     number=$(jq -r .run_number <<<"$info")
     when=$(jq -r .head_commit.timestamp <<<"$info")
-    version=$(GH_TOKEN="$FERNHOLLOW_READ_TOKEN" gh api "repos/$SRC/contents/src-tauri/tauri.conf.json?ref=$sha" \
-      --jq .content | base64 -d | jq -r .version)
     for name in fernhollow-windows-installer fernhollow-mac-dmg; do
       mkdir "$work/$name"
       GH_TOKEN="$FERNHOLLOW_READ_TOKEN" gh run download "$run" -R "$SRC" -n "$name" -D "$work/$name"
@@ -90,12 +86,26 @@ stage() {
     [ -f "$exe" ] && [ -f "$dmg" ] || { echo "::error::Run $run is missing an installer."; exit 1; }
     cp "$exe" "$page/Fernhollow-Setup.exe"
     cp "$dmg" "$page/Fernhollow.dmg"
+
+    # The same commit's source, for its list of updates and for drawing Pip with the app's own art
+    mkdir "$work/src"
+    GH_TOKEN="$FERNHOLLOW_READ_TOKEN" gh api "repos/$SRC/tarball/$sha" > "$work/src.tar.gz"
+    tar -xzf "$work/src.tar.gz" -C "$work/src" --strip-components=1
+    src="$work/src"
+    version=$(jq -r .version "$src/src-tauri/tauri.conf.json")
+    count=1
+    if [ -f "$src/updates.json" ]; then count=$(jq length "$src/updates.json"); fi
+    if ! node --experimental-strip-types --no-warnings "$HERE/art.mts" "$src" "$count" > "$work/art.json"; then
+      echo "::warning::Couldn't draw Pip from this build, so the page goes up without pictures."
+      echo '{}' > "$work/art.json"
+    fi
     jq -n --arg run_id "$run" --arg build "$number" --arg sha "$sha" --arg version "$version" --arg when "$when" \
       '{run_id: $run_id, build: $build, sha: $sha, version: $version, when: $when}' > "$page/build.json"
+    python3 -I "$HERE/render.py" "$HERE/index.html" "$page" "$work/art.json" "$src/updates.json"
   else
-    # Nothing newer to fetch (the CI files expire after 90 days), so keep what the page has now.
-    echo "No unexpired Fernhollow build found. Keeping the installers already on the page."
-    for f in Fernhollow-Setup.exe Fernhollow.dmg build.json; do
+    # Nothing newer to fetch (the CI files expire after 90 days), so keep the page as it is now.
+    echo "No unexpired Fernhollow build found. Keeping the download page as it is."
+    for f in index.html Fernhollow-Setup.exe Fernhollow.dmg build.json; do
       if ! curl -fsS --max-time 300 -o "$page/$f" "$SITE/$FERNHOLLOW_PAGE_PATH/$f"; then
         echo "::warning::There's no Fernhollow build to put on the download page yet."
         out included false
@@ -104,21 +114,10 @@ stage() {
     done
   fi
 
-  version=$(jq -r .version "$page/build.json")
-  number=$(jq -r .build "$page/build.json")
-  when=$(jq -r .when "$page/build.json")
-  day=$(TZ=America/New_York date -d "$when" '+%B %-d, %Y')
-  iso=$(TZ=America/New_York date -d "$when" '+%Y-%m-%d')
-  sed -e "s/__VERSION__/$version/g" -e "s/__BUILD__/$number/g" \
-      -e "s/__DATE__/$day/g" -e "s/__DATE_ISO__/$iso/g" \
-      -e "s/__MAC_SIZE__/$(size "$page/Fernhollow.dmg")/g" \
-      -e "s/__WIN_SIZE__/$(size "$page/Fernhollow-Setup.exe")/g" \
-      "$HERE/index.html" > "$page/index.html"
-
   mkdir -p "$dest/$FERNHOLLOW_PAGE_PATH"
   cp "$page"/* "$dest/$FERNHOLLOW_PAGE_PATH/"
-  rm -rf "$work"
-  echo "Download page ready: version $version, build $number, $day."
+  echo "Download page ready: build $(jq -r .build "$page/build.json" 2>/dev/null || echo unknown)."
+  [ -n "$work" ] && rm -rf "$work"
   out included true
 }
 
