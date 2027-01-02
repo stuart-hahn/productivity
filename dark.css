@@ -107,3 +107,12 @@
     background: #10193a;
   }
 }
+
+/* The night fades in. Back to light, it goes at once, so dark words never sit on a dark scene. */
+@media (prefers-reduced-motion: no-preference) {
+  .shade,
+  .critters,
+  .eyes {
+    transition: opacity 1.2s, visibility 1.2s, --beam 0.3s ease-out;
+  }
+}
