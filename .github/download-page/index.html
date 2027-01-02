@@ -143,8 +143,18 @@
       .coffee p + p { margin-top: 0.6rem; }
       .coffee a { font-weight: 700; }
       .goodbye { padding-block: 1rem 4rem; }
+      /* Pictures of the app, between the download and the steps */
+      .looks { padding-top: 3rem; }
+      .looks h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); line-height: 1.15; }
+      .looks > p { max-width: 42rem; margin-top: 0.6rem; font-size: 1.125rem; }
+      .shots { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1.25rem; margin-top: 1.5rem; }
+      .shots figure:first-child { grid-row: span 2; }
+      .shots img { display: block; width: 100%; height: auto; background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; }
+      .shots figcaption { margin-top: 0.5rem; font-size: 0.95rem; line-height: 1.45; color: var(--ink-soft); }
       @media (max-width: 52rem) {
         .hello { grid-template-columns: minmax(0, 1fr); padding-bottom: 3rem; }
+        .shots { grid-template-columns: minmax(0, 1fr); }
+        .shots figure:first-child { grid-row: auto; }
       }
       @media (max-width: 30rem) {
         .coffee { flex-direction: column; align-items: flex-start; }
@@ -230,6 +240,34 @@
     </div>
 
     <main class="wrap">
+      <section class="looks" aria-labelledby="looks">
+        <h2 id="looks">A look inside</h2>
+        <p>Taken from the newest version, with a short story written for these pictures.</p>
+        <div class="shots">
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="pictures/page-800.avif 800w, pictures/page-1600.avif 1600w" sizes="(max-width: 52rem) calc(100vw - 2.5rem), 44rem" />
+              <img src="pictures/page-1600.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="Fernhollow's writing page in warm cream, with a few paragraphs of a story in a large serif font and a row of quiet tool names along the top. In the bottom left corner, a lady fern grows in a clay pot beside Pip, a small round green sprite, with little flowers, a grey stone and a tree stump. A word count in the bottom right reads 362 of 500 today." />
+            </picture>
+            <figcaption>The page at dawn. Today's fern grows in the corner as you type, and Pip tends the garden beside it.</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="pictures/night-800.avif 800w, pictures/night-1600.avif 1600w" sizes="(max-width: 52rem) calc(100vw - 2.5rem), 22rem" />
+              <img src="pictures/night-1600.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The same page in dark grey and soft white. Snow falls in the garden corner, and Pip sits on the stump reading a small book." />
+            </picture>
+            <figcaption>Night light, in winter. The garden follows the seasons.</figcaption>
+          </figure>
+          <figure>
+            <picture>
+              <source type="image/avif" srcset="pictures/focus-800.avif 800w, pictures/focus-1600.avif 1600w" sizes="(max-width: 52rem) calc(100vw - 2.5rem), 22rem" />
+              <img src="pictures/focus-1600.jpg" width="1600" height="1000" loading="lazy" decoding="async" alt="The page in deep purple with one paragraph in bright text and the rest faded. Orange leaves drift around the fern and Pip." />
+            </picture>
+            <figcaption>Focus mode, at dusk. Every paragraph but the one you're on fades back.</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <div class="article">
         <h2 id="install">Installing it</h2>
         <p>Macs and Windows PCs warn you the first time you open an app from someone who hasn't paid Apple or Microsoft to sign it. I haven't yet, so you'll see one warning, once. Here's how to get past it.</p>

@@ -116,6 +116,8 @@ stage() {
 
   mkdir -p "$dest/$FERNHOLLOW_PAGE_PATH"
   cp "$page"/* "$dest/$FERNHOLLOW_PAGE_PATH/"
+  # pictures of the app, kept in this repo, so they come along whichever way the page was made
+  cp -r "$HERE/pictures" "$dest/$FERNHOLLOW_PAGE_PATH/"
   echo "Download page ready: build $(jq -r .build "$page/build.json" 2>/dev/null || echo unknown)."
   [ -n "$work" ] && rm -rf "$work"
   out included true
