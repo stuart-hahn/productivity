@@ -1,7 +1,7 @@
 /* stuarthahn.com styles, in page order:
    tokens, base, shared pieces, header, opening trail, story panel, lesson,
    Socotra, Speak_, essays, experience, parks, camp and contact, things to find,
-   hikers, writing pages, lost-hiker page. Each part keeps its own media queries. */
+   the night hike, hikers, writing pages, lost-hiker page. Each part keeps its own media queries. */
 
 /* Fonts, served from this site. The "fallback" faces resize Arial and Georgia
    to take up the same space, so the page doesn't jump when the real fonts arrive. */
@@ -266,7 +266,8 @@ section {
 }
 
 .scene,
-.scene > * {
+.scene > *,
+.scene > picture > img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -557,7 +558,8 @@ section {
     overflow: hidden;
   }
 
-  .scene > * {
+  .scene > *,
+  .scene > picture > img {
     inset: auto 0 0 auto;
     width: 177.4vw;
     max-width: none;
@@ -897,10 +899,17 @@ html:has(.story[open]) {
 }
 
 .ground {
-  display: block;
-  width: 100%;
+  position: relative;
   height: clamp(17rem, 32vw, 34rem);
   margin-top: 1rem;
+}
+
+.ground img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 52% bottom;
 }
@@ -1915,6 +1924,171 @@ html:has(.story[open]) {
     top: auto;
     bottom: 50vw;
     left: 40%;
+  }
+}
+
+/* The night hike. In dark mode the parks go dark: a shade lies over each
+   scene, and the pointer carries a flashlight that lifts it (night.js, which
+   also hides a few animals in the trees). All the text sits above the shade,
+   so none of it is ever dimmed. */
+@property --beam {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  background: radial-gradient(circle var(--beam) at var(--x, 50%) var(--y, 50%), #fff4d8, #fff4d8 35%, transparent), var(--moonlight, #3d4c7e);
+  mix-blend-mode: multiply;
+}
+
+.critters,
+.eyes {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.night-note {
+  display: none;
+}
+
+.shade.lit {
+  --beam: clamp(6rem, 12vw, 10rem);
+}
+
+/* The moon and stars over the trail, drawn above the shade */
+.scene .sky {
+  display: none;
+}
+
+.scene .sky circle {
+  fill: #f6f3df;
+  stroke: none;
+}
+
+.scene .stars {
+  opacity: 0.85;
+}
+
+.scene .sky .halo {
+  opacity: 0.1;
+}
+
+.scene .sky .crater {
+  fill: #dcdccb;
+  stroke: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .shade,
+  .critters,
+  .eyes {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .js .night-note {
+    display: inline;
+  }
+
+  .scene .sky {
+    display: inline;
+  }
+
+  .hero {
+    color: var(--chalk);
+    background: #0c1633;
+  }
+
+  .hero .shade {
+    --moonlight: #6f7cab;
+  }
+
+  .scene .dark {
+    fill: #fff;
+  }
+
+  .lesson {
+    background:
+      radial-gradient(2px 2px at 8% 14%, #f6f3df, transparent),
+      radial-gradient(2px 2px at 23% 52%, #f6f3df, transparent),
+      radial-gradient(1.5px 1.5px at 37% 9%, #f6f3df, transparent),
+      radial-gradient(2px 2px at 61% 18%, #f6f3df, transparent),
+      radial-gradient(1.5px 1.5px at 74% 6%, #f6f3df, transparent),
+      radial-gradient(2px 2px at 88% 31%, #f6f3df, transparent),
+      radial-gradient(1.5px 1.5px at 95% 62%, #f6f3df, transparent),
+      linear-gradient(#081330, #1b3566);
+  }
+
+  .view {
+    color: var(--chalk);
+  }
+
+  /* A dark glow around the words keeps them easy to read wherever the flashlight points */
+  .opening :is(h1, .hello p, .like > span, .park-note),
+  .view :is(h2, .intro) {
+    text-shadow: 0 0 1px #0a1430, 0 0 0.15em #0a1430, 0 0 0.5em #0a1430, 0 0 1em #0a1430;
+  }
+
+  .falcon path {
+    fill: #dfe6f7;
+  }
+
+  /* The desert sky is the section's own, so only the ground takes the shade */
+  .lesson .shade {
+    mask: linear-gradient(transparent, #000 28%);
+  }
+
+  /* The ridges in Shenandoah fade into the night, farthest first */
+  .speak {
+    background: #1b2340;
+  }
+
+  .ridge {
+    color: var(--chalk);
+    background: #3c4a78;
+  }
+
+  .ridge:nth-child(2) {
+    background: #313d66;
+  }
+
+  .ridge:nth-child(3) {
+    background: #262f52;
+  }
+
+  .ridge:nth-child(4) {
+    background: #1b2340;
+  }
+
+  @media (max-width: 68rem) {
+    .view,
+    .overlook {
+      background: #10193a;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shade,
+  .critters,
+  .eyes {
+    transition: opacity 1.2s, visibility 1.2s, --beam 0.3s ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .shade,
+  .scene .sky,
+  .critters,
+  .eyes {
+    display: none !important;
   }
 }
 
