@@ -1,7 +1,7 @@
 /* stuarthahn.com styles, in page order:
    tokens, base, shared pieces, header, opening trail, story panel, lesson,
    Socotra, Speak_, essays, experience, parks, camp and contact, things to find,
-   hikers, writing pages, lost-hiker page. Each part keeps its own media queries. */
+   the night hike, hikers, writing pages, lost-hiker page. Each part keeps its own media queries. */
 
 /* Fonts, served from this site. The "fallback" faces resize Arial and Georgia
    to take up the same space, so the page doesn't jump when the real fonts arrive. */
@@ -41,7 +41,7 @@
 
 /* Tokens */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --field: #083c40;
   --teal: #0f5c5c;
   --chalk: #f4f8ee;
@@ -57,17 +57,6 @@
   --link: #0b5d5d;
   --sans: "Figtree", "Figtree fallback", "Helvetica Neue", Arial, sans-serif;
   --serif: "Young Serif", "Young Serif fallback", Georgia, serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #07211f;
-    --panel: #0f3231;
-    --ink: #f0f4ea;
-    --ink-soft: #a9c0b9;
-    --rule: #21494a;
-    --link: #9fdccf;
-  }
 }
 
 /* Base */
@@ -242,6 +231,53 @@ section {
 .top nav {
   display: flex;
   gap: 1.25rem;
+}
+
+/* The dark mode switch (theme.js). The moon fills in when it's on. */
+.theme-switch {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.85rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 2rem;
+}
+
+.theme-switch svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.theme-switch[aria-pressed="true"] svg {
+  fill: var(--pen);
+  stroke: var(--pen);
+}
+
+.theme-switch:hover {
+  text-decoration: underline;
+}
+
+.top .name {
+  margin-right: auto;
+}
+
+/* On a phone the switch sits beside the name, with the links under them */
+@media (max-width: 40rem) {
+  .top nav {
+    order: 1;
+    width: 100%;
+  }
 }
 
 @media (max-width: 30rem) {
@@ -897,10 +933,17 @@ html:has(.story[open]) {
 }
 
 .ground {
-  display: block;
-  width: 100%;
+  position: relative;
   height: clamp(17rem, 32vw, 34rem);
   margin-top: 1rem;
+}
+
+.ground img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: 52% bottom;
 }
@@ -1447,10 +1490,8 @@ html:has(.story[open]) {
 }
 
 /* Experience */
-@media (prefers-color-scheme: light) {
-  #experience {
-    background: linear-gradient(var(--bg) 35%, #ffe8bd 80%, #ffcf9f);
-  }
+#experience {
+  background: linear-gradient(var(--bg) 35%, #ffe8bd 80%, #ffcf9f);
 }
 
 .jobs {
@@ -1915,6 +1956,86 @@ html:has(.story[open]) {
     top: auto;
     bottom: 50vw;
     left: 40%;
+  }
+}
+
+/* The night hike. In dark mode the parks go dark: a shade lies over each
+   scene, and the pointer carries a flashlight that lifts it (night.js, which
+   also hides a few animals in the trees). All the text sits above the shade,
+   so none of it is ever dimmed. */
+@property --beam {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  background: radial-gradient(circle var(--beam) at var(--x, 50%) var(--y, 50%), #fff4d8, #fff4d8 35%, transparent), var(--moonlight, #3d4c7e);
+  mix-blend-mode: multiply;
+}
+
+.critters,
+.eyes {
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.night-note {
+  display: none;
+}
+
+.shade.lit {
+  --beam: clamp(6rem, 12vw, 10rem);
+}
+
+/* The moon and stars over the trail, drawn above the shade */
+.scene .sky {
+  display: none;
+}
+
+.scene .sky circle {
+  fill: #f6f3df;
+  stroke: none;
+}
+
+.scene .stars {
+  opacity: 0.85;
+}
+
+.scene .sky .halo {
+  opacity: 0.1;
+}
+
+.scene .sky .night-sky {
+  fill: url(#night-sky);
+  stroke: none;
+}
+
+.scene .sky .crater {
+  fill: #dcdccb;
+  stroke: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shade,
+  .critters,
+  .eyes {
+    transition: opacity 1.2s, visibility 1.2s, --beam 0.3s ease-out;
+  }
+}
+
+@media (forced-colors: active) {
+  .shade,
+  .scene .sky,
+  .critters,
+  .eyes {
+    display: none !important;
   }
 }
 

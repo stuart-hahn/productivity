@@ -13,11 +13,15 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="canonical" href="https://stuarthahn.com/writing.html" />
     <link rel="alternate" type="application/rss+xml" title="Writing by Stuart Hahn" href="/feed.xml" />
+    <script>document.documentElement.classList.add("js")</script>
     <link rel="preload" href="/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/art/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/art/icon.png" />
     <link rel="stylesheet" href="/home.css" />
+    <link rel="stylesheet" href="/dark.css" media="(prefers-color-scheme: dark)" id="dark-css" />
+    <script>try{var t=localStorage.getItem("theme");if(t=="dark"||t=="light")document.getElementById("dark-css").media=t=="dark"?"all":"not all"}catch(e){}</script>
+    <script defer src="/theme.js"></script>
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
   </head>
 
@@ -31,6 +35,7 @@
           <a href="/#experience">Experience</a>
           <a href="/writing.html">Writing</a>
         </nav>
+        <button class="theme-switch js-only" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>Dark mode</button>
       </header>
       <div class="wrap page-title">
         <h1>Writing</h1>
@@ -43,19 +48,19 @@
         <li>
           <picture><source type="image/avif" srcset="/photos/sequoia.avif" /><img src="/photos/sequoia.jpg" width="1200" height="752" alt="A giant sequoia with a hollow burned into its base." /></picture>
           <h2><a href="/posts/write-your-first-ai-skill.html">The new hire who forgets everything</a></h2>
-          <p class="soft"><time datetime="2026-12-27">December 27, 2026</time></p>
+          <p class="soft"><time datetime="2026-12-27">December 27, 2026</time>, 3 minute read</p>
           <p>How to write your first AI skill, so you can stop explaining the same thing every morning.</p>
         </li>
         <li>
           <picture><source type="image/avif" srcset="/photos/palms.avif" /><img src="/photos/palms.jpg" width="1200" height="752" alt="Fan palms wearing thick, shaggy skirts of dead leaves." loading="lazy" /></picture>
           <h2><a href="/posts/documentation-for-people-and-ai.html">Something is growing in the wiki</a></h2>
-          <p class="soft"><time datetime="2026-12-27">December 27, 2026</time></p>
+          <p class="soft"><time datetime="2026-12-27">December 27, 2026</time>, 3 minute read</p>
           <p>On cleaning up a company wiki so that people and AI tools can both find things in it.</p>
         </li>
         <li>
           <picture><source type="image/avif" srcset="/photos/new-river-gorge.avif" /><img src="/photos/new-river-gorge.jpg" width="1200" height="752" alt="The New River Gorge Bridge on a grey day, seen from an empty rock overlook." loading="lazy" /></picture>
           <h2><a href="/posts/training-people-remember.html">Any questions?</a></h2>
-          <p class="soft"><time datetime="2026-12-27">December 27, 2026</time></p>
+          <p class="soft"><time datetime="2026-12-27">December 27, 2026</time>, 3 minute read</p>
           <p>On the silence at the end of a software training, and what a room of fifteen-year-olds knows about it.</p>
         </li>
       </ul>

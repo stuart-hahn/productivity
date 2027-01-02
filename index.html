@@ -28,6 +28,8 @@
     <link rel="icon" href="/art/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/art/icon.png" />
     <link rel="stylesheet" href="/home.css" />
+    <link rel="stylesheet" href="/dark.css" media="(prefers-color-scheme: dark)" id="dark-css" />
+    <script>try{var t=localStorage.getItem("theme");if(t=="dark"||t=="light")document.getElementById("dark-css").media=t=="dark"?"all":"not all"}catch(e){}</script>
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
     <script defer src="/explain.js"></script>
     <script defer src="/stories.js"></script>
@@ -35,13 +37,17 @@
     <script defer src="/passport.js"></script>
     <script defer src="/sandwich.js"></script>
     <script defer src="/clock.js"></script>
+    <script defer src="/night.js"></script>
+    <script defer src="/theme.js"></script>
   </head>
 
   <body>
     <div class="hero">
       <div class="scene">
         <img src="/art/sequoia.svg" width="1440" height="900" alt="" fetchpriority="high" />
+        <div class="shade" aria-hidden="true"></div>
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" role="group" aria-label="A trail up a mountain that follows Stuart's career: English teacher in 2012, partnered Twitch broadcaster in 2013, founder in 2016, head of product in 2023, implementations lead in 2025.">
+          <g class="sky" aria-hidden="true"><defs><linearGradient id="night-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="560"><stop offset="0" stop-color="#0c1633" /><stop offset="1" stop-color="#34447a" /></linearGradient></defs><path class="night-sky" d="M0 0H1380V351L1320 290L1262 262L1180 160L1080 270L1001 391L960 380L830 480L700 420L540 530L420 506L260 546L150 532L0 562z" /><g class="stars"><circle cx="946" cy="304" r="3" /><circle cx="398" cy="280" r="3" /><circle cx="401" cy="66" r="3" /><circle cx="641" cy="90" r="1.6" /><circle cx="342" cy="337" r="1.6" /><circle cx="93" cy="115" r="2" /><circle cx="688" cy="243" r="2" /><circle cx="589" cy="226" r="1.6" /><circle cx="490" cy="280" r="2.4" /><circle cx="840" cy="73" r="2.4" /><circle cx="54" cy="368" r="1.6" /><circle cx="457" cy="125" r="1.6" /><circle cx="982" cy="210" r="3" /><circle cx="426" cy="416" r="2.4" /><circle cx="261" cy="86" r="2" /><circle cx="288" cy="232" r="3" /><circle cx="881" cy="126" r="1.6" /><circle cx="572" cy="321" r="2.4" /><circle cx="403" cy="219" r="1.6" /><circle cx="1196" cy="87" r="3" /><circle cx="335" cy="177" r="2" /><circle cx="815" cy="265" r="1.6" /><circle cx="99" cy="280" r="2.4" /><circle cx="508" cy="396" r="3" /><circle cx="160" cy="82" r="2" /></g><circle class="halo" cx="1000" cy="112" r="78" /><circle class="moon" cx="1000" cy="112" r="48" /><path class="crater" d="M980 94a10 10 0 1 0 .1 0zM1018 124a7 7 0 1 0 .1 0zM1002 140a4.5 4.5 0 1 0 .1 0z" /></g>
           <path class="trail edge" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
           <path class="tip edge" d="M1129 221L1171 203L1184 247" />
           <path class="trail" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
@@ -85,6 +91,7 @@
           <a href="#experience">Experience</a>
           <a href="/writing.html">Writing</a>
         </nav>
+        <button class="theme-switch js-only" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>Dark mode</button>
       </header>
       <div class="wrap">
         <div class="opening">
@@ -106,7 +113,7 @@
             <a class="button" href="#lesson">See how I teach</a>
             <a class="button second" href="https://www.linkedin.com/in/stuart-a-hahn/">Message me on LinkedIn</a>
           </div>
-          <p class="park-note">The scenery on this page comes from <a href="#parks">national parks I've visited</a>. This one is Sequoia and Kings Canyon.</p>
+          <p class="park-note">The scenery on this page comes from <a href="#parks">national parks I've visited</a>. This one is Sequoia and Kings Canyon.<span class="night-note" aria-hidden="true"> It's dark out, so shine your light on the trees and see who's awake.</span></p>
         </div>
       </div>
     </div>
@@ -188,12 +195,16 @@
             The ranger's answers were written ahead of time, but real AI tools do make mistakes like these. So do people, when the instructions skip a step. I wrote about <a href="/posts/write-your-first-ai-skill.html">how to write instructions an AI can follow</a>.
           </p>
         </div>
-        <img class="ground" src="/art/joshua-tree.svg" width="1440" height="460" alt="" loading="lazy" />
+        <div class="ground">
+          <img src="/art/joshua-tree.svg" width="1440" height="460" alt="" loading="lazy" />
+          <div class="shade" aria-hidden="true"></div>
+        </div>
       </section>
 
       <section class="work" id="work">
         <div class="view gorge">
           <picture><source type="image/avif" srcset="/photos/new-river-gorge-fog-1000.avif 1000w, /photos/new-river-gorge-fog.avif 2000w" sizes="100vw" /><img src="/photos/new-river-gorge-fog.jpg" width="2000" height="1150" alt="The New River Gorge Bridge running off into heavy fog, with pine branches in the foreground." loading="lazy" /></picture>
+          <div class="shade" aria-hidden="true"></div>
           <button class="find falcon js-only" type="button" data-stamp="new-river-gorge" aria-label="A falcon in the fog">
             <svg viewBox="0 0 120 60" aria-hidden="true"><path d="M60 24C50 10 30 4 4 10C24 14 36 24 46 34C52 40 56 42 57 48L60 58L63 48C64 42 68 40 74 34C84 24 96 14 116 10C90 4 70 10 60 24z" fill="#26323a" /></svg>
           </button>
@@ -232,6 +243,7 @@
       <section class="speak" id="speak">
         <div class="view overlook">
           <picture><source type="image/avif" srcset="/photos/shenandoah-1000.avif 1000w, /photos/shenandoah.avif 2000w" sizes="100vw" /><img src="/photos/shenandoah.jpg" width="2000" height="1167" alt="Evening light on an autumn hillside in Shenandoah, with layers of blue ridges in the distance." loading="lazy" /></picture>
+          <div class="shade" aria-hidden="true"></div>
           <div class="wrap">
             <p class="sign">Shenandoah National Park</p>
             <h2>What I got done at Speak_</h2>

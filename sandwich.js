@@ -117,11 +117,36 @@
     return b;
   };
 
-  const start = () => {
+  // The ranger remembers visitors who come back another day, using the visitor's
+  // own browser, like the passport. Nothing leaves the page.
+  const visit = (() => {
+    try {
+      let kind = sessionStorage.getItem("ranger-visit");
+      if (!kind) {
+        kind = localStorage.getItem("ranger-seen") ? "back" : "new";
+        sessionStorage.setItem("ranger-visit", kind);
+      }
+      localStorage.setItem("ranger-seen", new Date().toISOString().slice(0, 10));
+      if (kind !== "back") return "new";
+      const stamps = JSON.parse(localStorage.getItem("park-passport"));
+      return Array.isArray(stamps) && stamps.includes("joshua-tree") ? "trained" : "back";
+    } catch {
+      // Private windows can refuse storage. Then every visit is a first visit.
+      return "new";
+    }
+  })();
+
+  const hello = {
+    new: "I'm ready! I've read all about food.",
+    back: "You're back! I kept the jar.",
+    trained: "You're back! I kept the jar. I forgot how sandwiches work, though.",
+  };
+
+  const start = (greeting = "new") => {
     at = 0;
     draw("start");
     recipe(["Put the peanut butter on the bread."], -1);
-    speak("I'm ready! I've read all about food.", "Here are your instructions so far. They look fine, right?");
+    speak(hello[greeting], "Here are your instructions so far. They look fine, right?");
     choices.replaceChildren();
     go.textContent = "Let the ranger try";
     go.hidden = false;
@@ -173,5 +198,5 @@
     };
   };
 
-  start();
+  start(visit);
 })();
