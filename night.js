@@ -2,7 +2,9 @@
 // carries a flashlight, and a few animals come out in the trees. The animals
 // are only drawn for dark mode, so nobody else downloads anything.
 (() => {
-  const dark = matchMedia("(prefers-color-scheme: dark)");
+  // dark.css is on when the page is dark, whether the device or the switch at the top chose it
+  const sheet = document.getElementById("dark-css");
+  const isDark = () => Boolean(sheet) && matchMedia(sheet.media).matches;
   const shades = [...document.querySelectorAll(".shade")];
   if (!shades.length) return;
 
@@ -113,7 +115,7 @@
 
   const aim = (x, y) => {
     pointer = x === undefined ? null : { x, y };
-    if (!dark.matches || queued) return;
+    if (!isDark() || queued) return;
     queued = true;
     requestAnimationFrame(shine);
   };
@@ -135,9 +137,10 @@
 
   // Dark mode can start while the page is open, so watch for it
   const night = () => {
-    if (dark.matches) addAnimals();
+    if (isDark()) addAnimals();
     else aim();
   };
-  dark.addEventListener("change", night);
+  document.addEventListener("themechange", night);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", night);
   night();
 })();

@@ -41,7 +41,7 @@
 
 /* Tokens */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --field: #083c40;
   --teal: #0f5c5c;
   --chalk: #f4f8ee;
@@ -57,17 +57,6 @@
   --link: #0b5d5d;
   --sans: "Figtree", "Figtree fallback", "Helvetica Neue", Arial, sans-serif;
   --serif: "Young Serif", "Young Serif fallback", Georgia, serif;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #07211f;
-    --panel: #0f3231;
-    --ink: #f0f4ea;
-    --ink-soft: #a9c0b9;
-    --rule: #21494a;
-    --link: #9fdccf;
-  }
 }
 
 /* Base */
@@ -244,6 +233,53 @@ section {
   gap: 1.25rem;
 }
 
+/* The dark mode switch (theme.js). The moon fills in when it's on. */
+.theme-switch {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.85rem;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid currentColor;
+  border-radius: 2rem;
+}
+
+.theme-switch svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.theme-switch[aria-pressed="true"] svg {
+  fill: var(--pen);
+  stroke: var(--pen);
+}
+
+.theme-switch:hover {
+  text-decoration: underline;
+}
+
+.top .name {
+  margin-right: auto;
+}
+
+/* On a phone the switch sits beside the name, with the links under them */
+@media (max-width: 40rem) {
+  .top nav {
+    order: 1;
+    width: 100%;
+  }
+}
+
 @media (max-width: 30rem) {
   .top nav {
     gap: 1rem;
@@ -266,8 +302,7 @@ section {
 }
 
 .scene,
-.scene > *,
-.scene > picture > img {
+.scene > * {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -558,8 +593,7 @@ section {
     overflow: hidden;
   }
 
-  .scene > *,
-  .scene > picture > img {
+  .scene > * {
     inset: auto 0 0 auto;
     width: 177.4vw;
     max-width: none;
@@ -1456,10 +1490,8 @@ html:has(.story[open]) {
 }
 
 /* Experience */
-@media (prefers-color-scheme: light) {
-  #experience {
-    background: linear-gradient(var(--bg) 35%, #ffe8bd 80%, #ffcf9f);
-  }
+#experience {
+  background: linear-gradient(var(--bg) 35%, #ffe8bd 80%, #ffcf9f);
 }
 
 .jobs {
@@ -1980,99 +2012,14 @@ html:has(.story[open]) {
   opacity: 0.1;
 }
 
-.scene .sky .crater {
-  fill: #dcdccb;
+.scene .sky .night-sky {
+  fill: url(#night-sky);
   stroke: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  .shade,
-  .critters,
-  .eyes {
-    visibility: visible;
-    opacity: 1;
-  }
-
-  .js .night-note {
-    display: inline;
-  }
-
-  .scene .sky {
-    display: inline;
-  }
-
-  .hero {
-    color: var(--chalk);
-    background: #0c1633;
-  }
-
-  .hero .shade {
-    --moonlight: #6f7cab;
-  }
-
-  .scene .dark {
-    fill: #fff;
-  }
-
-  .lesson {
-    background:
-      radial-gradient(2px 2px at 8% 14%, #f6f3df, transparent),
-      radial-gradient(2px 2px at 23% 52%, #f6f3df, transparent),
-      radial-gradient(1.5px 1.5px at 37% 9%, #f6f3df, transparent),
-      radial-gradient(2px 2px at 61% 18%, #f6f3df, transparent),
-      radial-gradient(1.5px 1.5px at 74% 6%, #f6f3df, transparent),
-      radial-gradient(2px 2px at 88% 31%, #f6f3df, transparent),
-      radial-gradient(1.5px 1.5px at 95% 62%, #f6f3df, transparent),
-      linear-gradient(#081330, #1b3566);
-  }
-
-  .view {
-    color: var(--chalk);
-  }
-
-  /* A dark glow around the words keeps them easy to read wherever the flashlight points */
-  .opening :is(h1, .hello p, .like > span, .park-note),
-  .view :is(h2, .intro) {
-    text-shadow: 0 0 1px #0a1430, 0 0 0.15em #0a1430, 0 0 0.5em #0a1430, 0 0 1em #0a1430;
-  }
-
-  .falcon path {
-    fill: #dfe6f7;
-  }
-
-  /* The desert sky is the section's own, so only the ground takes the shade */
-  .lesson .shade {
-    mask: linear-gradient(transparent, #000 28%);
-  }
-
-  /* The ridges in Shenandoah fade into the night, farthest first */
-  .speak {
-    background: #1b2340;
-  }
-
-  .ridge {
-    color: var(--chalk);
-    background: #3c4a78;
-  }
-
-  .ridge:nth-child(2) {
-    background: #313d66;
-  }
-
-  .ridge:nth-child(3) {
-    background: #262f52;
-  }
-
-  .ridge:nth-child(4) {
-    background: #1b2340;
-  }
-
-  @media (max-width: 68rem) {
-    .view,
-    .overlook {
-      background: #10193a;
-    }
-  }
+.scene .sky .crater {
+  fill: #dcdccb;
+  stroke: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {

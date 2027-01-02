@@ -28,6 +28,8 @@
     <link rel="icon" href="/art/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/art/icon.png" />
     <link rel="stylesheet" href="/home.css" />
+    <link rel="stylesheet" href="/dark.css" media="(prefers-color-scheme: dark)" id="dark-css" />
+    <script>try{var t=localStorage.getItem("theme");if(t=="dark"||t=="light")document.getElementById("dark-css").media=t=="dark"?"all":"not all"}catch(e){}</script>
     <script defer data-domain="stuarthahn.com" src="https://plausible.io/js/script.js"></script>
     <script defer src="/explain.js"></script>
     <script defer src="/stories.js"></script>
@@ -36,15 +38,16 @@
     <script defer src="/sandwich.js"></script>
     <script defer src="/clock.js"></script>
     <script defer src="/night.js"></script>
+    <script defer src="/theme.js"></script>
   </head>
 
   <body>
     <div class="hero">
       <div class="scene">
-        <picture><source media="(prefers-color-scheme: dark)" srcset="/art/sequoia-night.svg" /><img src="/art/sequoia.svg" width="1440" height="900" alt="" fetchpriority="high" /></picture>
+        <img src="/art/sequoia.svg" width="1440" height="900" alt="" fetchpriority="high" />
         <div class="shade" aria-hidden="true"></div>
         <svg viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMax slice" role="group" aria-label="A trail up a mountain that follows Stuart's career: English teacher in 2012, partnered Twitch broadcaster in 2013, founder in 2016, head of product in 2023, implementations lead in 2025.">
-          <g class="sky" aria-hidden="true"><g class="stars"><circle cx="946" cy="304" r="3" /><circle cx="398" cy="280" r="3" /><circle cx="401" cy="66" r="3" /><circle cx="641" cy="90" r="1.6" /><circle cx="342" cy="337" r="1.6" /><circle cx="93" cy="115" r="2" /><circle cx="688" cy="243" r="2" /><circle cx="589" cy="226" r="1.6" /><circle cx="490" cy="280" r="2.4" /><circle cx="840" cy="73" r="2.4" /><circle cx="54" cy="368" r="1.6" /><circle cx="457" cy="125" r="1.6" /><circle cx="982" cy="210" r="3" /><circle cx="426" cy="416" r="2.4" /><circle cx="261" cy="86" r="2" /><circle cx="288" cy="232" r="3" /><circle cx="881" cy="126" r="1.6" /><circle cx="572" cy="321" r="2.4" /><circle cx="403" cy="219" r="1.6" /><circle cx="1196" cy="87" r="3" /><circle cx="335" cy="177" r="2" /><circle cx="815" cy="265" r="1.6" /><circle cx="99" cy="280" r="2.4" /><circle cx="508" cy="396" r="3" /><circle cx="160" cy="82" r="2" /></g><circle class="halo" cx="1000" cy="112" r="78" /><circle class="moon" cx="1000" cy="112" r="48" /><path class="crater" d="M980 94a10 10 0 1 0 .1 0zM1018 124a7 7 0 1 0 .1 0zM1002 140a4.5 4.5 0 1 0 .1 0z" /></g>
+          <g class="sky" aria-hidden="true"><defs><linearGradient id="night-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="560"><stop offset="0" stop-color="#0c1633" /><stop offset="1" stop-color="#34447a" /></linearGradient></defs><path class="night-sky" d="M0 0H1380V351L1320 290L1262 262L1180 160L1080 270L1001 391L960 380L830 480L700 420L540 530L420 506L260 546L150 532L0 562z" /><g class="stars"><circle cx="946" cy="304" r="3" /><circle cx="398" cy="280" r="3" /><circle cx="401" cy="66" r="3" /><circle cx="641" cy="90" r="1.6" /><circle cx="342" cy="337" r="1.6" /><circle cx="93" cy="115" r="2" /><circle cx="688" cy="243" r="2" /><circle cx="589" cy="226" r="1.6" /><circle cx="490" cy="280" r="2.4" /><circle cx="840" cy="73" r="2.4" /><circle cx="54" cy="368" r="1.6" /><circle cx="457" cy="125" r="1.6" /><circle cx="982" cy="210" r="3" /><circle cx="426" cy="416" r="2.4" /><circle cx="261" cy="86" r="2" /><circle cx="288" cy="232" r="3" /><circle cx="881" cy="126" r="1.6" /><circle cx="572" cy="321" r="2.4" /><circle cx="403" cy="219" r="1.6" /><circle cx="1196" cy="87" r="3" /><circle cx="335" cy="177" r="2" /><circle cx="815" cy="265" r="1.6" /><circle cx="99" cy="280" r="2.4" /><circle cx="508" cy="396" r="3" /><circle cx="160" cy="82" r="2" /></g><circle class="halo" cx="1000" cy="112" r="78" /><circle class="moon" cx="1000" cy="112" r="48" /><path class="crater" d="M980 94a10 10 0 1 0 .1 0zM1018 124a7 7 0 1 0 .1 0zM1002 140a4.5 4.5 0 1 0 .1 0z" /></g>
           <path class="trail edge" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
           <path class="tip edge" d="M1129 221L1171 203L1184 247" />
           <path class="trail" pathLength="1" d="M770 838C860 775 1000 800 1120 745S1345 660 1190 612S880 590 930 520S1180 470 1160 400S1130 296 1171 203" />
@@ -88,6 +91,7 @@
           <a href="#experience">Experience</a>
           <a href="/writing.html">Writing</a>
         </nav>
+        <button class="theme-switch js-only" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" /></svg>Dark mode</button>
       </header>
       <div class="wrap">
         <div class="opening">
